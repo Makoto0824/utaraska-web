@@ -7,7 +7,7 @@ const path = '/odd/tiger-t-shirts';
 
 const products: CollectionProduct[] = [
   {
-    id: 287,
+    id: 323,
     title: '寅とトラ',
     image: '/designshelf/images/46_tora_kanji/tshirt.jpg',
     summary: '漢字の「寅」と、口を開けた虎の顔を並べたデザインです。',

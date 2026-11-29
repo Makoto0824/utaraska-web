@@ -225,6 +225,8 @@ function buildOddToyFigureProduct(
 /** タップ時はカルーセル表示中の画像をシンプル拡大（風神雷神などと同じ） */
 const SIMPLE_IMAGE_POPUP_PRODUCT_IDS = new Set([
   102, 103, 104, 105, 106, 107, 108, 112, 113, 114, 117, 128, 129, 130, 131, 132, 133, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 263, 264, 265, 266, 267, 268, 271, 272, 273, 274, 275, 276,
+  323,
+  324,
   ...ORIGINAL_ART_CATALOG.map((entry) => entry.id),
   ...ODD_HOOPERS_PRODUCT_IDS,
   ...BASE_FIGURE_PRODUCT_IDS,
@@ -234,8 +236,8 @@ const SIMPLE_IMAGE_POPUP_PRODUCT_IDS = new Set([
 const NEW_BADGE_PRODUCT_IDS = new Set([
   ...BASE_FIGURE_PRODUCT_IDS,
   ...ODD_HOOPERS_PRODUCT_IDS,
-  287,
-  288,
+  323,
+  324,
 ]);
 
 /** 売り切れ表示（#002 / #004 / #006 / #007 / #009 / #011-2） */
@@ -1761,7 +1763,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       ],
     },
     {
-      id: 288,
+      id: 324,
       title: "王とライオン",
       image: "/designshelf/images/47_lion_kanji/tshirt.jpg",
       designImage: "/designshelf/images/47_lion_kanji/tshirt.jpg",
@@ -1874,7 +1876,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       carouselImages: ["/designshelf/images/3_tiger/design.png"],
     },
     {
-      id: 287,
+      id: 323,
       title: "寅とトラ",
       featurePageHref: "/odd/tiger-t-shirts",
       image: "/designshelf/images/46_tora_kanji/tshirt.jpg",
@@ -1973,8 +1975,8 @@ export default function OddCatalog({ category }: { category: string | null }) {
     .sort((a, b) => {
       const pinOrder =
         wearFilter === 'figure' || wearFilter === 'all'
-          ? [...BASE_FIGURE_PIN_ORDER, 287, 288, ...ODD_HOOPERS_PIN_ORDER, 276]
-          : [287, 288, ...ODD_HOOPERS_PIN_ORDER, 276];
+          ? [...BASE_FIGURE_PIN_ORDER, 323, 324, ...ODD_HOOPERS_PIN_ORDER, 276]
+          : [323, 324, ...ODD_HOOPERS_PIN_ORDER, 276];
       const aIdx = pinOrder.indexOf(a.id);
       const bIdx = pinOrder.indexOf(b.id);
       if (aIdx === -1 && bIdx === -1) return 0;
