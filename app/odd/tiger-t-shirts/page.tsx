@@ -7,6 +7,15 @@ const path = '/odd/tiger-t-shirts';
 
 const products: CollectionProduct[] = [
   {
+    id: 287,
+    title: '寅とトラ',
+    image: '/designshelf/images/46_tora_kanji/tshirt.jpg',
+    summary: '漢字の「寅」と、口を開けた虎の顔を並べたデザインです。',
+    offers: [
+      { name: 'Tシャツ', price: '¥2,300', amazonLink: 'https://www.amazon.co.jp/dp/B0HT776WYQ?tag=designshelf-22&linkCode=ll2' },
+    ],
+  },
+  {
     id: 103,
     title: 'ゆるい虎と虎',
     image: '/designshelf/images/7_tigertiger/jp/tshirt_model.jpg',
@@ -103,15 +112,6 @@ const products: CollectionProduct[] = [
       { name: 'トレーナー', price: '¥3,960', amazonLink: 'https://amzn.asia/d/09qsugXb' },
       { name: 'パーカー', price: '¥4,400', amazonLink: 'https://amzn.to/4uuJOJy' },
       { name: 'ジップパーカー', price: '¥4,600', amazonLink: 'https://amzn.to/4cQtX1I' },
-    ],
-  },
-  {
-    id: 287,
-    title: '寅とトラ',
-    image: '/designshelf/images/46_tora_kanji/tshirt.jpg',
-    summary: '漢字の「寅」と、口を開けた虎の顔を並べたデザインです。',
-    offers: [
-      { name: 'Tシャツ', price: '¥2,300', amazonLink: 'https://www.amazon.co.jp/dp/B0HT776WYQ?tag=designshelf-22&linkCode=ll2' },
     ],
   },
 ];

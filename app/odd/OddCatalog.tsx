@@ -234,7 +234,6 @@ const SIMPLE_IMAGE_POPUP_PRODUCT_IDS = new Set([
 const NEW_BADGE_PRODUCT_IDS = new Set([
   ...BASE_FIGURE_PRODUCT_IDS,
   ...ODD_HOOPERS_PRODUCT_IDS,
-  276,
   287,
   288,
 ]);
@@ -1974,8 +1973,8 @@ export default function OddCatalog({ category }: { category: string | null }) {
     .sort((a, b) => {
       const pinOrder =
         wearFilter === 'figure' || wearFilter === 'all'
-          ? [...BASE_FIGURE_PIN_ORDER, ...ODD_HOOPERS_PIN_ORDER, 276]
-          : [...ODD_HOOPERS_PIN_ORDER, 276];
+          ? [...BASE_FIGURE_PIN_ORDER, 287, 288, ...ODD_HOOPERS_PIN_ORDER, 276]
+          : [287, 288, ...ODD_HOOPERS_PIN_ORDER, 276];
       const aIdx = pinOrder.indexOf(a.id);
       const bIdx = pinOrder.indexOf(b.id);
       if (aIdx === -1 && bIdx === -1) return 0;

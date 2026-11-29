@@ -223,7 +223,8 @@ export function CollectionLanding({
                       {offer.amazonLink ? (
                         <a
                           href={offer.amazonLink}
-                          rel="sponsored"
+                          target="_blank"
+                          rel="sponsored noopener noreferrer"
                           aria-label={`${product.title}の${offer.name}をAmazonで見る`}
                           className="rounded-full bg-gray-900 px-4 py-1.5 font-semibold text-white"
                         >
