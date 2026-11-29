@@ -107,7 +107,7 @@ const products: CollectionProduct[] = [
   },
   {
     id: 287,
-    title: '寅の虎',
+    title: '寅とトラ',
     image: '/designshelf/images/46_tora_kanji/tshirt.jpg',
     summary: '漢字の「寅」と、口を開けた虎の顔を並べたデザインです。',
     offers: [
@@ -152,7 +152,7 @@ export default function TigerTShirtsPage() {
       name="虎のTシャツ"
       description={description}
       h1="虎のイラストTシャツ"
-      lead="ウタラスカが描いた虎のグラフィックを集めました。一匹の虎、左右で向かい合う虎、ドット絵の虎、白虎、漢字の寅、龍と向き合う虎があります。胸元のワンポイントで、普段着やプレゼントに使えます。"
+      lead="ウタラスカが描いた虎のグラフィックを集めました。一匹の虎、左右で向かい合う虎、ドット絵の虎、白虎、寅とトラ、龍と向き合う虎があります。胸元のワンポイントで、普段着やプレゼントに使えます。"
       brand="utaraska odd"
       products={products}
       faqs={faqs}

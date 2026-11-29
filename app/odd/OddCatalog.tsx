@@ -727,6 +727,8 @@ export default function OddCatalog({ category }: { category: string | null }) {
           tshirt: 't-shirt.png',
           longsleeve: 'long-t.png',
           sweat: 'swet_model.png',
+          hoodie: 'hoodie.jpg',
+          ziphoodie: 'zip_hoodie.jpg',
         },
       },
       features: [
@@ -784,7 +786,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         leadSlotInAll: 'hoodie',
         slots: {
           tshirt: 'tshirt_model.jpg',
+          longsleeve: 'long_sleeve.jpg',
+          sweat: 'sweat.jpg',
           hoodie: 'hoodie_model.jpg',
+          ziphoodie: 'zip_hoodie.jpg',
         },
       },
       features: [
@@ -841,6 +846,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: 'design.png',
         slots: {
           tshirt: 'jp/tshirt_model.jpg',
+          longsleeve: 'jp/long_sleeve.jpg',
+          sweat: 'jp/sweat.jpg',
+          hoodie: 'jp/hoodie.jpg',
+          ziphoodie: 'jp/zip_hoodie.jpg',
         },
       },
       features: [
@@ -892,6 +901,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: 'desgin.jpg',
         slots: {
           tshirt: 'tshirt_model.jpg',
+          longsleeve: 'long_sleeve.jpg',
+          sweat: 'sweat.jpg',
+          hoodie: 'hoodie.jpg',
+          ziphoodie: 'zip_hoodie.jpg',
         },
       },
       features: [
@@ -946,6 +959,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: 'desgin.jpg',
         slots: {
           tshirt: 'tshirt_model.jpg',
+          longsleeve: 'long_sleeve.jpg',
+          sweat: 'sweat.jpg',
+          hoodie: 'hoodie.jpg',
+          ziphoodie: 'zip_hoodie.jpg',
         },
       },
       features: [
@@ -1250,7 +1267,13 @@ export default function OddCatalog({ category }: { category: string | null }) {
       jpAssets: {
         root: "/designshelf/images/41_tigertiger_pixel",
         design: "design.jpg",
-        slots: { tshirt: "jp/tshirt_model.jpg" },
+        slots: {
+          tshirt: "jp/tshirt_model.jpg",
+          longsleeve: "jp/long_sleeve.jpg",
+          sweat: "jp/sweat.jpg",
+          hoodie: "jp/hoodie.jpg",
+          ziphoodie: "jp/zip_hoodie.jpg",
+        },
       },
       features: [
         "左右対称に配置されたドット絵タイガーの顔がユニークな構成。シンプルなデザインに込められたインパクトとバランスが魅力。",
@@ -1279,6 +1302,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
+          longsleeve: "jp/long_sleeve.jpg",
           sweat: "jp/sweat_model.png",
           hoodie: "jp/hoodie.png",
           ziphoodie: "jp/zip_hoodie.jpg",
@@ -1321,6 +1345,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
+          longsleeve: "jp/long_sleeve.jpg",
           sweat: "jp/sweat_model.png",
           hoodie: "en/hoodie_model.jpg",
           ziphoodie: "jp/zip_hoodie_model.png",
@@ -1391,6 +1416,9 @@ export default function OddCatalog({ category }: { category: string | null }) {
         slots: {
           tshirt: "jp/tshirt_model.jpg",
           longsleeve: "jp/long_sleeve.jpg",
+          sweat: "jp/sweat.jpg",
+          hoodie: "jp/hoodie.jpg",
+          ziphoodie: "jp/zip_hoodie.jpg",
         },
       },
       features: [
@@ -1444,6 +1472,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
           longsleeve: "jp/long_sleeve.jpg",
           sweat: "jp/sweat.jpg",
           hoodie: "jp/hoodie_model.png",
+          ziphoodie: "jp/zip_hoodie.jpg",
         },
       },
       features: [
@@ -1666,7 +1695,13 @@ export default function OddCatalog({ category }: { category: string | null }) {
       jpAssets: {
         root: "/designshelf/images/29_unicorn",
         design: "design.png",
-        slots: { tshirt: "jp/tshirt_model.jpg", sweat: "jp/sweat_model.png" },
+        slots: {
+          tshirt: "jp/tshirt_model.jpg",
+          longsleeve: "jp/long_sleeve.jpg",
+          sweat: "jp/sweat_model.png",
+          hoodie: "jp/hoodie.jpg",
+          ziphoodie: "jp/zip_hoodie.jpg",
+        },
       },
       features: [
         "左右に向かい合うユニコーンの顔をこだわりのゆるいタッチで描かれているデザイン。可愛さとユーモアを両立させ、日常のコーデに馴染む見え方を意識しています。",
@@ -1728,7 +1763,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
     },
     {
       id: 288,
-      title: "王のライオン",
+      title: "王とライオン",
       image: "/designshelf/images/47_lion_kanji/tshirt.jpg",
       designImage: "/designshelf/images/47_lion_kanji/tshirt.jpg",
       price: "¥2,300",
@@ -1783,7 +1818,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
+          longsleeve: "jp/long_sleeve.jpg",
           sweat: "jp/sweat_model.png",
+          hoodie: "jp/hoodie.jpg",
+          ziphoodie: "jp/zip_hoodie.jpg",
         },
       },
       features: [
@@ -1816,7 +1854,9 @@ export default function OddCatalog({ category }: { category: string | null }) {
         slots: {
           tshirt: "jp/tshirt_model.jpg",
           longsleeve: "jp/long_sleeve.jpg",
+          sweat: "jp/sweat.jpg",
           hoodie: "jp/hoodie_model.png",
+          ziphoodie: "jp/zip_hoodie.jpg",
         },
       },
       features: [
@@ -1836,7 +1876,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
     },
     {
       id: 287,
-      title: "寅の虎",
+      title: "寅とトラ",
       featurePageHref: "/odd/tiger-t-shirts",
       image: "/designshelf/images/46_tora_kanji/tshirt.jpg",
       designImage: "/designshelf/images/46_tora_kanji/tshirt.jpg",
@@ -1865,7 +1905,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
+          longsleeve: "jp/long_sleeve.jpg",
+          sweat: "jp/sweat.jpg",
           hoodie: "jp/hoodie_model.png",
+          ziphoodie: "jp/zip_hoodie.jpg",
         },
       },
       features: [
