@@ -235,6 +235,8 @@ const NEW_BADGE_PRODUCT_IDS = new Set([
   ...BASE_FIGURE_PRODUCT_IDS,
   ...ODD_HOOPERS_PRODUCT_IDS,
   276,
+  287,
+  288,
 ]);
 
 /** 売り切れ表示（#002 / #004 / #006 / #007 / #009 / #011-2） */
@@ -754,7 +756,18 @@ export default function OddCatalog({ category }: { category: string | null }) {
           videoUrl:
             'https://www.instagram.com/reel/DgEBcwnhsHB/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
         },
+        {
+          name: 'パーカー',
+          price: '¥4,400',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0HSXYCD4W?tag=designshelf-22&linkCode=ll2',
+        },
+        {
+          name: 'ジップパーカー',
+          price: '¥4,600',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0HT3QZK84?tag=designshelf-22&linkCode=ll2',
+        },
       ],
+      carouselImages: ['/designshelf/images/45_dragondragon3/desgin.png'],
     },
     {
       id: 268,
@@ -791,6 +804,16 @@ export default function OddCatalog({ category }: { category: string | null }) {
             'https://www.instagram.com/reel/DcgDlGSkzy2/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==',
         },
         {
+          name: '長袖Tシャツ',
+          price: '¥2,750',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0HG7XB57V?tag=designshelf-22&linkCode=ll2',
+        },
+        {
+          name: 'トレーナー',
+          price: '¥3,960',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0HG7S74FC?tag=designshelf-22&linkCode=ll2',
+        },
+        {
           name: 'パーカー',
           price: '¥4,400',
           amazonLink:
@@ -798,7 +821,13 @@ export default function OddCatalog({ category }: { category: string | null }) {
           videoUrl:
             'https://www.instagram.com/reel/Dd7lm_nhpz-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
         },
+        {
+          name: 'ジップパーカー',
+          price: '¥4,600',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0HGD6FQ25?tag=designshelf-22&linkCode=ll2',
+        },
       ],
+      carouselImages: ['/designshelf/images/42_tigertiger2/desgin.png'],
     },
     {
       id: 119,
@@ -827,7 +856,28 @@ export default function OddCatalog({ category }: { category: string | null }) {
           amazonLink: 'https://link.amazon/B05sPGGx2',
           instagramLabelOnly: true,
         },
+        {
+          name: '長袖Tシャツ',
+          price: '¥2,750',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GXVFVPFV?tag=designshelf-22&linkCode=ll2',
+        },
+        {
+          name: 'トレーナー',
+          price: '¥3,960',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GXVBVRDY?tag=designshelf-22&linkCode=ll2',
+        },
+        {
+          name: 'パーカー',
+          price: '¥4,400',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GXVFQ15M?tag=designshelf-22&linkCode=ll2',
+        },
+        {
+          name: 'ジップパーカー',
+          price: '¥4,600',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GXVHY4J6?tag=designshelf-22&linkCode=ll2',
+        },
       ],
+      carouselImages: ['/designshelf/images/34_daruma/design.png'],
     },
     {
       id: 269,
@@ -860,7 +910,28 @@ export default function OddCatalog({ category }: { category: string | null }) {
           videoUrl:
             'https://www.instagram.com/reel/DcpTIgbhNlE/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==',
         },
+        {
+          name: '長袖Tシャツ',
+          price: '¥2,750',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GD71XQXM?tag=designshelf-22&linkCode=ll2',
+        },
+        {
+          name: 'トレーナー',
+          price: '¥3,960',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GCWTW8DC?tag=designshelf-22&linkCode=ll2',
+        },
+        {
+          name: 'パーカー',
+          price: '¥4,400',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GD73LM4S?tag=designshelf-22&linkCode=ll2',
+        },
+        {
+          name: 'ジップパーカー',
+          price: '¥4,600',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GD7676Y2?tag=designshelf-22&linkCode=ll2',
+        },
       ],
+      carouselImages: ['/designshelf/images/36_whitetiger/desgin.jpg'],
     },
     {
       id: 270,
@@ -893,7 +964,28 @@ export default function OddCatalog({ category }: { category: string | null }) {
           videoUrl:
             'https://www.instagram.com/reel/DcpVaVOBZUf/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==',
         },
+        {
+          name: '長袖Tシャツ',
+          price: '¥2,750',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GSW6V8XY?tag=designshelf-22&linkCode=ll2',
+        },
+        {
+          name: 'トレーナー',
+          price: '¥3,960',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GSW4XJZF?tag=designshelf-22&linkCode=ll2',
+        },
+        {
+          name: 'パーカー',
+          price: '¥4,400',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GSW85D4S?tag=designshelf-22&linkCode=ll2',
+        },
+        {
+          name: 'ジップパーカー',
+          price: '¥4,600',
+          amazonLink: 'https://www.amazon.co.jp/dp/B0GTHSBNVG?tag=designshelf-22&linkCode=ll2',
+        },
       ],
+      carouselImages: ['/designshelf/images/38_white_tigertiger/desgin.jpg'],
     },
     buildOddToyFigureProduct(148, '#001', 1, '153014392'),
     buildOddToyFigureProduct(149, '#002', 2, '153018381'),
@@ -1167,8 +1259,13 @@ export default function OddCatalog({ category }: { category: string | null }) {
       description: "このデザインは、虎（タイガー）の顔を左右対称に配置したユーモラスかつ力強いグラフィックアートです。伝統的な日本の動物モチーフに、アメコミ風のポップアートテイストを加えることで、アジアン×モダンな独自の世界観を表現。ミニマルな配置ながら視線を惹きつけるデザインは、和柄、アニマルデザイン、タイガーアート、ストリート系、レトロポップ、アートファッションといったジャンルに幅広く親和性があります。視覚的インパクトと遊び心が共存する、唯一無二のビジュアルです。",
       videoUrl: "https://www.instagram.com/reel/DWY-Ystgf-3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
-        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/4lXg9Vy", videoUrl: "https://www.instagram.com/reel/DWY-Ystgf-3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
+        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/4lXg9Vy", videoUrl: "https://www.instagram.com/reel/DWY-Ystgf-3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "長袖Tシャツ", price: "¥2,750", amazonLink: "https://www.amazon.co.jp/dp/B0GV4JGY2F?tag=designshelf-22&linkCode=ll2" },
+        { name: "トレーナー", price: "¥3,960", amazonLink: "https://www.amazon.co.jp/dp/B0GV4XKK2H?tag=designshelf-22&linkCode=ll2" },
+        { name: "パーカー", price: "¥4,400", amazonLink: "https://www.amazon.co.jp/dp/B0GV4VZ3R9?tag=designshelf-22&linkCode=ll2" },
+        { name: "ジップパーカー", price: "¥4,600", amazonLink: "https://www.amazon.co.jp/dp/B0HQVKY65Y?tag=designshelf-22&linkCode=ll2" },
       ],
+      carouselImages: ["/designshelf/images/41_tigertiger_pixel/design.jpg"],
     },
     {
       id: 103,
@@ -1197,6 +1294,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       videoUrl: "https://www.instagram.com/reel/DWT8nuqgQuS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
         { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/4mmNbOG", videoUrl: "https://www.instagram.com/reel/DWT8nuqgQuS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "長袖Tシャツ", price: "¥2,750", amazonLink: "https://www.amazon.co.jp/dp/B0FYDT65SQ?tag=designshelf-22&linkCode=ll2" },
         { name: "トレーナー", price: "¥3,960", amazonLink: "https://amzn.to/4ocuRrV", videoUrl: "https://www.instagram.com/reel/DQX05pPASTA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
         {
           name: "パーカー",
@@ -1206,7 +1304,9 @@ export default function OddCatalog({ category }: { category: string | null }) {
           videoUrl:
             "https://www.instagram.com/reel/DfOCpdnB5KJ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         },
+        { name: "ジップパーカー", price: "¥4,600", amazonLink: "https://www.amazon.co.jp/dp/B0FWCVKWB6?tag=designshelf-22&linkCode=ll2" },
       ],
+      carouselImages: ["/designshelf/images/7_tigertiger/design.png"],
     },
     {
       id: 112,
@@ -1222,6 +1322,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         slots: {
           tshirt: "jp/tshirt_model.jpg",
           sweat: "jp/sweat_model.png",
+          hoodie: "en/hoodie_model.jpg",
           ziphoodie: "jp/zip_hoodie_model.png",
         },
       },
@@ -1233,9 +1334,12 @@ export default function OddCatalog({ category }: { category: string | null }) {
       videoUrl: "https://www.instagram.com/reel/DWCClKQgdg2/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
         { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/4bklZwI", videoUrl: "https://www.instagram.com/reel/DWCClKQgdg2/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "長袖Tシャツ", price: "¥2,980", amazonLink: "https://www.amazon.co.jp/dp/B0GT1RV6N2?tag=designshelf-22&linkCode=ll2" },
         { name: "トレーナー", price: "¥3,980", amazonLink: "https://amzn.to/4i9oSC7", videoUrl: "https://www.instagram.com/reel/DRBGUjCgQZ4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "パーカー", price: "¥4,300", amazonLink: "https://www.amazon.co.jp/dp/B0FVKWXFTR?tag=designshelf-22&linkCode=ll2" },
         { name: "ジップパーカー", price: "¥4,480", amazonLink: "https://amzn.to/47HCMYw", videoUrl: "https://www.instagram.com/reel/DQOlTdWAWx8/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
       ],
+      carouselImages: ["/designshelf/images/1_fujin_raijin/design.png"],
     },
     {
       id: 102,
@@ -1305,8 +1409,24 @@ export default function OddCatalog({ category }: { category: string | null }) {
           name: "長袖Tシャツ",
           price: "¥2,750",
           amazonLink: "https://amzn.to/4bgaE0g"
+        },
+        {
+          name: "トレーナー",
+          price: "¥3,960",
+          amazonLink: "https://www.amazon.co.jp/dp/B0GQP4QK4H?tag=designshelf-22&linkCode=ll2"
+        },
+        {
+          name: "パーカー",
+          price: "¥4,400",
+          amazonLink: "https://www.amazon.co.jp/dp/B0GQP8SCVR?tag=designshelf-22&linkCode=ll2"
+        },
+        {
+          name: "ジップパーカー",
+          price: "¥4,600",
+          amazonLink: "https://www.amazon.co.jp/dp/B0GQPCVSKG?tag=designshelf-22&linkCode=ll2"
         }
       ],
+      carouselImages: ["/designshelf/images/40_skull/design.png"],
     },
     {
       id: 132,
@@ -1354,6 +1474,11 @@ export default function OddCatalog({ category }: { category: string | null }) {
           price: "¥4,400",
           amazonLink: "https://amzn.asia/d/0a8Sumzr",
           videoUrl: "https://www.instagram.com/reel/DUeRgZpAf35/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+        },
+        {
+          name: "ジップパーカー",
+          price: "¥4,600",
+          amazonLink: "https://www.amazon.co.jp/dp/B0GLPBSTVN?tag=designshelf-22&linkCode=ll2",
         }
       ],
       carouselImages: [
@@ -1555,13 +1680,17 @@ export default function OddCatalog({ category }: { category: string | null }) {
           amazonLink: "https://amzn.to/41T5WQM",
           videoUrl: "https://www.instagram.com/reel/DXh4T-aAdV4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         },
+        { name: "長袖Tシャツ", price: "¥2,750", amazonLink: "https://www.amazon.co.jp/dp/B0G3B8CPGF?tag=designshelf-22&linkCode=ll2" },
         {
           name: "トレーナー",
           price: "¥3,960",
           amazonLink: "https://amzn.to/48kBYYW",
           videoUrl: "https://www.instagram.com/reel/DRWeWdfgaLw/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         },
+        { name: "パーカー", price: "¥4,400", amazonLink: "https://www.amazon.co.jp/dp/B0G3PR88JY?tag=designshelf-22&linkCode=ll2" },
+        { name: "ジップパーカー", price: "¥4,600", amazonLink: "https://www.amazon.co.jp/dp/B0G3PQPD4W?tag=designshelf-22&linkCode=ll2" },
       ],
+      carouselImages: ["/designshelf/images/29_unicorn/design.png"],
     },
     {
       id: 108,
@@ -1595,6 +1724,23 @@ export default function OddCatalog({ category }: { category: string | null }) {
           amazonLink: "https://amzn.to/3JJ4FWX",
           videoUrl: "https://www.instagram.com/reel/DQon0paAUwP/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         },
+      ],
+    },
+    {
+      id: 288,
+      title: "王のライオン",
+      image: "/designshelf/images/47_lion_kanji/tshirt.jpg",
+      designImage: "/designshelf/images/47_lion_kanji/tshirt.jpg",
+      price: "¥2,300",
+      amazonLink: "https://www.amazon.co.jp/dp/B0HT77JZ21?tag=designshelf-22&linkCode=ll2",
+      carouselImages: ["/designshelf/images/47_lion_kanji/tshirt.jpg"],
+      features: [
+        "漢字の「王」と、たてがみのあるライオンの顔を並べたワンポイント。百獣の王をゆるいタッチで表したデザイン。",
+        "文字と動物を左右に置いたシンプルな構図で、白や淡い色のTシャツでも柄が読みやすい。"
+      ],
+      description: "「王」の漢字と、丸いたてがみのライオンの顔を並べたイラストです。ライオンは目と口を大きく取り、動物だとすぐ分かる形にしています。漢字と動物モチーフを組み合わせた、普段着に使いやすい一枚です。",
+      variations: [
+        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://www.amazon.co.jp/dp/B0HT77JZ21?tag=designshelf-22&linkCode=ll2" }
       ],
     },
     {
@@ -1648,8 +1794,12 @@ export default function OddCatalog({ category }: { category: string | null }) {
       videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
         { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/3YOiNmd", videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-        { name: "トレーナー", price: "¥3,960", amazonLink: "https://amzn.to/47lyTbK", videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
+        { name: "長袖Tシャツ", price: "¥2,750", amazonLink: "https://www.amazon.co.jp/dp/B0FH9WBYQT?tag=designshelf-22&linkCode=ll2" },
+        { name: "トレーナー", price: "¥3,960", amazonLink: "https://amzn.to/47lyTbK", videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "パーカー", price: "¥4,400", amazonLink: "https://www.amazon.co.jp/dp/B0FH9YFJ13?tag=designshelf-22&linkCode=ll2" },
+        { name: "ジップパーカー", price: "¥4,600", amazonLink: "https://www.amazon.co.jp/dp/B0FH9ZKYR1?tag=designshelf-22&linkCode=ll2" },
       ],
+      carouselImages: ["/designshelf/images/2_japanese_masks/design.png"],
     },
     {
       id: 105,
@@ -1665,6 +1815,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
+          longsleeve: "jp/long_sleeve.jpg",
           hoodie: "jp/hoodie_model.png",
         },
       },
@@ -1676,7 +1827,29 @@ export default function OddCatalog({ category }: { category: string | null }) {
       videoUrl: "https://www.instagram.com/reel/DWXiuyAAeuG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
         { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/41xKuk2", videoUrl: "https://www.instagram.com/reel/DWXiuyAAeuG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-        { name: "パーカー", price: "¥4,400", amazonLink: "https://amzn.to/3JuRuZJ", videoUrl: "https://www.instagram.com/reel/DQc5u-SgTfA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
+        { name: "長袖Tシャツ", price: "¥2,750", amazonLink: "https://www.amazon.co.jp/dp/B0FW2VSX4Y?tag=designshelf-22&linkCode=ll2" },
+        { name: "トレーナー", price: "¥3,960", amazonLink: "https://www.amazon.co.jp/dp/B0FW3D7D4Q?tag=designshelf-22&linkCode=ll2" },
+        { name: "パーカー", price: "¥4,400", amazonLink: "https://amzn.to/3JuRuZJ", videoUrl: "https://www.instagram.com/reel/DQc5u-SgTfA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "ジップパーカー", price: "¥4,600", amazonLink: "https://www.amazon.co.jp/dp/B0GS4F557Q?tag=designshelf-22&linkCode=ll2" },
+      ],
+      carouselImages: ["/designshelf/images/3_tiger/design.png"],
+    },
+    {
+      id: 287,
+      title: "寅の虎",
+      featurePageHref: "/odd/tiger-t-shirts",
+      image: "/designshelf/images/46_tora_kanji/tshirt.jpg",
+      designImage: "/designshelf/images/46_tora_kanji/tshirt.jpg",
+      price: "¥2,300",
+      amazonLink: "https://www.amazon.co.jp/dp/B0HT776WYQ?tag=designshelf-22&linkCode=ll2",
+      carouselImages: ["/designshelf/images/46_tora_kanji/tshirt.jpg"],
+      features: [
+        "漢字の「寅」と、口を開けた虎の顔を並べたワンポイント。干支の虎をゆるいタッチで表したデザイン。",
+        "文字と動物を左右に置いたシンプルな構図で、白や淡い色のTシャツでも柄が読みやすい。"
+      ],
+      description: "干支の「寅」を漢字で置き、その隣に丸みのある虎の顔を配したイラストです。虎の顔は目と口を大きく取り、遠くからでも動物だと分かる形にしています。和の文字と動物モチーフを組み合わせた、普段着に使いやすい一枚です。",
+      variations: [
+        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://www.amazon.co.jp/dp/B0HT776WYQ?tag=designshelf-22&linkCode=ll2" }
       ],
     },
     {
@@ -1703,8 +1876,12 @@ export default function OddCatalog({ category }: { category: string | null }) {
       videoUrl: "https://www.instagram.com/reel/DWYyGmEgUvG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
         { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/4uVfaJu", videoUrl: "https://www.instagram.com/reel/DWYyGmEgUvG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-        { name: "パーカー", price: "¥4,400", amazonLink: "https://amzn.to/49tW057", videoUrl: "https://www.instagram.com/reel/DQaXIDAgQbC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
+        { name: "長袖Tシャツ", price: "¥2,750", amazonLink: "https://www.amazon.co.jp/dp/B0G1YK5K92?tag=designshelf-22&linkCode=ll2" },
+        { name: "トレーナー", price: "¥3,960", amazonLink: "https://www.amazon.co.jp/dp/B0G1YBL2MH?tag=designshelf-22&linkCode=ll2" },
+        { name: "パーカー", price: "¥4,400", amazonLink: "https://amzn.to/49tW057", videoUrl: "https://www.instagram.com/reel/DQaXIDAgQbC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "ジップパーカー", price: "¥4,600", amazonLink: "https://www.amazon.co.jp/dp/B0FY6NZBP1?tag=designshelf-22&linkCode=ll2" },
       ],
+      carouselImages: ["/designshelf/images/6_dragondragon/design.png"],
     },
   ];
 
