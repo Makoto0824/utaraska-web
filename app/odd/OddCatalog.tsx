@@ -722,7 +722,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
     {
       id: 276,
       title: '向かい合う龍',
-      image: '/designshelf/images/45_dragondragon3/t-shirt.png',
+      image: '/designshelf/images/45_dragondragon3/desgin.png',
       designImage: '/designshelf/images/45_dragondragon3/desgin.png',
       modelImage: '/designshelf/images/45_dragondragon3/swet_model.png',
       price: '¥2,300',
@@ -732,11 +732,11 @@ export default function OddCatalog({ category }: { category: string | null }) {
         root: '/designshelf/images/45_dragondragon3',
         design: 'desgin.png',
         slots: {
-          tshirt: 't-shirt.png',
-          longsleeve: 'long-t.png',
+          tshirt: 'desgin.png',
+          longsleeve: 'desgin.png',
           sweat: 'swet_model.png',
-          hoodie: 'hoodie.jpg',
-          ziphoodie: 'zip_hoodie.jpg',
+          hoodie: 'desgin.png',
+          ziphoodie: 'desgin.png',
         },
       },
       features: [
@@ -794,10 +794,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         leadSlotInAll: 'hoodie',
         slots: {
           tshirt: 'tshirt_model.jpg',
-          longsleeve: 'long_sleeve.jpg',
-          sweat: 'sweat.jpg',
+          longsleeve: 'desgin.png',
+          sweat: 'desgin.png',
           hoodie: 'hoodie_model.jpg',
-          ziphoodie: 'zip_hoodie.jpg',
+          ziphoodie: 'desgin.png',
         },
       },
       features: [
@@ -854,10 +854,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: 'design.png',
         slots: {
           tshirt: 'jp/tshirt_model.jpg',
-          longsleeve: 'jp/long_sleeve.jpg',
-          sweat: 'jp/sweat.jpg',
-          hoodie: 'jp/hoodie.jpg',
-          ziphoodie: 'jp/zip_hoodie.jpg',
+          longsleeve: 'design.png',
+          sweat: 'design.png',
+          hoodie: 'design.png',
+          ziphoodie: 'design.png',
         },
       },
       features: [
@@ -909,10 +909,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: 'desgin.jpg',
         slots: {
           tshirt: 'tshirt_model.jpg',
-          longsleeve: 'long_sleeve.jpg',
-          sweat: 'sweat.jpg',
-          hoodie: 'hoodie.jpg',
-          ziphoodie: 'zip_hoodie.jpg',
+          longsleeve: 'desgin.jpg',
+          sweat: 'desgin.jpg',
+          hoodie: 'desgin.jpg',
+          ziphoodie: 'desgin.jpg',
         },
       },
       features: [
@@ -967,10 +967,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: 'desgin.jpg',
         slots: {
           tshirt: 'tshirt_model.jpg',
-          longsleeve: 'long_sleeve.jpg',
-          sweat: 'sweat.jpg',
-          hoodie: 'hoodie.jpg',
-          ziphoodie: 'zip_hoodie.jpg',
+          longsleeve: 'desgin.jpg',
+          sweat: 'desgin.jpg',
+          hoodie: 'desgin.jpg',
+          ziphoodie: 'desgin.jpg',
         },
       },
       features: [
@@ -1026,7 +1026,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       id: 146,
       title: 'タイヤがお気に入り',
       brand: 'AJIARIE',
-      image: '/designshelf/images/rakugaki/5/tshirt.jpg',
+      image: '/designshelf/images/rakugaki/5/design.jpg',
       designImage: '/designshelf/images/rakugaki/5/design.jpg',
       price: '¥2,300',
       amazonLink: 'https://amzn.to/43oiH6L',
@@ -1034,7 +1034,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         root: '/designshelf/images/rakugaki/5',
         design: 'design.jpg',
         slots: {
-          tshirt: 'tshirt.jpg',
+          tshirt: 'design.jpg',
         },
       },
       features: [
@@ -1058,7 +1058,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       id: 147,
       title: '世界一ブサイクなゴリラ Tシャツ',
       brand: 'AJIARIE',
-      image: '/designshelf/images/rakugaki/4/tshirt.jpg',
+      image: '/designshelf/images/rakugaki/4/design.jpg',
       designImage: '/designshelf/images/rakugaki/4/design.jpg',
       price: '¥2,500',
       amazonLink: 'https://store.utaraska.co.jp/items/153136097',
@@ -1066,7 +1066,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         root: '/designshelf/images/rakugaki/4',
         design: 'design.jpg',
         slots: {
-          tshirt: 'tshirt.jpg',
+          tshirt: 'design.jpg',
         },
       },
       features: [
@@ -1091,7 +1091,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       id: 263,
       title: 'クワガタのタモ',
       brand: 'AJIARIE',
-      image: '/designshelf/images/rakugaki/6/tshirt.jpg',
+      image: '/designshelf/images/rakugaki/6/design.jpg',
       designImage: '/designshelf/images/rakugaki/6/design.jpg',
       price: '¥2,300',
       amazonLink: 'https://link.amazon/B0bRqXg2z',
@@ -1099,7 +1099,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         root: '/designshelf/images/rakugaki/6',
         design: 'design.jpg',
         slots: {
-          tshirt: 'tshirt.jpg',
+          tshirt: 'design.jpg',
         },
       },
       features: [
@@ -1123,7 +1123,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       id: 145,
       title: '猫マン',
       brand: 'AJIARIE',
-      image: '/designshelf/images/rakugaki/3/tshirt.jpg',
+      image: '/designshelf/images/rakugaki/3/design.jpg',
       designImage: '/designshelf/images/rakugaki/3/design.jpg',
       price: '¥2,300',
       amazonLink: 'https://amzn.to/4u7zfe3',
@@ -1131,7 +1131,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         root: '/designshelf/images/rakugaki/3',
         design: 'design.jpg',
         slots: {
-          tshirt: 'tshirt.jpg',
+          tshirt: 'design.jpg',
         },
       },
       features: [
@@ -1155,7 +1155,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       id: 144,
       title: 'ユニコーン家族',
       brand: 'AJIARIE',
-      image: '/designshelf/images/rakugaki/2/tshirt.jpg',
+      image: '/designshelf/images/rakugaki/2/design.jpg',
       designImage: '/designshelf/images/rakugaki/2/design.jpg',
       price: '¥2,300',
       amazonLink: 'https://amzn.to/4nKX0a9',
@@ -1163,7 +1163,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         root: '/designshelf/images/rakugaki/2',
         design: 'design.jpg',
         slots: {
-          tshirt: 'tshirt.jpg',
+          tshirt: 'design.jpg',
         },
       },
       features: [
@@ -1192,18 +1192,17 @@ export default function OddCatalog({ category }: { category: string | null }) {
       id: 143,
       title: '4歳の娘が描いた ひよこ',
       brand: 'AJIARIE',
-      image: '/designshelf/images/rakugaki/1/tshirt.jpg',
+      image: '/designshelf/images/rakugaki/1/design.jpg',
       designImage: '/designshelf/images/rakugaki/1/design.jpg',
-      modelImage: '/designshelf/images/rakugaki/1/hoodie.jpg',
       price: '¥2,300',
       amazonLink: 'https://amzn.to/4dDby75',
       jpAssets: {
         root: '/designshelf/images/rakugaki/1',
         design: 'design.jpg',
         slots: {
-          tshirt: 'tshirt.jpg',
-          sweat: 'sweat.jpg',
-          hoodie: 'hoodie.jpg',
+          tshirt: 'design.jpg',
+          sweat: 'design.jpg',
+          hoodie: 'design.jpg',
         },
       },
       features: [
@@ -1277,10 +1276,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.jpg",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          longsleeve: "jp/long_sleeve.jpg",
-          sweat: "jp/sweat.jpg",
-          hoodie: "jp/hoodie.jpg",
-          ziphoodie: "jp/zip_hoodie.jpg",
+          longsleeve: "design.jpg",
+          sweat: "design.jpg",
+          hoodie: "design.jpg",
+          ziphoodie: "design.jpg",
         },
       },
       features: [
@@ -1310,10 +1309,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          longsleeve: "jp/long_sleeve.jpg",
+          longsleeve: "design.png",
           sweat: "jp/sweat_model.png",
           hoodie: "jp/hoodie.png",
-          ziphoodie: "jp/zip_hoodie.jpg",
+          ziphoodie: "design.png",
         },
       },
       price: "¥2,300",
@@ -1353,7 +1352,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          longsleeve: "jp/long_sleeve.jpg",
+          longsleeve: "design.png",
           sweat: "jp/sweat_model.png",
           hoodie: "en/hoodie_model.jpg",
           ziphoodie: "jp/zip_hoodie_model.png",
@@ -1388,10 +1387,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          longsleeve: "jp/long_sleeve.jpg",
-          sweat: "jp/sweat.jpg",
+          longsleeve: "design.png",
+          sweat: "design.png",
           hoodie: "jp/hoodie_model.png",
-          ziphoodie: "jp/zip_hoodie.jpg",
+          ziphoodie: "design.png",
         },
       },
       features: [
@@ -1423,10 +1422,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         carouselPrefix: ["/designshelf/images/40_skull/jp/tshirt_model2.jpg"],
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          longsleeve: "jp/long_sleeve.jpg",
-          sweat: "jp/sweat.jpg",
-          hoodie: "jp/hoodie.jpg",
-          ziphoodie: "jp/zip_hoodie.jpg",
+          longsleeve: "design.png",
+          sweat: "design.png",
+          hoodie: "design.png",
+          ziphoodie: "design.png",
         },
       },
       features: [
@@ -1477,10 +1476,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          longsleeve: "jp/long_sleeve.jpg",
-          sweat: "jp/sweat.jpg",
+          longsleeve: "design.png",
+          sweat: "design.png",
           hoodie: "jp/hoodie_model.png",
-          ziphoodie: "jp/zip_hoodie.jpg",
+          ziphoodie: "design.png",
         },
       },
       features: [
@@ -1616,7 +1615,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          sweat: "jp/swet.jpg",
+          sweat: "design.png",
           hoodie: "jp/hoodie_model.jpg",
         },
       },
@@ -1657,9 +1656,9 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          longsleeve: "jp/long_sleeve.jpg",
+          longsleeve: "design.png",
           hoodie: "jp/hoodie_model.png",
-          ziphoodie: "jp/zip_hoodie.jpg",
+          ziphoodie: "design.png",
         },
       },
       features: [
@@ -1705,10 +1704,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          longsleeve: "jp/long_sleeve.jpg",
+          longsleeve: "design.png",
           sweat: "jp/sweat_model.png",
-          hoodie: "jp/hoodie.jpg",
-          ziphoodie: "jp/zip_hoodie.jpg",
+          hoodie: "design.png",
+          ziphoodie: "design.png",
         },
       },
       features: [
@@ -1772,11 +1771,11 @@ export default function OddCatalog({ category }: { category: string | null }) {
     {
       id: 324,
       title: "王とライオン",
-      image: "/designshelf/images/47_lion_kanji/tshirt.jpg",
-      designImage: "/designshelf/images/47_lion_kanji/tshirt.jpg",
+      image: "/designshelf/images/47_lion_kanji/desgin.png",
+      designImage: "/designshelf/images/47_lion_kanji/desgin.png",
       price: "¥2,300",
       amazonLink: "https://www.amazon.co.jp/dp/B0HT77JZ21?tag=designshelf-22&linkCode=ll2",
-      carouselImages: ["/designshelf/images/47_lion_kanji/tshirt.jpg"],
+      carouselImages: ["/designshelf/images/47_lion_kanji/desgin.png"],
       features: [
         "漢字の「王」と、たてがみのあるライオンの顔を並べたワンポイント。百獣の王をゆるいタッチで表したデザイン。",
         "文字と動物を左右に置いたシンプルな構図で、白や淡い色のTシャツでも柄が読みやすい。"
@@ -1826,10 +1825,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          longsleeve: "jp/long_sleeve.jpg",
+          longsleeve: "design.png",
           sweat: "jp/sweat_model.png",
-          hoodie: "jp/hoodie.jpg",
-          ziphoodie: "jp/zip_hoodie.jpg",
+          hoodie: "design.png",
+          ziphoodie: "design.png",
         },
       },
       features: [
@@ -1861,10 +1860,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          longsleeve: "jp/long_sleeve.jpg",
-          sweat: "jp/sweat.jpg",
+          longsleeve: "design.png",
+          sweat: "design.png",
           hoodie: "jp/hoodie_model.png",
-          ziphoodie: "jp/zip_hoodie.jpg",
+          ziphoodie: "design.png",
         },
       },
       features: [
@@ -1886,18 +1885,20 @@ export default function OddCatalog({ category }: { category: string | null }) {
       id: 325,
       title: "向かい合うサンタ",
       image: "/designshelf/images/48_santa_sunglasses/tshirt_model.png",
-      designImage: "/designshelf/images/48_santa_sunglasses/sweat_model.png",
+      designImage: "/designshelf/images/48_santa_sunglasses/tshirt_model2.png",
       price: "¥2,300",
       amazonLink: "https://www.amazon.co.jp/dp/B0HTCJLW98?customId=B0FJKL4LWG&customizationToken=MC_Assembly_1%23B0FJKL4LWG&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=a269191dbb8a10ffbc6a537f9f8c76c1&ref_=as_li_ss_tl",
       jpAssets: {
         root: "/designshelf/images/48_santa_sunglasses",
-        design: "sweat_model.png",
+        design: "tshirt_model2.png",
         slots: {
           tshirt: "tshirt_model.png",
-          longsleeve: "tshirt_model.png",
-          sweat: "sweat_model.png",
         },
       },
+      carouselImages: [
+        "/designshelf/images/48_santa_sunglasses/tshirt_model.png",
+        "/designshelf/images/48_santa_sunglasses/tshirt_model2.png",
+      ],
       features: [
         "サングラスをかけたサンタの顔を、左右で向かい合わせたワンポイント。",
         "白や緑の生地に、白ひげと赤が映えるクリスマス向けのイラスト。"
@@ -1914,11 +1915,11 @@ export default function OddCatalog({ category }: { category: string | null }) {
       id: 323,
       title: "寅とトラ",
       featurePageHref: "/odd/tiger-t-shirts",
-      image: "/designshelf/images/46_tora_kanji/tshirt.jpg",
-      designImage: "/designshelf/images/46_tora_kanji/tshirt.jpg",
+      image: "/designshelf/images/46_tora_kanji/desgin.png",
+      designImage: "/designshelf/images/46_tora_kanji/desgin.png",
       price: "¥2,300",
       amazonLink: "https://www.amazon.co.jp/dp/B0HT776WYQ?tag=designshelf-22&linkCode=ll2",
-      carouselImages: ["/designshelf/images/46_tora_kanji/tshirt.jpg"],
+      carouselImages: ["/designshelf/images/46_tora_kanji/desgin.png"],
       features: [
         "漢字の「寅」と、口を開けた虎の顔を並べたワンポイント。干支の虎をゆるいタッチで表したデザイン。",
         "文字と動物を左右に置いたシンプルな構図で、白や淡い色のTシャツでも柄が読みやすい。"
@@ -1941,10 +1942,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
         design: "design.png",
         slots: {
           tshirt: "jp/tshirt_model.jpg",
-          longsleeve: "jp/long_sleeve.jpg",
-          sweat: "jp/sweat.jpg",
+          longsleeve: "design.png",
+          sweat: "design.png",
           hoodie: "jp/hoodie_model.png",
-          ziphoodie: "jp/zip_hoodie.jpg",
+          ziphoodie: "design.png",
         },
       },
       features: [

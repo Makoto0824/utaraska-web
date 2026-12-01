@@ -9,7 +9,7 @@ const products: CollectionProduct[] = [
   {
     id: 323,
     title: '寅とトラ',
-    image: '/designshelf/images/46_tora_kanji/tshirt.jpg',
+    image: '/designshelf/images/46_tora_kanji/desgin.png',
     summary: '漢字の「寅」と、口を開けた虎の顔を並べたデザインです。',
     offers: [
       { name: 'Tシャツ', price: '¥2,300', amazonLink: 'https://www.amazon.co.jp/dp/B0HT776WYQ?tag=designshelf-22&linkCode=ll2' },

@@ -146,7 +146,7 @@ export default function YuruStyleJapan() {
       ],
       carouselImages: [
         "/designshelf/images/33_panda/jp/tshirt_model.jpg",
-        "/designshelf/images/33_panda/jp/swet.jpg",
+        "/designshelf/images/33_panda/design.png",
         "/designshelf/images/33_panda/jp/hoodie_model.jpg"
       ]
     },
@@ -187,7 +187,7 @@ export default function YuruStyleJapan() {
       carouselImages: [
         "/designshelf/images/30_hannya/jp/30_tshirt_model_jp.jpg",
         "/designshelf/images/30_hannya/hoodie/30_hannya_model_hoodie.png",
-        "/designshelf/images/30_hannya/jp/zip_hoodie.jpg",
+        "/designshelf/images/30_hannya/design.png",
         "/designshelf/images/30_hannya/30_hannya_design.png"
       ]
     },
