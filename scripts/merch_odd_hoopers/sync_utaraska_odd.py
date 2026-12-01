@@ -39,7 +39,11 @@ def design_key_for_index(i: int) -> str:
 
 
 def product_id_for_index(i: int) -> int:
-    return PRODUCT_ID_BASE + i - 1
+    # 0001–0010 は 277–286。287 以降はフィギュアが使うので、0011 以降は 326 から。
+    legacy = PRODUCT_ID_BASE + i - 1
+    if legacy < 287:
+        return legacy
+    return 326 + (i - 11)
 
 
 def load_source_rows() -> list[dict[str, str]]:
@@ -96,12 +100,9 @@ def sync_web_listings(rows: list[dict[str, str]], dry_run: bool = False) -> dict
             if image_filename not in IMAGE_FILENAME_TO_DIR:
                 raise KeyError(f"unknown image_filename: {image_filename}")
             folder = IMAGES_ROOT / IMAGE_FILENAME_TO_DIR[image_filename]
-            design = folder / "design.png"
-            tshirt = folder / "t_shirt.jpg"
-            if not design.is_file():
-                raise FileNotFoundError(f"missing design.png: {design}")
-            if not tshirt.is_file():
-                raise FileNotFoundError(f"missing t_shirt.jpg: {tshirt}")
+            design = next((folder / name for name in ("design.png", "design.jpg") if (folder / name).is_file()), None)
+            if design is None:
+                raise FileNotFoundError(f"missing design.png or design.jpg: {folder}")
             resolve_artwork_path(image_filename)
             catalog_errors = validate_catalog_ts_against_source([row])
             if catalog_errors:

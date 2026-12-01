@@ -5,6 +5,8 @@ export type OddHooperCatalogEntry = {
   designKey: string;
   imageFilename: string;
   folder: string;
+  /** 未指定は design.png。仮画像だけ design.jpg */
+  designFile?: string;
   brand: string;
   title: string;
   bullet1: string;
@@ -28,9 +30,128 @@ export const ODD_HOOPERS_IMAGE_DIR: Record<string, string> = {
   'pandunk.png': 'pandunk',
   'slam_pandunk1.png': 'slampandunk1',
   'slam_pandunk2.png': 'slampandunk2',
+  'basketball_wide_flame.png': 'basketball_wide_flame',
+  'basketball_fire.png': 'basketball_fire',
+  'oni_green_dunk.png': 'oni_green_dunk',
+  'oni_yellow_rebound.png': 'oni_yellow_rebound',
+  'oni_blue_jump.png': 'oni_blue_jump',
+  'oni_dribble.png': 'oni_dribble',
+  'panda_balance.png': 'panda_balance',
 };
 
 export const ODD_HOOPERS_CATALOG: OddHooperCatalogEntry[] = [
+  {
+    id: 326,
+    designKey: 'odd-hoopers-0011',
+    imageFilename: 'basketball_wide_flame.png',
+    folder: 'basketball_wide_flame',
+    designFile: 'design.jpg',
+    brand: 'ODD HOOPERS',
+    title: 'バスケットボール 炎 バスケ ワイドフレイム ストリート',
+    bullet1:
+      'バスケットボールの左右に大きく広がる赤い炎を描いた横長のスポーツデザイン。ストリートファッションにも合わせやすいイラストです。',
+    bullet2:
+      'バスケットボール好き、バスケ部員、ストリートバスケや炎のモチーフが好きな方に。力強いスポーツデザインを楽しめます。',
+    description:
+      'オレンジ色のバスケットボールと横方向に燃え広がる赤い炎を組み合わせたオリジナルイラスト。複数の炎が生み出す大胆なシルエットで、バスケへの情熱と躍動感を表現しています。スポーツ好きやストリートファッション好きにおすすめです。',
+    amazonUrl: 'https://www.amazon.co.jp/dp/B0HT6JW58C?tag=designshelf-22&linkCode=ll2',
+  },
+  {
+    id: 327,
+    designKey: 'odd-hoopers-0012',
+    imageFilename: 'basketball_fire.png',
+    folder: 'basketball_fire',
+    designFile: 'design.jpg',
+    brand: 'ODD HOOPERS',
+    title: 'バスケットボール 炎 バスケ ファイヤー スポーツデザイン',
+    bullet1:
+      'オレンジ色のバスケットボールを左右の赤い炎で囲んだ、力強くシンプルなスポーツデザイン。バスケへの情熱を表現しています。',
+    bullet2:
+      'バスケ部員、バスケットボールプレイヤー、コーチ、スポーツ観戦やストリートバスケが好きな方におすすめです。',
+    description:
+      'バスケットボールと燃え上がる赤い炎を組み合わせたスポーツイラスト。無駄のないシンプルな構成と鮮やかな配色で、バスケへの熱い情熱を表現しています。バスケットボールファンや力強いスポーツモチーフが好きな方におすすめです。',
+    amazonUrl: 'https://www.amazon.co.jp/dp/B0HT6GYTT1?tag=designshelf-22&linkCode=ll2',
+  },
+  {
+    id: 328,
+    designKey: 'odd-hoopers-0013',
+    imageFilename: 'oni_green_dunk.png',
+    folder: 'oni_green_dunk',
+    designFile: 'design.jpg',
+    brand: 'ODD HOOPERS',
+    title: 'バスケ 緑鬼 バスケットボール ダンクシュート 和風 妖怪',
+    bullet1:
+      'バスケットボールを片手に持って空中へ飛び上がる緑鬼。ダンクシュートをイメージした躍動感とコミカルな表情が特徴です。',
+    bullet2:
+      'バスケットボール好き、バスケ部、ダンクシュートやストリートバスケ、日本の鬼や妖怪が好きな方におすすめです。',
+    description:
+      '緑色の鬼が豪快なダンクシュートに挑む姿を描いたオリジナルスポーツイラスト。日本の伝統的な鬼と現代のバスケットボールを組み合わせ、個性的で遊び心のあるキャラクターに仕上げました。バスケ好きや和風キャラクター好きにおすすめのデザインです。',
+    amazonUrl: 'https://www.amazon.co.jp/dp/B0HT5BK421?tag=designshelf-22&linkCode=ll2',
+  },
+  {
+    id: 329,
+    designKey: 'odd-hoopers-0014',
+    imageFilename: 'oni_yellow_rebound.png',
+    folder: 'oni_yellow_rebound',
+    designFile: 'design.jpg',
+    brand: 'ODD HOOPERS',
+    title: 'バスケ 黄鬼 バスケットボール リバウンド 和風 妖怪イラスト',
+    bullet1:
+      'バスケットボールを両手で頭上に掲げる黄鬼のオリジナルイラスト。日本の鬼とバスケを組み合わせた、ユーモアあふれるキャラクターデザインです。',
+    bullet2:
+      'バスケ部員、バスケットボールプレイヤー、鬼や妖怪、日本文化が好きな方に。スポーツ観戦や普段着にも楽しめる個性的なデザインです。',
+    description:
+      '日本の鬼をモチーフにしたバスケットボールシリーズ。黄色い鬼が両手でボールを掲げる姿を、コミカルな表情と大胆な色使いで描いています。バスケ好きはもちろん、和風イラストや妖怪、ユニークなスポーツキャラクターが好きな方にもおすすめです。',
+    amazonUrl: 'https://www.amazon.co.jp/dp/B0HT573MHG?tag=designshelf-22&linkCode=ll2',
+  },
+  {
+    id: 330,
+    designKey: 'odd-hoopers-0015',
+    imageFilename: 'oni_blue_jump.png',
+    folder: 'oni_blue_jump',
+    designFile: 'design.jpg',
+    brand: 'ODD HOOPERS',
+    title: 'バスケ 青鬼 バスケットボール ジャンプシュート 和風 妖怪',
+    bullet1:
+      '大きな口を開けた青鬼がバスケットボールを頭上に構える、躍動感のあるオリジナルイラスト。コミカルなシュートポーズが特徴です。',
+    bullet2:
+      'バスケ好き、バスケ部員、シュート練習が好きなプレイヤーや、日本の鬼、妖怪、ユニークなキャラクターが好きな方に。',
+    description:
+      '青鬼がバスケットボールのシュートに挑む姿を描いた、遊び心あふれるスポーツデザイン。鮮やかな青色とオレンジ色のボール、大きく開いた口が印象的です。日本の妖怪文化とバスケの楽しさを組み合わせたオリジナルキャラクターイラストです。',
+    amazonUrl: 'https://www.amazon.co.jp/dp/B0HT53RYGY?tag=designshelf-22&linkCode=ll2',
+  },
+  {
+    id: 331,
+    designKey: 'odd-hoopers-0016',
+    imageFilename: 'oni_dribble.png',
+    folder: 'oni_dribble',
+    designFile: 'design.jpg',
+    brand: 'ODD HOOPERS',
+    title: 'バスケ 鬼 バスケットボール ドリブル 和風 妖怪キャラクター',
+    bullet1:
+      'たくましい体格の鬼が低い姿勢でバスケットボールを操るオリジナルイラスト。力強さとユーモアを兼ね備えたデザインです。',
+    bullet2:
+      'バスケ部員、バスケットボールプレイヤー、ドリブルやストリートバスケ、日本の鬼や妖怪が好きな方におすすめです。',
+    description:
+      '日本の鬼をバスケットボールプレイヤーとして描いたオリジナルスポーツデザイン。大きな体格と低いドリブル姿勢、独特の表情が特徴です。バスケの力強さと日本の妖怪文化をコミカルに組み合わせた、個性豊かなキャラクターイラストです。',
+    amazonUrl: 'https://www.amazon.co.jp/dp/B0HT53QH51?tag=designshelf-22&linkCode=ll2',
+  },
+  {
+    id: 332,
+    designKey: 'odd-hoopers-0017',
+    imageFilename: 'panda_balance.png',
+    folder: 'panda_balance',
+    designFile: 'design.jpg',
+    brand: 'ODD HOOPERS',
+    title: 'バスケ パンダ バスケットボール かわいい 動物イラスト',
+    bullet1:
+      '頭の上にバスケットボールを乗せてバランスを取る、かわいいパンダのオリジナルイラスト。とぼけた表情が特徴です。',
+    bullet2:
+      'パンダ好き、動物好き、バスケットボールファンやバスケ部員に。子供から大人まで楽しめるユーモアのあるデザインです。',
+    description:
+      'かわいいパンダとバスケットボールを組み合わせたオリジナルアニマルデザイン。頭の上でボールのバランスを取るパンダのコミカルな姿を、シンプルな線と色使いで表現しました。バスケ好きや動物好きの日常を楽しく彩るキャラクターイラストです。',
+    amazonUrl: 'https://www.amazon.co.jp/dp/B0HT529124?tag=designshelf-22&linkCode=ll2',
+  },
   {
     id: 277,
     designKey: 'odd-hoopers-0001',
@@ -186,7 +307,8 @@ const ODD_HOOPERS_DESIGN_FILE = 'design.png';
 
 export function buildOddHooperProduct(entry: OddHooperCatalogEntry) {
   const root = `/designshelf/images/odd_hoopers/${entry.folder}`;
-  const designUrl = `${root}/${ODD_HOOPERS_DESIGN_FILE}`;
+  const designFile = entry.designFile ?? ODD_HOOPERS_DESIGN_FILE;
+  const designUrl = `${root}/${designFile}`;
   const amazonLink = entry.amazonUrl;
   return {
     id: entry.id,
@@ -198,9 +320,9 @@ export function buildOddHooperProduct(entry: OddHooperCatalogEntry) {
     amazonLink,
     jpAssets: {
       root,
-      design: ODD_HOOPERS_DESIGN_FILE,
+      design: designFile,
       slots: {
-        tshirt: ODD_HOOPERS_DESIGN_FILE,
+        tshirt: designFile,
       },
     },
     features: [entry.bullet1, entry.bullet2] as [string, string],

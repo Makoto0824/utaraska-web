@@ -25,6 +25,13 @@ IMAGE_FILENAME_TO_DIR: dict[str, str] = {
     "pandunk.png": "pandunk",
     "slam_pandunk1.png": "slampandunk1",
     "slam_pandunk2.png": "slampandunk2",
+    "basketball_wide_flame.png": "basketball_wide_flame",
+    "basketball_fire.png": "basketball_fire",
+    "oni_green_dunk.png": "oni_green_dunk",
+    "oni_yellow_rebound.png": "oni_yellow_rebound",
+    "oni_blue_jump.png": "oni_blue_jump",
+    "oni_dribble.png": "oni_dribble",
+    "panda_balance.png": "panda_balance",
 }
 
 LISTING_FIELDS = [
@@ -68,9 +75,10 @@ def resolve_artwork_path(image_filename: str) -> Path:
     amazon_path = IMAGES_ROOT / folder / "amazon" / image_filename
     if amazon_path.is_file():
         return amazon_path
-    design_path = IMAGES_ROOT / folder / "design.png"
-    if design_path.is_file():
-        return design_path
+    for name in ("design.png", "design.jpg"):
+        design_path = IMAGES_ROOT / folder / name
+        if design_path.is_file():
+            return design_path
     raise FileNotFoundError(f"no artwork for {image_filename} under {IMAGES_ROOT / folder}")
 
 

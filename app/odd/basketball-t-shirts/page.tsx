@@ -10,7 +10,7 @@ const faqs: CollectionFaq[] = [
   {
     question: 'どんな柄がありますか？',
     answer:
-      '黒猫、ドクロの海賊、忍者、パンダがバスケットボールと一緒に描かれたTシャツです。ダンクやドリブルなど、柄ごとにポーズが違います。',
+      '黒猫、ドクロの海賊、忍者、パンダ、鬼、炎がバスケットボールと一緒に描かれたTシャツです。ダンクやドリブルなど、柄ごとにポーズが違います。',
   },
   {
     question: '値段はいくらですか？',
@@ -31,7 +31,7 @@ export const metadata = collectionMetadata({
   title,
   description,
   path,
-  image: ODD_HOOPERS_PRODUCTS[0]?.image ?? '/designshelf/images/logo.png',
+  image: '/designshelf/images/odd_hoopers/basketball_cat/design.png',
   imageAlt: '黒猫がバスケットボールを抱えるイラスト',
 });
 
@@ -42,7 +42,7 @@ export default function BasketballTShirtsPage() {
       name="バスケTシャツ"
       description={description}
       h1="ODD HOOPERSのバスケTシャツ"
-      lead="ボールを抱える黒猫、ダンクを決めるパンダ、ドリブルする忍者。バスケットボールをテーマに、ウタラスカが描いたオリジナルイラストのTシャツです。普段着やバスケ観戦に、好きな柄を選べます。"
+      lead="ボールを抱える黒猫、ダンクを決めるパンダ、ドリブルする忍者、シュートする鬼、燃えるボール。バスケットボールをテーマに、ウタラスカが描いたオリジナルイラストのTシャツです。普段着やバスケ観戦に、好きな柄を選べます。"
       brand="ODD HOOPERS"
       products={ODD_HOOPERS_PRODUCTS.map((product) => ({
         id: product.id,
