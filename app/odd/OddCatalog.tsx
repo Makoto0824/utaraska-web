@@ -224,9 +224,10 @@ function buildOddToyFigureProduct(
 
 /** タップ時はカルーセル表示中の画像をシンプル拡大（風神雷神などと同じ） */
 const SIMPLE_IMAGE_POPUP_PRODUCT_IDS = new Set([
-  102, 103, 104, 105, 106, 107, 108, 112, 113, 114, 117, 128, 129, 130, 131, 132, 133, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 263, 264, 265, 266, 267, 268, 271, 272, 273, 274, 275, 276,
+  102, 103, 104, 105, 106, 107, 108, 112, 113, 114, 117, 128, 129, 130, 131, 132, 133, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 263, 264, 265, 266, 267, 268, 271, 272, 273, 274, 275,   276,
   323,
   324,
+  325,
   ...ORIGINAL_ART_CATALOG.map((entry) => entry.id),
   ...ODD_HOOPERS_PRODUCT_IDS,
   ...BASE_FIGURE_PRODUCT_IDS,
@@ -238,6 +239,7 @@ const NEW_BADGE_PRODUCT_IDS = new Set([
   ...ODD_HOOPERS_PRODUCT_IDS,
   323,
   324,
+  325,
 ]);
 
 /** 売り切れ表示（#002 / #004 / #006 / #007 / #009 / #011-2） */
@@ -254,7 +256,7 @@ function showsNewBadge(product: { id: number; endDate?: string }): boolean {
 }
 
 /** バリエーションに videoUrl がなくても商品単位のリールを一覧末尾に1本出す対象 */
-const PRODUCT_REEL_FALLBACK_IDS = new Set([128, 129, 130, 131, 132, 133]);
+const PRODUCT_REEL_FALLBACK_IDS = new Set([128, 129, 130, 131, 132, 133, 325]);
 
 /** 長袖Tシャツ3商品（102・132・133）。長袖フィルタ時は一覧末尾の共有リールを出さない（132・133でフォールバックが出ていた） */
 const NO_SHARED_REEL_WHEN_LONGSLEEVE_FILTER_IDS = new Set([102, 132, 133]);
@@ -392,7 +394,12 @@ function getResolvedCarouselImages(
   if (one) {
     const prefix =
       wearFilter === 'tshirt' ? (jp.carouselPrefix ?? []) : [];
-    return [...prefix, one, designUrl];
+    const seen = new Set<string>();
+    return [...prefix, one, designUrl].filter((url) => {
+      if (!url || seen.has(url)) return false;
+      seen.add(url);
+      return true;
+    });
   }
   return fallback;
 }
@@ -1876,6 +1883,34 @@ export default function OddCatalog({ category }: { category: string | null }) {
       carouselImages: ["/designshelf/images/3_tiger/design.png"],
     },
     {
+      id: 325,
+      title: "向かい合うサンタ",
+      image: "/designshelf/images/48_santa_sunglasses/tshirt_model.png",
+      designImage: "/designshelf/images/48_santa_sunglasses/sweat_model.png",
+      price: "¥2,300",
+      amazonLink: "https://www.amazon.co.jp/dp/B0HTCJLW98?customId=B0FJKL4LWG&customizationToken=MC_Assembly_1%23B0FJKL4LWG&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=a269191dbb8a10ffbc6a537f9f8c76c1&ref_=as_li_ss_tl",
+      jpAssets: {
+        root: "/designshelf/images/48_santa_sunglasses",
+        design: "sweat_model.png",
+        slots: {
+          tshirt: "tshirt_model.png",
+          longsleeve: "tshirt_model.png",
+          sweat: "sweat_model.png",
+        },
+      },
+      features: [
+        "サングラスをかけたサンタの顔を、左右で向かい合わせたワンポイント。",
+        "白や緑の生地に、白ひげと赤が映えるクリスマス向けのイラスト。"
+      ],
+      description: "赤帽子に白ひげ、星の入ったサングラスのサンタを左右に並べたイラストです。顔は大きく、遠くからでもサンタだと分かる形にしています。クリスマスの普段着に使いやすい一枚です。",
+      videoUrl: "https://www.instagram.com/p/DgacFSMEx1e/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+      variations: [
+        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://www.amazon.co.jp/dp/B0HTCJLW98?customId=B0FJKL4LWG&customizationToken=MC_Assembly_1%23B0FJKL4LWG&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=a269191dbb8a10ffbc6a537f9f8c76c1&ref_=as_li_ss_tl" },
+        { name: "長袖Tシャツ", price: "¥2,750", amazonLink: "https://www.amazon.co.jp/dp/B0HTCHX3C5?customId=B078RWLY49&customizationToken=MC_Assembly_1%23B078RWLY49&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=480176a85d79d124da224e7d2f410e04&ref_=as_li_ss_tl" },
+        { name: "トレーナー", price: "¥3,960", amazonLink: "https://www.amazon.co.jp/dp/B0HTCDHD12?customId=B078RZCQZR&customizationToken=MC_Assembly_1%23B078RZCQZR&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=26be59b587f1c60c4f94d730b2905e71&ref_=as_li_ss_tl" },
+      ],
+    },
+    {
       id: 323,
       title: "寅とトラ",
       featurePageHref: "/odd/tiger-t-shirts",
@@ -1975,8 +2010,8 @@ export default function OddCatalog({ category }: { category: string | null }) {
     .sort((a, b) => {
       const pinOrder =
         wearFilter === 'figure' || wearFilter === 'all'
-          ? [...BASE_FIGURE_PIN_ORDER, 323, 324, ...ODD_HOOPERS_PIN_ORDER, 276]
-          : [323, 324, ...ODD_HOOPERS_PIN_ORDER, 276];
+          ? [...BASE_FIGURE_PIN_ORDER, 325, 323, 324, ...ODD_HOOPERS_PIN_ORDER, 276]
+          : [325, 323, 324, ...ODD_HOOPERS_PIN_ORDER, 276];
       const aIdx = pinOrder.indexOf(a.id);
       const bIdx = pinOrder.indexOf(b.id);
       if (aIdx === -1 && bIdx === -1) return 0;
