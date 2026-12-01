@@ -32,7 +32,7 @@ export const metadata = collectionMetadata({
   description,
   path,
   image: ODD_HOOPERS_PRODUCTS[0]?.image ?? '/designshelf/images/logo.png',
-  imageAlt: '黒猫がバスケットボールを抱えるTシャツ',
+  imageAlt: '黒猫がバスケットボールを抱えるイラスト',
 });
 
 export default function BasketballTShirtsPage() {

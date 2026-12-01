@@ -182,24 +182,25 @@ export const ODD_HOOPERS_CATALOG: OddHooperCatalogEntry[] = [
   },
 ];
 
-const ODD_HOOPERS_TSHIRT_SLOT = 't_shirt.jpg';
+const ODD_HOOPERS_DESIGN_FILE = 'design.png';
 
 export function buildOddHooperProduct(entry: OddHooperCatalogEntry) {
   const root = `/designshelf/images/odd_hoopers/${entry.folder}`;
+  const designUrl = `${root}/${ODD_HOOPERS_DESIGN_FILE}`;
   const amazonLink = entry.amazonUrl;
   return {
     id: entry.id,
     title: entry.title,
     brand: entry.brand,
-    image: `${root}/${ODD_HOOPERS_TSHIRT_SLOT}`,
-    designImage: `${root}/design.png`,
+    image: designUrl,
+    designImage: designUrl,
     price: TSHIRT_PRICE,
     amazonLink,
     jpAssets: {
       root,
-      design: 'design.png',
+      design: ODD_HOOPERS_DESIGN_FILE,
       slots: {
-        tshirt: ODD_HOOPERS_TSHIRT_SLOT,
+        tshirt: ODD_HOOPERS_DESIGN_FILE,
       },
     },
     features: [entry.bullet1, entry.bullet2] as [string, string],
