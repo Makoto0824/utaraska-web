@@ -5,6 +5,13 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { UtaraskaCorporateLink } from '@/lib/designshelf/UtaraskaCorporateLink';
 import { ShopRegionSwitch } from '@/lib/designshelf/ShopRegionSwitch';
+import {
+  EN_US_EXTRA_DESIGNS,
+  EN_US_OFFERS,
+  EN_WEAR_FILTERS,
+  type EnOffer,
+  type EnWear,
+} from '@/lib/designshelf/enUsOffers';
 
 export default function DesignShelf() {
   const [expandedDetails, setExpandedDetails] = useState<number | null>(null);
@@ -14,9 +21,12 @@ export default function DesignShelf() {
   const [isZoomed, setIsZoomed] = useState(false);
   const [carouselIndices, setCarouselIndices] = useState<Record<number, number>>({});
   const [simpleImagePopup, setSimpleImagePopup] = useState<string | null>(null);
+  const [wearFilter, setWearFilter] = useState<EnWear | 'all'>('tshirt');
 
   const YURU_STYLE_JAPAN_AMAZON_URL =
     "https://www.amazon.com/s?rh=n%3A7141123011%2Cp_4%3AYuru%2BStyle%2BJapan&ref=bl_sl_s_ap_web_7141123011";
+  const ODD_HOOPERS_AMAZON_URL =
+    "https://www.amazon.com/s?rh=n%3A7141123011%2Cp_4%3AODD%2BHOOPERS&ref=bl_sl_s_ap_web_7141123011";
 
   // ESCキーでポップアップを閉じる
   useEffect(() => {
@@ -43,7 +53,14 @@ export default function DesignShelf() {
     const product = products.find(p => p.id === productId);
     if (product) {
       // ID 118、119、120、121、122、124、125、127、128の商品の場合はシンプルな画像拡大モーダルを使用
-      if ((productId === 118 || productId === 119 || productId === 120 || productId === 121 || productId === 122 || productId === 124 || productId === 125 || productId === 127 || productId === 128) && product.carouselImages && product.carouselImages.length > 0) {
+      const simplePopupIds = new Set([
+        118, 119, 120, 121, 122, 124, 125, 127, 128,
+        276, 323, 324, 325,
+        277, 278, 279, 280, 281, 282, 283, 284, 285, 286,
+        326, 327, 328, 329, 330, 331, 332,
+        333, 334, 335, 336,
+      ]);
+      if (simplePopupIds.has(productId) && product.carouselImages && product.carouselImages.length > 0) {
         const currentImageIndex = carouselIndices[productId] ?? 0;
         const currentImage = product.carouselImages[currentImageIndex];
         setSimpleImagePopup(currentImage);
@@ -170,6 +187,7 @@ export default function DesignShelf() {
     name: string;
     price: string;
     amazonLink: string;
+    category?: EnWear;
   };
 
   type Product = {
@@ -191,8 +209,90 @@ export default function DesignShelf() {
     carouselImages?: string[]; // カルーセル用の画像配列
   };
 
-  // T-shirt products (Amazon US only, $18.99)
-  const products: Product[] = [
+  // Amazon.com T-shirts. Standard tee price on this page is $18.99.
+  const usTee = (asin: string) => `https://www.amazon.com/dp/${asin}`;
+  const illustrationTee = (
+    id: number,
+    title: string,
+    brand: string,
+    src: string,
+    asin: string,
+    features: [string, string],
+    description: string,
+  ): Product => ({
+    id,
+    title,
+    brand,
+    image: src,
+    designImage: src,
+    price: "$18.99",
+    amazonLink: usTee(asin),
+    features: [...features],
+    description,
+    carouselImages: [src],
+  });
+
+  const baseProducts: Product[] = [
+    {
+      id: 325,
+      title: "Funny Santa Claus Sunglasses Christmas Holiday Cartoon",
+      brand: "Yuru Style Japan",
+      image: "/designshelf/images/48_santa_sunglasses/tshirt_model.png",
+      designImage: "/designshelf/images/48_santa_sunglasses/tshirt_model2.png",
+      modelImage: "/designshelf/images/48_santa_sunglasses/tshirt_model.png",
+      price: "$18.99",
+      amazonLink: usTee("B0HTCMSWTC"),
+      features: [
+        "Two Santas in sunglasses face each other in a playful Christmas cartoon.",
+        "A holiday graphic for anyone who likes Santa, sunglasses, and a relaxed illustration."
+      ],
+      description: "Facing Santas in sunglasses, drawn as a simple Christmas cartoon. The pair is placed at the chest so the motif stays easy to read.",
+      carouselImages: [
+        "/designshelf/images/48_santa_sunglasses/tshirt_model.png",
+        "/designshelf/images/48_santa_sunglasses/tshirt_model2.png"
+      ]
+    },
+    illustrationTee(
+      323,
+      "Cute Tiger with Japanese Kanji Zodiac Cartoon",
+      "Yuru Style Japan",
+      "/designshelf/images/46_tora_kanji/desgin.png",
+      "B0HT74514M",
+      [
+        "The kanji for tiger sits with a tiger face in a bold, simple cartoon.",
+        "A zodiac graphic for tiger fans and anyone who likes Japanese characters."
+      ],
+      "A tiger face paired with the kanji 寅. Thick shapes keep the animal and the character readable at a glance."
+    ),
+    illustrationTee(
+      324,
+      "Cute Lion Japanese Kanji King Funny Animal Cartoon",
+      "Yuru Style Japan",
+      "/designshelf/images/47_lion_kanji/desgin.png",
+      "B0HT77LYWX",
+      [
+        "The kanji for king sits with a lion face in a playful cartoon.",
+        "A graphic for lion fans and anyone who likes Japanese characters."
+      ],
+      "A lion face paired with the kanji 王. The contrast between the character and the animal makes the design easy to recognize."
+    ),
+    illustrationTee(326, "Basketball with Wide Red Flames Streetball Art", "ODD HOOPERS", "/designshelf/images/odd_hoopers/basketball_wide_flame/design.jpg", "B0HT6HY3GT", ["A basketball set between wide red flames in a horizontal streetball graphic.", "For basketball fans who like bold flame art."], "An orange basketball between long red flames. The wide silhouette is built for a chest print."),
+    illustrationTee(327, "Basketball Fire Flames Bold Sports Design", "ODD HOOPERS", "/designshelf/images/odd_hoopers/basketball_fire/design.jpg", "B0HT6SPJLW", ["An orange basketball framed by two red flames.", "A compact sports graphic for basketball fans."], "A basketball with a flame on each side. The colors stay limited so the ball and the fire read quickly."),
+    illustrationTee(328, "Funny Green Oni Basketball Dunk Japanese Yokai Monster", "ODD HOOPERS", "/designshelf/images/odd_hoopers/oni_green_dunk/design.jpg", "B0HT5DR25M", ["A green oni leaps with a basketball in a dunk pose.", "For fans of basketball and Japanese yokai characters."], "A green oni jumping toward a dunk. The pose mixes a monster from Japanese folklore with a basketball move."),
+    illustrationTee(329, "Funny Japanese Oni Basketball Rebound Yokai Monster", "ODD HOOPERS", "/designshelf/images/odd_hoopers/oni_yellow_rebound/design.jpg", "B0HT54HD32", ["A yellow oni holds a basketball overhead.", "A yokai character for basketball fans."], "A yellow oni lifts a basketball with both hands. The expression stays comic while the pose reads as a rebound."),
+    illustrationTee(330, "Funny Blue Oni Basketball Jump Shot Japanese Yokai", "ODD HOOPERS", "/designshelf/images/odd_hoopers/oni_blue_jump/design.jpg", "B0HT59G2TL", ["A blue oni jumps into a shot with the ball overhead.", "For fans of basketball and Japanese monster art."], "A blue oni with an open mouth, jumping into a shot. The blue figure and the orange ball carry the design."),
+    illustrationTee(331, "Funny Japanese Oni Basketball Dribbling Yokai Monster", "ODD HOOPERS", "/designshelf/images/odd_hoopers/oni_dribble/design.jpg", "B0HT5BTCDR", ["A sturdy oni dribbles low to the ground.", "A character graphic for basketball and yokai fans."], "An oni in a low dribble. The heavy stance and the ball at the floor make the move clear."),
+    illustrationTee(332, "Cute Panda Balancing a Basketball Funny Animal", "ODD HOOPERS", "/designshelf/images/odd_hoopers/panda_balance/design.jpg", "B0HT58WTL3", ["A panda balances a basketball on its head.", "A small animal graphic for panda and basketball fans."], "A panda standing with a basketball on its head. The pose is simple and the expression stays blank."),
+    illustrationTee(277, "Funny Black Cat Basketball Cute Hoops Lover", "ODD HOOPERS", "/designshelf/images/odd_hoopers/basketball_cat/design.png", "B0HSY2K51Y", ["A black cat with yellow eyes holds a basketball.", "For cat people and basketball fans."], "A black cat clutching an orange basketball. The eyes and the ball are the two bright shapes."),
+    illustrationTee(278, "Basketball Skull and Crossbones Pirate Hoops", "ODD HOOPERS", "/designshelf/images/odd_hoopers/basketball_pirates1/design.png", "B0HSY3491H", ["A skull bites a basketball above crossed bones.", "A pirate-style graphic for basketball fans."], "A skull with a basketball in its teeth and crossbones behind it. The print uses a small set of strong shapes."),
+    illustrationTee(279, "Basketball Pirates Skull Crossbones Funny Hoops", "ODD HOOPERS", "/designshelf/images/odd_hoopers/basketball_pirates2/design.png", "B0HSY1NZ3Z", ["A pirate skull holds a basketball beside hand-lettered type.", "For basketball fans who like skull art."], "A basketball-pirate skull with lettering. The skull and the ball share the same black-and-orange palette."),
+    illustrationTee(280, "Do You Love Basketball Cute Heart Hoops Lover", "ODD HOOPERS", "/designshelf/images/odd_hoopers/do_you_love/design.png", "B0HSY26M1K", ["The words Do You Love Basketball, with a ball and a pink heart.", "A message graphic for basketball fans."], "A typographic design that swaps letters for a basketball and a heart. It is meant to be read in one glance."),
+    illustrationTee(281, "Funny Ninja Basketball Dribbling Japanese Cartoon", "ODD HOOPERS", "/designshelf/images/odd_hoopers/ninja_basketball1/design.png", "B0HSY5T12Z", ["A ninja dribbles a basketball.", "For fans of basketball and ninja characters."], "A ninja in a low dribble. The character keeps a comic face while the ball stays at the floor."),
+    illustrationTee(282, "Funny Ninja Basketball Jumping Japanese Hoops Cartoon", "ODD HOOPERS", "/designshelf/images/odd_hoopers/ninja_basketball2/design.png", "B0HSXYKC4G", ["A ninja jumps with a basketball in one hand.", "A character graphic for basketball and ninja fans."], "A ninja leaving the ground with the ball. The jump is the whole picture."),
+    illustrationTee(283, "Cute Panda Inside a Basketball Funny Animal", "ODD HOOPERS", "/designshelf/images/odd_hoopers/panda_in_ball/design.png", "B0HSXTVVCN", ["A panda sits inside a basketball.", "For panda fans and basketball fans."], "A panda tucked into an open basketball. The ball is large and the panda is small."),
+    illustrationTee(284, "Funny Panda Basketball Big Mouth Cartoon Animal Hoops", "ODD HOOPERS", "/designshelf/images/odd_hoopers/pandunk/design.png", "B0HSY2BYMN", ["A big-mouthed panda jumps with a basketball.", "A comic animal graphic for basketball fans."], "A panda with a wide-open mouth, jumping with a basketball. The face does most of the work."),
+    illustrationTee(285, "Funny Panda Slam Dunk Basketball Hoop Cartoon", "ODD HOOPERS", "/designshelf/images/odd_hoopers/slampandunk1/design.png", "B0HSXWRDXH", ["A panda jumps toward a basketball hoop.", "For fans of dunks and panda characters."], "A panda rising toward the rim. The hoop makes the dunk readable without extra detail."),
+    illustrationTee(286, "Funny Panda Basketball Slam Dunk Cartoon", "ODD HOOPERS", "/designshelf/images/odd_hoopers/slampandunk2/design.png", "B0HSXYFHB7", ["A side-view panda with a huge mouth next to a basketball.", "A comic animal graphic for basketball fans."], "A panda in profile with an open mouth and a basketball. The shape is flat and easy to spot."),
     {
       id: 268,
       title: "Face-to-Face Tiger Illustration 2 (Relaxed Style)",
@@ -325,9 +425,9 @@ export default function DesignShelf() {
     },
     {
       id: 104,
-      title: "Face-to-Face Dragon Illustration (Relaxed Style)",
+      title: "Japanese Dragon Face Art Design",
       brand: "Yuru Style Japan",
-      image: "/designshelf/images/6_dragondragon/jp/tshirt_model.jpg",
+      image: "/designshelf/images/6_dragondragon/design.png",
       designImage: "/designshelf/images/6_dragondragon/design.png",
       modelImage: "/designshelf/images/6_dragondragon/jp/tshirt_model.jpg",
       price: "$18.99",
@@ -340,7 +440,6 @@ export default function DesignShelf() {
         "This design features symmetrically placed dragon faces in a playful, relaxed Japanese art style. It fits art, streetwear, Asian motifs, wa patterns, and oriental design genres. The deformed dragon expressions are catchy and work as an accent for any outfit, for anyone who enjoys distinctive fashion—or as a gift.",
       videoUrl: "https://www.instagram.com/reel/DWYyGmEgUvG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       carouselImages: [
-        "/designshelf/images/6_dragondragon/jp/tshirt_model.jpg",
         "/designshelf/images/6_dragondragon/design.png"
       ]
     },
@@ -348,11 +447,18 @@ export default function DesignShelf() {
       id: 128,
       title: "Skull Calavera Kanji Katakana Duck",
       brand: "Yuru Style Japan",
-      image: "/designshelf/images/40_skull/en/tshirt_model.jpg",
+      image: "/designshelf/images/40_skull/design.png",
       designImage: "/designshelf/images/40_skull/design.png",
       modelImage: "/designshelf/images/40_skull/en/tshirt_model.jpg",
       price: "$18.99",
       amazonLink: "https://a.co/d/05Uvxwcj",
+      variations: [
+        { name: "T-Shirt", price: "$18.99", amazonLink: "https://a.co/d/05Uvxwcj" },
+        { name: "Long Sleeve", price: "$21.99", amazonLink: usTee("B0GQQ6X3DT") },
+        { name: "Sweatshirt", price: "$31.99", amazonLink: usTee("B0GQQCNGD3") },
+        { name: "Hoodie", price: "$31.99", amazonLink: usTee("B0GQQFC219") },
+        { name: "Zip Hoodie", price: "$33.99", amazonLink: usTee("B0GSBD7V5W") },
+      ],
       features: [
         "A composition featuring a skull rendered in decorative patterns as the central element, combined with floral and botanical motifs. Calavera style.",
         "A symmetrical composition that accentuates the dragon's expression and contours. The layout, which makes effective use of negative space, ensures the dragon and text maintain a clear presence even when displayed at reduced size."
@@ -360,7 +466,6 @@ export default function DesignShelf() {
       description: "Combining the kanji for 'bone' and the word 'bone' to create a seal-like design.",
       videoUrl: "https://www.instagram.com/reel/DVS3Lj5AR4C/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       carouselImages: [
-        "/designshelf/images/40_skull/en/tshirt_model.jpg",
         "/designshelf/images/40_skull/design.png"
       ]
     },
@@ -368,7 +473,7 @@ export default function DesignShelf() {
       id: 127,
       title: "Face-to-Face Dragon Illustration Kanji Katakana",
       brand: "Yuru Style Japan",
-      image: "/designshelf/images/39_dragondragon2/jp/tshirt_model.jpg",
+      image: "/designshelf/images/39_dragondragon2/design.png",
       designImage: "/designshelf/images/39_dragondragon2/design.png",
       modelImage: "/designshelf/images/39_dragondragon2/jp/tshirt_model.jpg",
       price: "$18.99",
@@ -380,7 +485,6 @@ export default function DesignShelf() {
       description: "This graphic combines a dragon motif inspired by Japanese folklore and decorative art with a seal design featuring kanji and katakana characters. The composition of dragons facing each other and the central text elements naturally draw the viewer's gaze. Streamlined lines and shapes enhance legibility, achieving a design that balances Japanese authenticity with contemporary graphic expression. It is an ideal piece for collections incorporating Japanese culture and character motifs.",
       videoUrl: "https://www.instagram.com/reel/DXj8AXgARbT/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       carouselImages: [
-        "/designshelf/images/39_dragondragon2/jp/tshirt_model.jpg",
         "/designshelf/images/39_dragondragon2/design.png"
       ]
     },
@@ -468,7 +572,7 @@ export default function DesignShelf() {
       id: 121,
       title: "Face-to-Face Dragon vs Tiger Illustration (Relaxed Style)",
       brand: "Yuru Style Japan",
-      image: "/designshelf/images/5_dragon_tiger/jp/tshirt_model.jpg",
+      image: "/designshelf/images/5_dragon_tiger/design.png",
       designImage: "/designshelf/images/5_dragon_tiger/design.png",
       modelImage: "/designshelf/images/5_dragon_tiger/jp/tshirt_model.jpg",
       price: "$18.99",
@@ -480,7 +584,6 @@ export default function DesignShelf() {
       description: "This artwork places a dragon and a tiger head in a face-to-face layout, reinterpreting classic East Asian motifs in a relaxed, contemporary style. Thick linework and simplified shapes create immediate impact from a distance while patterned details reward a closer look. The design is sized to sit at the chest center so it integrates with everyday layering and streetwear silhouettes. Suitable for collections that blend traditional symbolism with modern, casual aesthetics.",
       videoUrl: "https://www.instagram.com/reel/DSAoW1YE5o4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       carouselImages: [
-        "/designshelf/images/5_dragon_tiger/jp/tshirt_model.jpg",
         "/designshelf/images/5_dragon_tiger/design.png"
       ]
     },
@@ -493,6 +596,13 @@ export default function DesignShelf() {
       modelImage: "/designshelf/images/1_fujin_raijin/en/tshirt_model.jpg",
       price: "$18.99",
       amazonLink: "https://www.amazon.com/dp/B0FYR7YBSW?customId=B07537H64L&customizationToken=MC_Assembly_1%23B07537H64L&th=1&psc=1",
+      variations: [
+        { name: "T-Shirt", price: "$18.99", amazonLink: "https://www.amazon.com/dp/B0FYR7YBSW?customId=B07537H64L&customizationToken=MC_Assembly_1%23B07537H64L&th=1&psc=1" },
+        { name: "Long Sleeve", price: "$22.99", amazonLink: usTee("B0H2YLJCT3") },
+        { name: "Sweatshirt", price: "$31.99", amazonLink: usTee("B0H38F5HYS") },
+        { name: "Hoodie", price: "$31.99", amazonLink: usTee("B0G5RRGTD7") },
+        { name: "Zip Hoodie", price: "$33.99", amazonLink: usTee("B0G5S1C8FK") },
+      ],
       features: [
         "Cute, stylized versions of Japan's Wind God (Fujin) and Thunder God (Raijin). The design reimagines classic Japanese mythology into playful character art that keeps the original motifs easy to recognize.",
         "Bold composition with strong visual balance. Works well for streetwear, casual fashion, and anyone who loves Japanese art or pop-style illustrations."
@@ -505,6 +615,51 @@ export default function DesignShelf() {
       ]
     }
   ];
+
+  const offerVariations = (offers: EnOffer[]): ProductVariation[] =>
+    offers.map((offer) => ({
+      name: offer.name,
+      price: offer.price,
+      amazonLink: usTee(offer.asin),
+      category: offer.category,
+    }));
+
+  const extraProducts: Product[] = EN_US_EXTRA_DESIGNS.map((design) => {
+    const tee = design.offers.find((offer) => offer.name === 'T-Shirt') ?? design.offers[0];
+    return {
+      id: design.id,
+      title: design.title,
+      brand: 'Yuru Style Japan',
+      image: design.image,
+      designImage: design.image,
+      price: tee.price,
+      amazonLink: usTee(tee.asin),
+      features: [...design.features],
+      description: design.description,
+      carouselImages: [design.image],
+      variations: offerVariations(design.offers),
+    };
+  });
+
+  const products: Product[] = [
+    ...baseProducts.map((product) => {
+      const offers = EN_US_OFFERS[product.id];
+      if (!offers) return product;
+      return { ...product, variations: offerVariations(offers) };
+    }),
+    ...extraProducts,
+  ];
+
+  const rowsFor = (product: Product): ProductVariation[] => {
+    if (product.variations && product.variations.length > 0) {
+      if (wearFilter === 'all') return product.variations;
+      return product.variations.filter((variation) => variation.category === wearFilter);
+    }
+    if (wearFilter === 'all' || wearFilter === 'tshirt') {
+      return [{ name: 'T-Shirt', price: product.price, amazonLink: product.amazonLink, category: 'tshirt' }];
+    }
+    return [];
+  };
 
   // 現在ポップアップ中の商品（ボタン表示制御用）
   const currentProductId = popupId ? parseInt(popupId.replace('imagePopup', '')) : null;
@@ -552,32 +707,59 @@ export default function DesignShelf() {
 
         {/* 商品セクション */}
         <section>
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <p className="shrink-0 pt-0.5 text-sm font-medium text-gray-700">Filter by item</p>
+            <div className="flex flex-wrap gap-2">
+              {EN_WEAR_FILTERS.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setWearFilter(id)}
+                  className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                    wearFilter === id
+                      ? 'bg-gray-900 text-white shadow-sm'
+                      : 'border border-gray-300 bg-white text-gray-700 hover:border-gray-500 hover:bg-gray-50'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
           <p className="mb-4 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-xs sm:text-sm text-gray-600 leading-relaxed">
-            This site lists T-shirts only. Hoodies, sweatshirts, and other item types are sold on Amazon but are not all featured here.
+            Each design shows the Amazon.com items in the selected category. All includes T-shirts, hoodies, caps, bags, jerseys, and the rest.
           </p>
-          <div className="mb-8 flex justify-center">
+          <div className="mb-8 flex flex-wrap justify-center gap-3">
             <a
               href={YURU_STYLE_JAPAN_AMAZON_URL}
               target="_blank"
               rel="noopener noreferrer nofollow"
               className="amazon-btn px-5 py-3 text-sm"
-              aria-label="View all designs on Amazon"
+              aria-label="View Yuru Style Japan on Amazon"
             >
-              <span className="label">View all designs on Amazon</span>
+              <span className="label">Yuru Style Japan</span>
+            </a>
+            <a
+              href={ODD_HOOPERS_AMAZON_URL}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="amazon-btn px-5 py-3 text-sm"
+              aria-label="View ODD HOOPERS on Amazon"
+            >
+              <span className="label">ODD HOOPERS</span>
             </a>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {products.filter(product => {
-              // 期限が設定されている商品で、期限が過ぎている場合は非表示
               if (product.endDate) {
                 const now = new Date().getTime();
                 const end = new Date(product.endDate).getTime();
-                if (end <= now) {
-                  return false; // 期限切れの商品は非表示
-                }
+                if (end <= now) return false;
               }
-              return true;
-            }).map((product, index) => (
+              return rowsFor(product).length > 0;
+            }).map((product) => {
+              const rows = rowsFor(product);
+              return (
               <div key={product.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:transform hover:-translate-y-1 hover:shadow-lg transition-all duration-300 w-full self-start">
                 <div 
                   className="p-4 flex justify-center items-center h-72 bg-white cursor-pointer relative"
@@ -595,6 +777,7 @@ export default function DesignShelf() {
                           className={`object-contain hover:scale-105 transition-opacity duration-300 absolute ${
                             (carouselIndices[product.id] ?? 0) === imgIndex ? 'opacity-100' : 'opacity-0'
                           }`}
+                          unoptimized={img.endsWith('.svg')}
                         />
                       ))}
                       {product.carouselImages.length > 1 && (
@@ -658,16 +841,16 @@ export default function DesignShelf() {
                   {product.endDate && (
                     <span className="absolute top-2 left-2 bg-orange-600 text-white text-xs font-bold px-2 py-1 rounded z-20">Limited</span>
                   )}
-                  {!product.endDate && (product.brand === "SHAREZOH" || product.id === 128) && (
+                  {!product.endDate && (product.brand === "SHAREZOH" || product.brand === "ODD HOOPERS" || product.id === 128 || product.id === 276 || product.id === 323 || product.id === 324 || product.id === 325) && (
                     <span className="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded z-20">NEW</span>
                   )}
                 </div>
                 <div className="p-6 flex flex-col flex-grow">
                   <h3 className="text-lg font-semibold text-gray-800 mb-1 min-h-[3rem]">{product.title}</h3>
                   {product.endDate && <CountdownTimer endDate={product.endDate} />}
-                  {product.brand === "Yuru Style Japan" ? (
+                  {product.brand === "Yuru Style Japan" || product.brand === "ODD HOOPERS" ? (
                     <a
-                      href={YURU_STYLE_JAPAN_AMAZON_URL}
+                      href={product.brand === "ODD HOOPERS" ? ODD_HOOPERS_AMAZON_URL : YURU_STYLE_JAPAN_AMAZON_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-blue-600 font-medium mb-4 hover:text-blue-800 transition-colors"
@@ -718,20 +901,20 @@ export default function DesignShelf() {
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      toggleDetails(index);
+                      toggleDetails(product.id);
                     }}
                     onMouseDown={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
                     }}
-                    className={`text-gray-600 hover:text-gray-900 mb-4 text-left transition-colors relative after:absolute after:right-0 ${expandedDetails === index ? "after:content-['−']" : "after:content-['+']"}`}
+                    className={`text-gray-600 hover:text-gray-900 mb-4 text-left transition-colors relative after:absolute after:right-0 ${expandedDetails === product.id ? "after:content-['−']" : "after:content-['+']"}`}
                   >
                     Product Details
                   </button>
                   
                   <div 
                     className={`overflow-hidden transition-all duration-300 ${
-                      expandedDetails === index ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
+                      expandedDetails === product.id ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'
                     }`}
                     style={{ pointerEvents: 'none' }}
                     onClick={(e) => {
@@ -788,9 +971,9 @@ export default function DesignShelf() {
                     </p>
                   </div>
                   
-                  {product.variations ? (
+                  {rows.length > 0 ? (
                     <div className="mt-auto pt-4 space-y-3">
-                      {product.variations.map((variation, idx) => (
+                      {rows.map((variation, idx) => (
                         <div key={idx} className="flex items-center justify-between border-b border-gray-200 pb-2 last:border-b-0">
                           <div className="flex flex-col">
                             <span className="text-sm font-medium text-gray-800">{variation.name}</span>
@@ -831,7 +1014,8 @@ export default function DesignShelf() {
                   )}
                 </div>
               </div>
-            ))}
+            );
+            })}
           </div>
         </section>
       </main>
