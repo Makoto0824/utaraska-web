@@ -170,6 +170,9 @@ export function CollectionLanding({
           >
             虎のTシャツ
           </Link>
+          <Link href="/odd/wallpaper" className="text-gray-700 underline underline-offset-4">
+            無料スマホ壁紙
+          </Link>
         </nav>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-10">

@@ -45,6 +45,9 @@ function OddSiteHeader() {
             <Link href="/odd" className="text-gray-600 transition-colors hover:text-gray-900">
               ホーム
             </Link>
+            <Link href="/odd/wallpaper" className="text-gray-600 transition-colors hover:text-gray-900">
+              無料スマホ壁紙
+            </Link>
             <Link href="/odd/picks" className="text-gray-600 transition-colors hover:text-gray-900">
               Amazonおすすめ
             </Link>

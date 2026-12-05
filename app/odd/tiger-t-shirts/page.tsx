@@ -1,3 +1,4 @@
+import { HOERU_TORA_BLACK_OFFERS, HOERU_TORA_WHITE_OFFERS } from '@/lib/designshelf/hoeruToraAmazon';
 import { CollectionLanding, collectionMetadata, type CollectionFaq, type CollectionProduct } from '../CollectionLanding';
 
 const title = '虎のTシャツ｜和風イラストの虎・白虎 | utaraska odd';
@@ -44,6 +45,20 @@ const products: CollectionProduct[] = [
       { name: 'パーカー', price: '¥4,400', amazonLink: 'https://amzn.to/3JuRuZJ' },
       { name: 'ジップパーカー', price: '¥4,600', amazonLink: 'https://www.amazon.co.jp/dp/B0GS4F557Q?tag=designshelf-22&linkCode=ll2' },
     ],
+  },
+  {
+    id: 337,
+    title: 'ほえる虎（白文字）',
+    image: '/designshelf/images/50_tiger2b/tshirt_model_men.png',
+    summary: '吠える虎と白の「TIGER」ロゴ。濃い色のTシャツ向け（50_tiger2b）。',
+    offers: [...HOERU_TORA_WHITE_OFFERS],
+  },
+  {
+    id: 338,
+    title: 'ほえる虎（黒文字）',
+    image: '/designshelf/images/50_tiger2a/design.png',
+    summary: '吠える虎と黒の「TIGER」ロゴ。明るい色のTシャツ向け（50_tiger2a）。',
+    offers: [...HOERU_TORA_BLACK_OFFERS],
   },
   {
     id: 268,

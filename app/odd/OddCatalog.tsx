@@ -17,6 +17,12 @@ import {
   ODD_HOOPERS_PRODUCTS,
   ODD_HOOPERS_PRODUCT_IDS,
 } from '@/lib/designshelf/oddHoopersCatalog';
+import {
+  HOERU_TORA_BLACK_OFFERS,
+  HOERU_TORA_WHITE_INSTAGRAM,
+  HOERU_TORA_WHITE_OFFERS,
+  hoeruToraPrimaryMerchLink,
+} from '@/lib/designshelf/hoeruToraAmazon';
 
 function isBaseStoreLink(link: string): boolean {
   return link.includes('store.utaraska.co.jp');
@@ -228,6 +234,8 @@ const SIMPLE_IMAGE_POPUP_PRODUCT_IDS = new Set([
   323,
   324,
   325,
+  337,
+  338,
   ...ORIGINAL_ART_CATALOG.map((entry) => entry.id),
   ...ODD_HOOPERS_PRODUCT_IDS,
   ...BASE_FIGURE_PRODUCT_IDS,
@@ -240,6 +248,8 @@ const NEW_BADGE_PRODUCT_IDS = new Set([
   323,
   324,
   325,
+  337,
+  338,
 ]);
 
 /** 売り切れ表示（#002 / #004 / #006 / #007 / #009 / #011-2） */
@@ -1930,6 +1940,55 @@ export default function OddCatalog({ category }: { category: string | null }) {
       ],
     },
     {
+      id: 337,
+      title: 'ほえる虎（白文字）',
+      featurePageHref: '/odd/tiger-t-shirts',
+      image: '/designshelf/images/50_tiger2b/tshirt_model_men.png',
+      designImage: '/designshelf/images/50_tiger2b/design.png',
+      modelImage: '/designshelf/images/50_tiger2b/tshirt_model_women.png',
+      price: '¥2,300',
+      amazonLink: hoeruToraPrimaryMerchLink.white,
+      videoUrl: HOERU_TORA_WHITE_INSTAGRAM,
+      jpAssets: {
+        root: '/designshelf/images/50_tiger2b',
+        design: 'design.png',
+        slots: {
+          tshirt: 'tshirt_model_men.png',
+        },
+      },
+      features: [
+        '口を大きく開けたタイガーの顔の下に、白の「TIGER」ロゴ。黒や濃い色のTシャツ・パーカー向けです。',
+        'スカジャン風のポップな吠える虎。ゆるスタイル・ジャパン「吠える猛虎」シリーズ（50_tiger2b）です。',
+      ],
+      description:
+        '虎 トラ 和柄 スカジャン風の「吠える猛虎」をモチーフにしたオリジナルデザインです。イラスト下の「TIGER」は白文字で、黒やネイビーなど濃い生地に合わせたバージョンです。AmazonではTシャツほか、長袖・トレーナー・パーカーなどもシリーズ内で展開しています。',
+      carouselImages: [
+        '/designshelf/images/50_tiger2b/design.png',
+        '/designshelf/images/50_tiger2b/tshirt_model_men.png',
+        '/designshelf/images/50_tiger2b/tshirt_model_women.png',
+      ],
+      variations: HOERU_TORA_WHITE_OFFERS.map((v) =>
+        v.name === 'Tシャツ' ? { ...v, videoUrl: HOERU_TORA_WHITE_INSTAGRAM } : v,
+      ),
+    },
+    {
+      id: 338,
+      title: 'ほえる虎（黒文字）',
+      featurePageHref: '/odd/tiger-t-shirts',
+      image: '/designshelf/images/50_tiger2a/design.png',
+      designImage: '/designshelf/images/50_tiger2a/design.png',
+      price: '¥2,300',
+      amazonLink: hoeruToraPrimaryMerchLink.black,
+      features: [
+        '口を大きく開けたタイガーの顔の下に、黒の「TIGER」ロゴ。白や明るい色のTシャツ・パーカー向けです。',
+        'スカジャン風のポップな吠える虎。ゆるスタイル・ジャパン「吠える猛虎」シリーズ（50_tiger2a）です。',
+      ],
+      description:
+        '虎 トラ 和柄 スカジャン風の「吠える猛虎」をモチーフにしたオリジナルデザインです。イラスト下の「TIGER」は黒文字で、白やライトカラーの生地に合わせたバージョンです。AmazonではTシャツほか、長袖・トレーナー・パーカーなどもシリーズ内で展開しています。',
+      carouselImages: ['/designshelf/images/50_tiger2a/design.png'],
+      variations: [...HOERU_TORA_BLACK_OFFERS],
+    },
+    {
       id: 104,
       title: "ゆるい龍と龍",
       image: "/designshelf/images/6_dragondragon/jp/tshirt_model.jpg",
@@ -2011,8 +2070,8 @@ export default function OddCatalog({ category }: { category: string | null }) {
     .sort((a, b) => {
       const pinOrder =
         wearFilter === 'figure' || wearFilter === 'all'
-          ? [...BASE_FIGURE_PIN_ORDER, 325, 323, 324, ...ODD_HOOPERS_PIN_ORDER, 276]
-          : [325, 323, 324, ...ODD_HOOPERS_PIN_ORDER, 276];
+          ? [...BASE_FIGURE_PIN_ORDER, 325, 337, 338, 323, 324, ...ODD_HOOPERS_PIN_ORDER, 276]
+          : [325, 337, 338, 323, 324, ...ODD_HOOPERS_PIN_ORDER, 276];
       const aIdx = pinOrder.indexOf(a.id);
       const bIdx = pinOrder.indexOf(b.id);
       if (aIdx === -1 && bIdx === -1) return 0;
@@ -2058,6 +2117,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
             </Link>
             <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 sm:gap-6">
               <Link href="/odd" className="text-gray-600 hover:text-gray-900 transition-colors">ホーム</Link>
+              <Link href="/odd/wallpaper" className="text-gray-600 hover:text-gray-900 transition-colors">無料スマホ壁紙</Link>
               <Link href="/odd/picks" className="text-gray-600 hover:text-gray-900 transition-colors">Amazonおすすめ</Link>
               <Link href="/odd/rakugaki" className="text-gray-600 hover:text-gray-900 transition-colors">らくがきT</Link>
               <Link href="/odd/contact" className="text-gray-600 hover:text-gray-900 transition-colors">お問い合わせ</Link>

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/odd',
     '/odd/basketball-t-shirts',
     '/odd/tiger-t-shirts',
+    '/odd/wallpaper',
     '/odd/about',
     '/odd/calavera-kanji',
     '/odd/contact',
