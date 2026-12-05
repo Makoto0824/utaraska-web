@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import {
@@ -9,9 +8,7 @@ import {
 } from '@/lib/designshelf/wallpaperCatalog';
 import { trackWallpaperCollectionView } from '@/lib/designshelf/wallpaperAnalytics';
 import { WallpaperLineButton } from './WallpaperLineButton';
-
-const PREVIEW_WIDTH = 432;
-const PREVIEW_HEIGHT = 960;
+import { WallpaperSamplePreview } from './WallpaperSamplePreview';
 
 function WallpaperCollectionCard({ collection }: { collection: WallpaperCollection }) {
   return (
@@ -32,22 +29,14 @@ function WallpaperCollectionCard({ collection }: { collection: WallpaperCollecti
             <p className="mb-2 text-center text-xs font-semibold tracking-widest text-gray-700">
               {variant.label}
             </p>
-            <div
-              className="relative mx-auto w-full max-w-[180px] overflow-hidden rounded-lg border border-gray-100 bg-gray-50 sm:max-w-[200px]"
-              style={{ aspectRatio: `${PREVIEW_WIDTH} / ${PREVIEW_HEIGHT}` }}
-            >
-              <Image
-                src={variant.previewSrc}
-                alt={`${collection.name} ${variant.label} 壁紙プレビュー`}
-                width={PREVIEW_WIDTH}
-                height={PREVIEW_HEIGHT}
-                className="h-full w-full object-contain"
-                sizes="(max-width: 640px) 45vw, 200px"
-                loading="lazy"
-              />
-            </div>
-            <figcaption className="mt-2 text-center text-[11px] text-gray-500">
+            <WallpaperSamplePreview
+              src={variant.previewSrc}
+              alt={`${collection.name} ${variant.label} 壁紙プレビュー（サンプル）`}
+              className="mx-auto w-full max-w-[180px] rounded-lg border border-gray-100 bg-gray-50 sm:max-w-[200px]"
+            />
+            <figcaption className="mt-2 text-center text-[11px] leading-snug text-gray-500">
               {variant.label === 'SIMPLE' ? 'ワンポイント' : '総柄'}
+              <span className="mt-0.5 block text-[10px] text-gray-400">プレビュー用サンプル</span>
             </figcaption>
           </figure>
         ))}
@@ -86,6 +75,9 @@ export function WallpaperCollectionContent() {
         <p className="mx-auto mt-4 max-w-xl text-lg text-gray-800">お気に入りのイラストを、毎日のスマホに。</p>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-600">
           utaraska oddのオリジナルイラストを使用したスマホ壁紙を、LINE友だち限定で無料プレゼント。
+        </p>
+        <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-gray-500">
+          このページの画像は低解像度のプレビュー（SAMPLE）です。待ち受けに使う高解像度版は、LINE友だち登録後のダウンロードページでお渡しします。
         </p>
         <div className="mt-8 flex justify-center">
           <WallpaperLineButton buttonLocation="hero" className="w-full max-w-md" />

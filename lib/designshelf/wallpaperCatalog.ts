@@ -1,4 +1,5 @@
 /** /odd/wallpaper 系で使う壁紙コレクション（プレビュー・DL画像は public 配下） */
+/** プレビュー JPG は SAMPLE 透かし入り。再生成: python3 scripts/watermark_wallpaper_previews.py（原本からやり直す場合は先に差し替え） */
 
 import { HOERU_TORA_SERIES_SEARCH } from '@/lib/designshelf/hoeruToraAmazon';
 
