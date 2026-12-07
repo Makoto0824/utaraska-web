@@ -16,6 +16,8 @@ export type CollectionProduct = {
   image: string;
   summary: string;
   offers: CollectionOffer[];
+  /** 特集カード左上に NEW バッジ */
+  isNew?: boolean;
 };
 
 export type CollectionFaq = {
@@ -203,11 +205,16 @@ export function CollectionLanding({
           {products.map((product, index) => (
             <li id={`design-${product.id}`} key={product.id} className="overflow-hidden rounded-xl border border-gray-200 bg-white">
               <div className="relative aspect-square bg-gray-50">
+                {product.isNew ? (
+                  <span className="absolute left-2 top-2 z-20 rounded bg-red-600 px-2 py-1 text-xs font-bold text-white">
+                    NEW
+                  </span>
+                ) : null}
                 <Image
                   src={product.image}
                   alt={`${product.title}の着用イメージ`}
                   fill
-                  priority={index === 0}
+                  priority={index < 2}
                   sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
                   className="object-contain"
                 />

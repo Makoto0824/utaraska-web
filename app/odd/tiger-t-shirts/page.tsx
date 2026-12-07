@@ -8,6 +8,22 @@ const path = '/odd/tiger-t-shirts';
 
 const products: CollectionProduct[] = [
   {
+    id: 337,
+    title: 'ほえる虎（白文字）',
+    image: '/designshelf/images/50_tiger2b/tshirt_model_men.png',
+    summary: '吠える虎と白の「TIGER」ロゴ。濃い色のTシャツ向け（50_tiger2b）。',
+    isNew: true,
+    offers: [...HOERU_TORA_WHITE_OFFERS],
+  },
+  {
+    id: 338,
+    title: 'ほえる虎（黒文字）',
+    image: '/designshelf/images/50_tiger2a/design.png',
+    summary: '吠える虎と黒の「TIGER」ロゴ。明るい色のTシャツ向け（50_tiger2a）。',
+    isNew: true,
+    offers: [...HOERU_TORA_BLACK_OFFERS],
+  },
+  {
     id: 323,
     title: '寅とトラ',
     image: '/designshelf/images/46_tora_kanji/desgin.png',
@@ -45,20 +61,6 @@ const products: CollectionProduct[] = [
       { name: 'パーカー', price: '¥4,400', amazonLink: 'https://amzn.to/3JuRuZJ' },
       { name: 'ジップパーカー', price: '¥4,600', amazonLink: 'https://www.amazon.co.jp/dp/B0GS4F557Q?tag=designshelf-22&linkCode=ll2' },
     ],
-  },
-  {
-    id: 337,
-    title: 'ほえる虎（白文字）',
-    image: '/designshelf/images/50_tiger2b/tshirt_model_men.png',
-    summary: '吠える虎と白の「TIGER」ロゴ。濃い色のTシャツ向け（50_tiger2b）。',
-    offers: [...HOERU_TORA_WHITE_OFFERS],
-  },
-  {
-    id: 338,
-    title: 'ほえる虎（黒文字）',
-    image: '/designshelf/images/50_tiger2a/design.png',
-    summary: '吠える虎と黒の「TIGER」ロゴ。明るい色のTシャツ向け（50_tiger2a）。',
-    offers: [...HOERU_TORA_BLACK_OFFERS],
   },
   {
     id: 268,
@@ -167,7 +169,7 @@ export default function TigerTShirtsPage() {
       name="虎のTシャツ"
       description={description}
       h1="虎のイラストTシャツ"
-      lead="ウタラスカが描いた虎のグラフィックを集めました。一匹の虎、左右で向かい合う虎、ドット絵の虎、白虎、寅とトラ、龍と向き合う虎があります。胸元のワンポイントで、普段着やプレゼントに使えます。"
+      lead="ウタラスカが描いた虎のグラフィックを集めました。スカジャン風の「ほえる虎」（TIGERロゴの白文字・黒文字）、一匹の虎、左右で向かい合う虎、ドット絵の虎、白虎、寅とトラ、龍と向き合う虎があります。胸元のワンポイントで、普段着やプレゼントに使えます。"
       brand="utaraska odd"
       products={products}
       faqs={faqs}
