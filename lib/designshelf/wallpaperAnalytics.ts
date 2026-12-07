@@ -25,6 +25,8 @@ export type WallpaperAnalyticsParams = {
   wallpaper_variant?: string;
   button_location?: WallpaperButtonLocation;
   link_url?: string;
+  page_path?: string;
+  page_location?: string;
 };
 
 type WallpaperEventName =
