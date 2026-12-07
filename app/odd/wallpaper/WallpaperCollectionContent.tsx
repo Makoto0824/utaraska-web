@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   PUBLISHED_WALLPAPER_COLLECTIONS,
   type WallpaperCollection,
@@ -56,7 +56,10 @@ function WallpaperCollectionCard({ collection }: { collection: WallpaperCollecti
 export function WallpaperCollectionContent() {
   const collections = [...PUBLISHED_WALLPAPER_COLLECTIONS].sort((a, b) => a.sortOrder - b.sortOrder);
 
+  const collectionViewSent = useRef(false);
   useEffect(() => {
+    if (collectionViewSent.current) return;
+    collectionViewSent.current = true;
     trackWallpaperCollectionView();
   }, []);
 

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   PUBLISHED_WALLPAPER_COLLECTIONS,
   type WallpaperCollection,
@@ -31,18 +31,18 @@ function WallpaperDownloadCard({
   const [openedHint, setOpenedHint] = useState(false);
   const fileName = downloadFileName(collection, variant);
 
-  const handleSave = () => {
+  const trackDownloadClick = (buttonLocation: 'variant_save' | 'variant_open') => {
     trackWallpaperDownload({
       collection_id: collection.id,
       wallpaper_name: collection.name,
       wallpaper_variant: variant.kind,
-      button_location: 'variant',
+      button_location: buttonLocation,
       link_url: variant.downloadSrc,
     });
   };
 
   const openImageForSave = () => {
-    handleSave();
+    trackDownloadClick('variant_open');
     setOpenedHint(true);
     window.open(variant.downloadSrc, '_blank', 'noopener,noreferrer');
   };
@@ -75,7 +75,7 @@ function WallpaperDownloadCard({
         <a
           href={variant.downloadSrc}
           download={fileName}
-          onClick={handleSave}
+          onClick={() => trackDownloadClick('variant_save')}
           className="rounded-lg bg-gray-900 px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-gray-800"
         >
           壁紙を保存する
@@ -111,6 +111,7 @@ function RelatedProductLink({ collection }: { collection: WallpaperCollection })
           trackWallpaperProductClick({
             collection_id: collection.id,
             wallpaper_name: collection.name,
+            button_location: 'related_product',
             link_url: collection.relatedProductUrl,
           })
         }
@@ -124,7 +125,10 @@ function RelatedProductLink({ collection }: { collection: WallpaperCollection })
 export function WallpaperDownloadContent() {
   const collections = [...PUBLISHED_WALLPAPER_COLLECTIONS].sort((a, b) => a.sortOrder - b.sortOrder);
 
+  const downloadViewSent = useRef(false);
   useEffect(() => {
+    if (downloadViewSent.current) return;
+    downloadViewSent.current = true;
     trackWallpaperDownloadPageView();
   }, []);
 
