@@ -12,7 +12,6 @@ const products: CollectionProduct[] = [
     title: 'ほえる虎（白文字）',
     image: '/designshelf/images/50_tiger2b/tshirt_model_men.png',
     summary: '吠える虎と白の「TIGER」ロゴ。濃い色のTシャツ向け（50_tiger2b）。',
-    isNew: true,
     offers: [...HOERU_TORA_WHITE_OFFERS],
   },
   {
@@ -20,7 +19,6 @@ const products: CollectionProduct[] = [
     title: 'ほえる虎（黒文字）',
     image: '/designshelf/images/50_tiger2a/design.png',
     summary: '吠える虎と黒の「TIGER」ロゴ。明るい色のTシャツ向け（50_tiger2a）。',
-    isNew: true,
     offers: [...HOERU_TORA_BLACK_OFFERS],
   },
   {

@@ -12,6 +12,11 @@ import {
   type EnOffer,
   type EnWear,
 } from '@/lib/designshelf/enUsOffers';
+import { hoeruToraUsPrimaryLink } from '@/lib/designshelf/hoeruToraAmazonUs';
+import {
+  pinYuruStyleJapanNewProductsFirst,
+  YURU_STYLE_JP_NEW_PRODUCT_IDS,
+} from '@/lib/designshelf/yuruStyleJapanGapCatalog';
 
 export default function DesignShelf() {
   const [expandedDetails, setExpandedDetails] = useState<number | null>(null);
@@ -59,6 +64,7 @@ export default function DesignShelf() {
         277, 278, 279, 280, 281, 282, 283, 284, 285, 286,
         326, 327, 328, 329, 330, 331, 332,
         333, 334, 335, 336,
+        337, 338, 339, 340, 341, 342, 343, 344, 345,
       ]);
       if (simplePopupIds.has(productId) && product.carouselImages && product.carouselImages.length > 0) {
         const currentImageIndex = carouselIndices[productId] ?? 0;
@@ -588,6 +594,38 @@ export default function DesignShelf() {
       ]
     },
     {
+      id: 337,
+      title: 'Roaring Tiger (Light "TIGER" Text)',
+      brand: 'Yuru Style Japan',
+      image: '/designshelf/images/50_tiger2b/design.png',
+      designImage: '/designshelf/images/50_tiger2b/design.png',
+      price: '$18.99',
+      amazonLink: hoeruToraUsPrimaryLink.white,
+      features: [
+        'Open-mouthed tiger with light "TIGER" lettering for dark or bright shirt colors.',
+        'Sukajan-inspired roaring tiger from the Yuru Style Japan Amazon lineup.',
+      ],
+      description:
+        'A pop roaring-tiger graphic with light lettering, matching the Japanese「ほえる虎（白文字）」listing on Amazon.com.',
+      carouselImages: ['/designshelf/images/50_tiger2b/design.png'],
+    },
+    {
+      id: 338,
+      title: 'Roaring Tiger (Dark "TIGER" Text)',
+      brand: 'Yuru Style Japan',
+      image: '/designshelf/images/50_tiger2a/design.png',
+      designImage: '/designshelf/images/50_tiger2a/design.png',
+      price: '$18.99',
+      amazonLink: hoeruToraUsPrimaryLink.black,
+      features: [
+        'Open-mouthed tiger with dark "TIGER" lettering for light shirt colors.',
+        'Sukajan-inspired roaring tiger from the Yuru Style Japan Amazon lineup.',
+      ],
+      description:
+        'A pop roaring-tiger graphic with dark lettering, matching the Japanese「ほえる虎（黒文字）」listing on Amazon.com.',
+      carouselImages: ['/designshelf/images/50_tiger2a/design.png'],
+    },
+    {
       id: 118,
       title: "Japanese Fujin & Raijin Art – Wind and Thunder Gods",
       brand: "Yuru Style Japan",
@@ -631,12 +669,12 @@ export default function DesignShelf() {
       title: design.title,
       brand: 'Yuru Style Japan',
       image: design.image,
-      designImage: design.image,
+      designImage: design.designImage ?? design.image,
       price: tee.price,
       amazonLink: usTee(tee.asin),
       features: [...design.features],
       description: design.description,
-      carouselImages: [design.image],
+      carouselImages: design.carouselImages ?? [design.image],
       variations: offerVariations(design.offers),
     };
   });
@@ -750,14 +788,16 @@ export default function DesignShelf() {
             </a>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {products.filter(product => {
-              if (product.endDate) {
-                const now = new Date().getTime();
-                const end = new Date(product.endDate).getTime();
-                if (end <= now) return false;
-              }
-              return rowsFor(product).length > 0;
-            }).map((product) => {
+            {pinYuruStyleJapanNewProductsFirst(
+              products.filter((product) => {
+                if (product.endDate) {
+                  const now = new Date().getTime();
+                  const end = new Date(product.endDate).getTime();
+                  if (end <= now) return false;
+                }
+                return rowsFor(product).length > 0;
+              }),
+            ).map((product) => {
               const rows = rowsFor(product);
               return (
               <div key={product.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:transform hover:-translate-y-1 hover:shadow-lg transition-all duration-300 w-full self-start">
@@ -841,7 +881,7 @@ export default function DesignShelf() {
                   {product.endDate && (
                     <span className="absolute top-2 left-2 bg-orange-600 text-white text-xs font-bold px-2 py-1 rounded z-20">Limited</span>
                   )}
-                  {!product.endDate && (product.brand === "SHAREZOH" || product.brand === "ODD HOOPERS" || product.id === 128 || product.id === 276 || product.id === 323 || product.id === 324 || product.id === 325) && (
+                  {!product.endDate && YURU_STYLE_JP_NEW_PRODUCT_IDS.includes(product.id) && (
                     <span className="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded z-20">NEW</span>
                   )}
                 </div>

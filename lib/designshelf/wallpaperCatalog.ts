@@ -40,7 +40,7 @@ export const WALLPAPER_COLLECTIONS: WallpaperCollection[] = [
     name: 'TIGER',
     slug: 'tiger',
     description: 'ほえる虎のイラストを、ワンポイントと総柄の2パターンで。',
-    isNew: true,
+    isNew: false,
     isPublished: true,
     sortOrder: 1,
     variants: [
@@ -70,7 +70,7 @@ export const WALLPAPER_COLLECTIONS: WallpaperCollection[] = [
     name: 'DRAGON',
     slug: 'dragon',
     description: '向かい合う龍のイラストを、ワンポイントと総柄の2パターンで。',
-    isNew: true,
+    isNew: false,
     isPublished: true,
     sortOrder: 2,
     variants: [

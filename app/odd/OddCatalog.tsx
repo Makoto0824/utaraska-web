@@ -23,6 +23,11 @@ import {
   HOERU_TORA_WHITE_OFFERS,
   hoeruToraPrimaryMerchLink,
 } from '@/lib/designshelf/hoeruToraAmazon';
+import { jpAmazonDp } from '@/lib/designshelf/amazonLinks';
+import {
+  YURU_STYLE_JP_GAP_PRODUCTS,
+  YURU_STYLE_JP_NEW_PRODUCT_IDS,
+} from '@/lib/designshelf/yuruStyleJapanGapCatalog';
 
 function isBaseStoreLink(link: string): boolean {
   return link.includes('store.utaraska.co.jp');
@@ -236,21 +241,20 @@ const SIMPLE_IMAGE_POPUP_PRODUCT_IDS = new Set([
   325,
   337,
   338,
+  339,
+  340,
+  341,
+  342,
+  343,
+  344,
+  345,
   ...ORIGINAL_ART_CATALOG.map((entry) => entry.id),
   ...ODD_HOOPERS_PRODUCT_IDS,
   ...BASE_FIGURE_PRODUCT_IDS,
 ]);
 
-/** 期間限定以外で NEW バッジを付ける商品 */
-const NEW_BADGE_PRODUCT_IDS = new Set([
-  ...BASE_FIGURE_PRODUCT_IDS,
-  ...ODD_HOOPERS_PRODUCT_IDS,
-  323,
-  324,
-  325,
-  337,
-  338,
-]);
+/** 期間限定以外で NEW バッジを付ける商品（Amazon 差分追加分のみ） */
+const NEW_BADGE_PRODUCT_IDS = new Set<number>(YURU_STYLE_JP_NEW_PRODUCT_IDS);
 
 /** 売り切れ表示（#002 / #004 / #006 / #007 / #009 / #011-2） */
 const SOLD_OUT_PRODUCT_IDS = new Set([149, 151, 264, 265, 267, 272]);
@@ -719,6 +723,20 @@ export default function OddCatalog({ category }: { category: string | null }) {
     /** 設定時、商品名がこの内部パスへリンク（特設LPなど） */
     featurePageHref?: string;
   };
+
+  const yuruStyleJapanGapProducts: Product[] = YURU_STYLE_JP_GAP_PRODUCTS.map((p) => {
+    const root = p.designImage.slice(0, p.designImage.lastIndexOf('/'));
+    const designFile = p.designImage.slice(p.designImage.lastIndexOf('/') + 1);
+    const thumbFile = p.image.slice(p.image.lastIndexOf('/') + 1);
+    return {
+      ...p,
+      jpAssets: {
+        root,
+        design: designFile,
+        slots: { tshirt: thumbFile },
+      },
+    };
+  });
 
   // 商品データ（完全な商品説明付き）
   const products: Product[] = [
@@ -1850,7 +1868,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       variations: [
         { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/3YOiNmd", videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
         { name: "長袖Tシャツ", price: "¥2,750", amazonLink: "https://www.amazon.co.jp/dp/B0FH9WBYQT?tag=designshelf-22&linkCode=ll2" },
-        { name: "トレーナー", price: "¥3,960", amazonLink: "https://amzn.to/47lyTbK", videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "トレーナー", price: "¥3,960", amazonLink: jpAmazonDp('B0FH9VJRZ4'), videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
         { name: "パーカー", price: "¥4,400", amazonLink: "https://www.amazon.co.jp/dp/B0FH9YFJ13?tag=designshelf-22&linkCode=ll2" },
         { name: "ジップパーカー", price: "¥4,600", amazonLink: "https://www.amazon.co.jp/dp/B0FH9ZKYR1?tag=designshelf-22&linkCode=ll2" },
       ],
@@ -1919,6 +1937,8 @@ export default function OddCatalog({ category }: { category: string | null }) {
         { name: "Tシャツ", price: "¥2,300", amazonLink: "https://www.amazon.co.jp/dp/B0HTCJLW98?customId=B0FJKL4LWG&customizationToken=MC_Assembly_1%23B0FJKL4LWG&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=a269191dbb8a10ffbc6a537f9f8c76c1&ref_=as_li_ss_tl" },
         { name: "長袖Tシャツ", price: "¥2,750", amazonLink: "https://www.amazon.co.jp/dp/B0HTCHX3C5?customId=B078RWLY49&customizationToken=MC_Assembly_1%23B078RWLY49&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=480176a85d79d124da224e7d2f410e04&ref_=as_li_ss_tl" },
         { name: "トレーナー", price: "¥3,960", amazonLink: "https://www.amazon.co.jp/dp/B0HTCDHD12?customId=B078RZCQZR&customizationToken=MC_Assembly_1%23B078RZCQZR&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=26be59b587f1c60c4f94d730b2905e71&ref_=as_li_ss_tl" },
+        { name: "パーカー", price: "¥4,400", amazonLink: jpAmazonDp('B0HTQYR4B2') },
+        { name: "ジップパーカー", price: "¥4,600", amazonLink: jpAmazonDp('B0HTQQHM94') },
       ],
     },
     {
@@ -1988,6 +2008,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       carouselImages: ['/designshelf/images/50_tiger2a/design.png'],
       variations: [...HOERU_TORA_BLACK_OFFERS],
     },
+    ...yuruStyleJapanGapProducts,
     {
       id: 104,
       title: "ゆるい龍と龍",
@@ -2070,8 +2091,8 @@ export default function OddCatalog({ category }: { category: string | null }) {
     .sort((a, b) => {
       const pinOrder =
         wearFilter === 'figure' || wearFilter === 'all'
-          ? [...BASE_FIGURE_PIN_ORDER, 325, 337, 338, 323, 324, ...ODD_HOOPERS_PIN_ORDER, 276]
-          : [325, 337, 338, 323, 324, ...ODD_HOOPERS_PIN_ORDER, 276];
+          ? [...YURU_STYLE_JP_NEW_PRODUCT_IDS, ...BASE_FIGURE_PIN_ORDER, ...ODD_HOOPERS_PIN_ORDER, 276]
+          : [...YURU_STYLE_JP_NEW_PRODUCT_IDS, ...ODD_HOOPERS_PIN_ORDER, 276];
       const aIdx = pinOrder.indexOf(a.id);
       const bIdx = pinOrder.indexOf(b.id);
       if (aIdx === -1 && bIdx === -1) return 0;

@@ -1,3 +1,8 @@
+import {
+  HOERU_TORA_US_BLACK_OFFERS,
+  HOERU_TORA_US_WHITE_OFFERS,
+} from './hoeruToraAmazonUs';
+
 /** Amazon.com listings for /odd/en. One design, every item type. */
 export type EnWear =
   | 'tshirt'
@@ -119,12 +124,17 @@ export const EN_US_OFFERS: Record<number, EnOffer[]> = {
     { name: "T-Shirt", price: "$18.99", asin: "B0G4VXCS9D", category: "tshirt" },
     { name: "Tri-Blend", price: "$20.99", asin: "B0G4VWT9M4", category: "other" },
   ],
+  106: [{ name: "T-Shirt", price: "$18.99", asin: "B0FHDP4FR6", category: "tshirt" }],
+  337: [...HOERU_TORA_US_WHITE_OFFERS],
+  338: [...HOERU_TORA_US_BLACK_OFFERS],
 };
 
 export type EnExtraDesign = {
   id: number;
   title: string;
   image: string;
+  designImage?: string;
+  carouselImages?: string[];
   features: [string, string];
   description: string;
   offers: EnOffer[];
@@ -188,5 +198,93 @@ export const EN_US_EXTRA_DESIGNS: EnExtraDesign[] = [
     { name: "V-Neck", price: "$18.99", asin: "B0GRCM1RND", category: "other" },
     { name: "Tank Top", price: "$18.99", asin: "B0GRC84Y37", category: "other" },
     ],
+  },
+  {
+    id: 339,
+    title: "Dragon and Tiger (Sukajan Style)",
+    image: "/designshelf/images/55_ryu_tora_sukajan/design.jpg",
+    features: [
+      "Dragon and tiger in a sukajan-inspired pop Japanese graphic.",
+      "Sold on Amazon.com by Yuru Style Japan.",
+    ],
+    description: "A dragon-and-tiger motif in a relaxed sukajan-style layout, available across multiple apparel types on Amazon.com.",
+    offers: [
+      { name: "T-Shirt", price: "$18.99", asin: "B0HTCGLGBF", category: "tshirt" },
+      { name: "Long Sleeve", price: "$21.99", asin: "B0HTCKM2BK", category: "longsleeve" },
+      { name: "Sweatshirt", price: "$31.99", asin: "B0HTCJGH9R", category: "sweat" },
+      { name: "Hoodie", price: "$31.99", asin: "B0HTC7B2MQ", category: "hoodie" },
+      { name: "Zip Hoodie", price: "$33.99", asin: "B0HTCFKCZH", category: "ziphoodie" },
+    ],
+  },
+  {
+    id: 340,
+    title: "Dragon God (Sukajan Style)",
+    image: "/designshelf/images/56_ryujin_sukajan/design.jpg",
+    features: [
+      "Dragon and sacred pearl in a sukajan-style Japanese pop motif.",
+      "Sold on Amazon.com by Yuru Style Japan.",
+    ],
+    description: "Ryujin-inspired dragon art sized for a chest-center graphic on everyday tees.",
+    offers: [{ name: "T-Shirt", price: "$18.99", asin: "B0HVFJ3X2P", category: "tshirt" }],
+  },
+  {
+    id: 341,
+    title: "Cute Okinawan Shisa Guardian Lions",
+    image: "/designshelf/images/52_shisa/design.jpg",
+    features: [
+      "A pair of shisa facing each other in a folk-art inspired layout.",
+      "Sold on Amazon.com by Yuru Style Japan.",
+    ],
+    description: "Okinawan guardian lions in a playful, relaxed illustration style.",
+    offers: [{ name: "T-Shirt", price: "$18.99", asin: "B0HVD7QSBN", category: "tshirt" }],
+  },
+  {
+    id: 342,
+    title: "Japanese Lion Dance (Shishimai)",
+    image: "/designshelf/images/53_shishimai/design.jpg",
+    features: [
+      "New Year lion dance motif in a pop Japanese illustration.",
+      "Sold on Amazon.com by Yuru Style Japan.",
+    ],
+    description: "Shishimai lions for fans of Japanese festivals and lucky motifs.",
+    offers: [{ name: "T-Shirt", price: "$18.99", asin: "B0HVFVL362", category: "tshirt" }],
+  },
+  {
+    id: 343,
+    title: "Sugar Skull with Flowers",
+    image: "/designshelf/images/54_sugar_skull/model_tshirt.jpg",
+    designImage: "/designshelf/images/54_sugar_skull/design.jpg",
+    carouselImages: [
+      "/designshelf/images/54_sugar_skull/model_tshirt.jpg",
+      "/designshelf/images/54_sugar_skull/design.jpg",
+    ],
+    features: [
+      "Colorful sugar skull and floral graphic (distinct from Calavera kanji designs).",
+      "Sold on Amazon.com by Yuru Style Japan.",
+    ],
+    description: "Day-of-the-dead inspired skull art with bright florals.",
+    offers: [{ name: "T-Shirt", price: "$18.99", asin: "B0HVDJ533K", category: "tshirt" }],
+  },
+  {
+    id: 344,
+    title: "Face-to-Face Lions",
+    image: "/designshelf/images/57_lion_pair/design.jpg",
+    features: [
+      "Two lions facing each other in a humorous animal graphic.",
+      "Sold on Amazon.com by Yuru Style Japan.",
+    ],
+    description: "King of beasts motif in a relaxed, playful composition.",
+    offers: [{ name: "T-Shirt", price: "$18.99", asin: "B0HVDF5TWR", category: "tshirt" }],
+  },
+  {
+    id: 345,
+    title: "Dogs with Bones",
+    image: "/designshelf/images/58_dog_bone/design.jpg",
+    features: [
+      "Two dogs with bones in a cute animal illustration.",
+      "Sold on Amazon.com by Yuru Style Japan.",
+    ],
+    description: "Pet-friendly humor graphic for everyday wear.",
+    offers: [{ name: "T-Shirt", price: "$18.99", asin: "B0HVDFH89F", category: "tshirt" }],
   },
 ];
