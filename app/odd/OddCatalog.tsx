@@ -516,7 +516,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       alt: "utaraska odd toys 販売開始",
       link: "https://store.utaraska.co.jp/categories/7472318",
     },
-    { src: "/designshelf/images/banner1.jpg", alt: "バナー1", link: "https://amzn.to/4azSuGy" },
+    { src: "/designshelf/images/banner10.jpg", alt: "LINE公式", link: "https://lin.ee/nvAIOb1" },
     {
       src: "/designshelf/images/banner9.jpeg",
       alt: "オーダーメイド3Dフィギュア",
