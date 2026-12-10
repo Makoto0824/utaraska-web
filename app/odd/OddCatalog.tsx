@@ -728,12 +728,19 @@ export default function OddCatalog({ category }: { category: string | null }) {
     const root = p.designImage.slice(0, p.designImage.lastIndexOf('/'));
     const designFile = p.designImage.slice(p.designImage.lastIndexOf('/') + 1);
     const thumbFile = p.image.slice(p.image.lastIndexOf('/') + 1);
+    const carouselPrefix =
+      p.modelImage && p.image !== p.designImage
+        ? [p.image, p.modelImage].filter((url, index, arr) => arr.indexOf(url) === index)
+        : undefined;
+    const variations = p.variations.map((row) => ({ ...row }));
     return {
       ...p,
+      variations,
       jpAssets: {
         root,
         design: designFile,
         slots: { tshirt: thumbFile },
+        ...(carouselPrefix?.length ? { carouselPrefix } : {}),
       },
     };
   });

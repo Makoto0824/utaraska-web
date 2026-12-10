@@ -135,6 +135,7 @@ export type EnExtraDesign = {
   image: string;
   designImage?: string;
   carouselImages?: string[];
+  videoUrl?: string;
   features: [string, string];
   description: string;
   offers: EnOffer[];
@@ -202,7 +203,15 @@ export const EN_US_EXTRA_DESIGNS: EnExtraDesign[] = [
   {
     id: 339,
     title: "Dragon and Tiger (Sukajan Style)",
-    image: "/designshelf/images/55_ryu_tora_sukajan/design.jpg",
+    image: "/designshelf/images/55_ryu_tora_sukajan/model_tshirt_men.jpg",
+    designImage: "/designshelf/images/55_ryu_tora_sukajan/design.jpg",
+    carouselImages: [
+      "/designshelf/images/55_ryu_tora_sukajan/model_tshirt_men.jpg",
+      "/designshelf/images/55_ryu_tora_sukajan/model_tshirt_women.jpg",
+      "/designshelf/images/55_ryu_tora_sukajan/design.jpg",
+    ],
+    videoUrl:
+      "https://www.instagram.com/p/DgxW8ORkyzE/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
     features: [
       "Dragon and tiger in a sukajan-inspired pop Japanese graphic.",
       "Sold on Amazon.com by Yuru Style Japan.",

@@ -3,13 +3,15 @@
  */
 import { jpAmazonDp } from '@/lib/designshelf/amazonLinks';
 
-export type JpGapVariation = { name: string; price: string; amazonLink: string };
+export type JpGapVariation = { name: string; price: string; amazonLink: string; videoUrl?: string };
 
 export type JpGapProduct = {
   id: number;
   title: string;
   image: string;
   designImage: string;
+  /** カルーセル用の追加モデル（例: 女性モデル） */
+  modelImage?: string;
   price: string;
   amazonLink: string;
   features: [string, string];
@@ -17,6 +19,7 @@ export type JpGapProduct = {
   variations: JpGapVariation[];
   featurePageHref?: string;
   carouselImages: string[];
+  videoUrl?: string;
 };
 
 const v = (name: string, price: string, asin: string): JpGapVariation => ({
@@ -46,10 +49,13 @@ export const YURU_STYLE_JP_GAP_PRODUCTS: JpGapProduct[] = [
   {
     id: 339,
     title: '龍虎（スカジャン風）',
-    image: '/designshelf/images/55_ryu_tora_sukajan/design.jpg',
+    image: '/designshelf/images/55_ryu_tora_sukajan/model_tshirt_men.jpg',
     designImage: '/designshelf/images/55_ryu_tora_sukajan/design.jpg',
+    modelImage: '/designshelf/images/55_ryu_tora_sukajan/model_tshirt_women.jpg',
     price: '¥2,300',
     amazonLink: jpAmazonDp('B0HTCGLGBF'),
+    videoUrl:
+      'https://www.instagram.com/p/DgxW8ORkyzE/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
     features: [
       '龍と虎をスカジャン風に描いたポップな和柄イラスト。',
       'Tシャツからパーカーまで展開（Amazon掲載）。',
@@ -57,13 +63,21 @@ export const YURU_STYLE_JP_GAP_PRODUCTS: JpGapProduct[] = [
     description:
       '「龍虎 龍と虎 スカジャン風 和柄」のシリーズ。ゆるスタイル・ジャパン Amazon で複数の型を選べます。',
     variations: [
-      v('Tシャツ', '¥2,300', 'B0HTCGLGBF'),
+      {
+        ...v('Tシャツ', '¥2,300', 'B0HTCGLGBF'),
+        videoUrl:
+          'https://www.instagram.com/p/DgxW8ORkyzE/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+      },
       v('長袖Tシャツ', '¥2,750', 'B0HTCKM2BK'),
       v('トレーナー', '¥3,960', 'B0HTCJGH9R'),
       v('パーカー', '¥4,400', 'B0HTC7B2MQ'),
       v('ジップパーカー', '¥4,600', 'B0HTCFKCZH'),
     ],
-    carouselImages: ['/designshelf/images/55_ryu_tora_sukajan/design.jpg'],
+    carouselImages: [
+      '/designshelf/images/55_ryu_tora_sukajan/model_tshirt_men.jpg',
+      '/designshelf/images/55_ryu_tora_sukajan/model_tshirt_women.jpg',
+      '/designshelf/images/55_ryu_tora_sukajan/design.jpg',
+    ],
   },
   {
     id: 340,

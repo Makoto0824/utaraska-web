@@ -675,6 +675,7 @@ export default function DesignShelf() {
       features: [...design.features],
       description: design.description,
       carouselImages: design.carouselImages ?? [design.image],
+      videoUrl: design.videoUrl,
       variations: offerVariations(design.offers),
     };
   });
