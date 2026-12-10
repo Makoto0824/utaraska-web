@@ -28,6 +28,10 @@ import {
   YURU_STYLE_JP_GAP_PRODUCTS,
   YURU_STYLE_JP_NEW_PRODUCT_IDS,
 } from '@/lib/designshelf/yuruStyleJapanGapCatalog';
+import {
+  trackCouponLineClick,
+  type CouponLineButtonLocation,
+} from '@/lib/designshelf/couponLineAnalytics';
 
 function isBaseStoreLink(link: string): boolean {
   return link.includes('store.utaraska.co.jp');
@@ -509,14 +513,26 @@ export default function OddCatalog({ category }: { category: string | null }) {
 
   const ALL_DESIGNS_AMAZON_URL = 'https://link.amazon/B0euJW5sF';
 
-  const banners = [
+  type OddBanner = {
+    src: string;
+    alt: string;
+    link: string;
+    couponLineButtonLocation?: CouponLineButtonLocation;
+  };
+
+  const banners: OddBanner[] = [
     { src: "/designshelf/images/banner6.png", alt: "らくがきT 投稿企画", link: "/odd/rakugaki" },
     {
       src: "/designshelf/images/banner7_toys.jpg",
       alt: "utaraska odd toys 販売開始",
       link: "https://store.utaraska.co.jp/categories/7472318",
     },
-    { src: "/designshelf/images/banner10.jpg", alt: "LINE公式", link: "https://lin.ee/nvAIOb1" },
+    {
+      src: "/designshelf/images/banner10.jpg",
+      alt: "LINE公式",
+      link: "https://lin.ee/nvAIOb1",
+      couponLineButtonLocation: "banner10",
+    },
     {
       src: "/designshelf/images/banner9.jpeg",
       alt: "オーダーメイド3Dフィギュア",
@@ -2226,6 +2242,13 @@ export default function OddCatalog({ category }: { category: string | null }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block w-full h-full"
+                      onClick={() => {
+                        if (!banner.couponLineButtonLocation) return;
+                        trackCouponLineClick({
+                          button_location: banner.couponLineButtonLocation,
+                          link_url: banner.link,
+                        });
+                      }}
                     >
                       {bannerImage}
                     </a>
