@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "validate:amazon-en": "python3 scripts/amazon_links/check_en_us_catalog.py",
     "deck:shimokitazawa-jpyc:html": "open docs/business/decks/shimokitazawa_jpyc_sponsor_2026/index.html",
     "deck:shimokitazawa-jpyc:pdf": "marp docs/business/decks/shimokitazawa_jpyc_sponsor_2026/deck.marp.md --theme-set docs/business/decks/shimokitazawa_jpyc_sponsor_2026/marp-theme.css --pdf --allow-local-files --no-stdin -o docs/business/decks/shimokitazawa_jpyc_sponsor_2026/shimokitazawa_jpyc_sponsor_2026.pdf"
   },

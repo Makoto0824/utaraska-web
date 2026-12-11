@@ -9,9 +9,11 @@ import {
   EN_US_EXTRA_DESIGNS,
   EN_US_OFFERS,
   EN_WEAR_FILTERS,
+  enOfferAmazonLink,
   type EnOffer,
   type EnWear,
 } from '@/lib/designshelf/enUsOffers';
+import { usAmazonDp } from '@/lib/designshelf/amazonLinks';
 import { hoeruToraUsPrimaryLink } from '@/lib/designshelf/hoeruToraAmazonUs';
 import {
   pinYuruStyleJapanNewProductsFirst,
@@ -64,7 +66,7 @@ export default function DesignShelf() {
         277, 278, 279, 280, 281, 282, 283, 284, 285, 286,
         326, 327, 328, 329, 330, 331, 332,
         333, 334, 335, 336,
-        337, 338, 339, 340, 341, 342, 343, 344, 345,
+        337, 338, 341,
       ]);
       if (simplePopupIds.has(productId) && product.carouselImages && product.carouselImages.length > 0) {
         const currentImageIndex = carouselIndices[productId] ?? 0;
@@ -216,7 +218,7 @@ export default function DesignShelf() {
   };
 
   // Amazon.com T-shirts. Standard tee price on this page is $18.99.
-  const usTee = (asin: string) => `https://www.amazon.com/dp/${asin}`;
+  const usTee = (asin: string) => usAmazonDp(asin);
   const illustrationTee = (
     id: number,
     title: string,
@@ -658,7 +660,7 @@ export default function DesignShelf() {
     offers.map((offer) => ({
       name: offer.name,
       price: offer.price,
-      amazonLink: usTee(offer.asin),
+      amazonLink: enOfferAmazonLink(offer),
       category: offer.category,
     }));
 

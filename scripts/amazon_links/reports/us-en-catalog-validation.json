@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "total": 129,
+    "ok": 119,
+    "bad": 10,
+    "unk": 0,
+    "note": "amazon.com HEAD/GET check 2026-12-12"
+  },
+  "bad": [
+    "B0HTC7B2MQ",
+    "B0HTCFKCZH",
+    "B0HTCGLGBF",
+    "B0HTCJGH9R",
+    "B0HTCKM2BK",
+    "B0HVDF5TWR",
+    "B0HVDFH89F",
+    "B0HVDJ533K",
+    "B0HVFJ3X2P",
+    "B0HVFVL362"
+  ]
+}
