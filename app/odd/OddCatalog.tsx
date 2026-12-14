@@ -441,13 +441,9 @@ function getResolvedCarouselImages(
   }
   const one = slotUrl(wearFilter);
   if (one) {
-    const prefixByWear =
-      wearFilter !== 'all' &&
-      wearFilter !== 'figure' &&
-      wearFilter !== 'original' &&
-      jp.carouselPrefixByWear?.[wearFilter]
-        ? jp.carouselPrefixByWear[wearFilter]!.map((file) => `${jp.root}/${file}`)
-        : undefined;
+    // wearFilter は all / figure / original を除外済みのため ClothingSlot
+    const prefixFiles = jp.carouselPrefixByWear?.[wearFilter as ClothingSlot];
+    const prefixByWear = prefixFiles?.map((file) => `${jp.root}/${file}`);
     const prefix =
       prefixByWear ?? (wearFilter === 'tshirt' ? (jp.carouselPrefix ?? []) : []);
     const seen = new Set<string>();
@@ -492,11 +488,13 @@ type ProductListRow = {
   instagramLabelOnly?: boolean;
 };
 
-type ProductListSource = WearTagSource & {
+type ProductListSource = {
+  title: string;
   price: string;
   amazonLink: string;
   videoUrl?: string;
   variations?: ProductListRow[];
+  jpAssets?: JpAssetsConfig;
 };
 
 /** 商品一覧アコーディオン用。フィルタ時は該当バリエーションのみ */
