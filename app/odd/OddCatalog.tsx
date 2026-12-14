@@ -252,6 +252,15 @@ const SIMPLE_IMAGE_POPUP_PRODUCT_IDS = new Set([
   343,
   344,
   345,
+  346,
+  347,
+  348,
+  349,
+  350,
+  351,
+  352,
+  353,
+  354,
   ...ORIGINAL_ART_CATALOG.map((entry) => entry.id),
   ...ODD_HOOPERS_PRODUCT_IDS,
   ...BASE_FIGURE_PRODUCT_IDS,
@@ -294,6 +303,8 @@ type JpAssetsConfig = {
   carouselPrefix?: string[];
   /** 「すべて」絞り込み時、このスロットを先頭にする */
   leadSlotInAll?: ClothingSlot;
+  /** 型別フィルタ時、スロット画像の前に挿入（root からの相対ファイル名） */
+  carouselPrefixByWear?: Partial<Record<ClothingSlot, string[]>>;
 };
 
 const JP_SLOT_ORDER: ClothingSlot[] = ['tshirt', 'longsleeve', 'sweat', 'hoodie', 'ziphoodie'];
@@ -328,7 +339,27 @@ function buildOddCategoryHref(filter: WearFilterId): string {
 type WearTagSource = {
   title: string;
   variations?: { name: string }[];
+  jpAssets?: JpAssetsConfig;
 };
+
+const CLOTHING_SLOT_TO_WEAR: Record<ClothingSlot, WearFilterId> = {
+  tshirt: 'tshirt',
+  longsleeve: 'longsleeve',
+  sweat: 'sweat',
+  hoodie: 'hoodie',
+  ziphoodie: 'ziphoodie',
+};
+
+function wearTagsFromJpAssetSlots(jp: JpAssetsConfig): Set<WearFilterId> {
+  const tags = new Set<WearFilterId>();
+  for (const slot of JP_SLOT_ORDER) {
+    const file = jp.slots[slot];
+    if (file && file !== jp.design) {
+      tags.add(CLOTHING_SLOT_TO_WEAR[slot]);
+    }
+  }
+  return tags;
+}
 
 function getProductWearTags(product: WearTagSource): Set<WearFilterId> {
   const tags = new Set<WearFilterId>();
@@ -344,26 +375,26 @@ function getProductWearTags(product: WearTagSource): Set<WearFilterId> {
       if (n === 'フィギュア' || n.includes('フィギュア')) tags.add('figure');
       if (n === '原画' || n.includes('原画')) tags.add('original');
     }
-    return tags;
+  } else {
+    const t = product.title;
+    if (t.includes('フィギュア')) {
+      tags.add('figure');
+    } else if (t.includes('KAO CLUB') || t.startsWith('SHAREZOH')) {
+      tags.add('original');
+    } else if (t.includes('トレーナー')) {
+      tags.add('sweat');
+    } else if (t.includes('パーカー') || t.includes('パーカ')) {
+      tags.add('hoodie');
+    } else {
+      tags.add('tshirt');
+    }
   }
-  const t = product.title;
-  if (t.includes('フィギュア')) {
-    tags.add('figure');
-    return tags;
+  if (product.jpAssets) {
+    for (const tag of wearTagsFromJpAssetSlots(product.jpAssets)) {
+      tags.add(tag);
+    }
   }
-  if (t.includes('KAO CLUB') || t.startsWith('SHAREZOH')) {
-    tags.add('original');
-    return tags;
-  }
-  if (t.includes('トレーナー')) {
-    tags.add('sweat');
-    return tags;
-  }
-  if (t.includes('パーカー') || t.includes('パーカ')) {
-    tags.add('hoodie');
-    return tags;
-  }
-  tags.add('tshirt');
+  if (tags.size === 0) tags.add('tshirt');
   return tags;
 }
 
@@ -410,8 +441,15 @@ function getResolvedCarouselImages(
   }
   const one = slotUrl(wearFilter);
   if (one) {
+    const prefixByWear =
+      wearFilter !== 'all' &&
+      wearFilter !== 'figure' &&
+      wearFilter !== 'original' &&
+      jp.carouselPrefixByWear?.[wearFilter]
+        ? jp.carouselPrefixByWear[wearFilter]!.map((file) => `${jp.root}/${file}`)
+        : undefined;
     const prefix =
-      wearFilter === 'tshirt' ? (jp.carouselPrefix ?? []) : [];
+      prefixByWear ?? (wearFilter === 'tshirt' ? (jp.carouselPrefix ?? []) : []);
     const seen = new Set<string>();
     return [...prefix, one, designUrl].filter((url) => {
       if (!url || seen.has(url)) return false;
@@ -454,8 +492,7 @@ type ProductListRow = {
   instagramLabelOnly?: boolean;
 };
 
-type ProductListSource = {
-  title: string;
+type ProductListSource = WearTagSource & {
   price: string;
   amazonLink: string;
   videoUrl?: string;
@@ -472,7 +509,7 @@ function getProductListRows(product: ProductListSource, filter: WearFilterId): P
   }
 
   if (!product.variations || product.variations.length === 0) {
-    if (!getProductWearTags({ title: product.title, variations: product.variations }).has(filter)) return [];
+    if (!getProductWearTags(product).has(filter)) return [];
     return [
       {
         name: FILTER_LABEL_BY_WEAR[filter],
@@ -483,7 +520,17 @@ function getProductListRows(product: ProductListSource, filter: WearFilterId): P
     ];
   }
 
-  return product.variations.filter((v) => variationNameToWearFilter(v.name) === filter);
+  const filtered = product.variations.filter((v) => variationNameToWearFilter(v.name) === filter);
+  if (filtered.length > 0) return filtered;
+  if (!getProductWearTags(product).has(filter)) return [];
+  return [
+    {
+      name: FILTER_LABEL_BY_WEAR[filter],
+      price: product.price,
+      amazonLink: product.amazonLink,
+      videoUrl: product.videoUrl,
+    },
+  ];
 }
 
 export default function OddCatalog({ category }: { category: string | null }) {
@@ -752,7 +799,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
     return {
       ...p,
       variations,
-      jpAssets: {
+      jpAssets: p.jpAssets ?? {
         root,
         design: designFile,
         slots: { tshirt: thumbFile },
@@ -1428,7 +1475,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       id: 102,
       title: "ゆるい龍と虎",
       featurePageHref: '/odd/tiger-t-shirts',
-      image: "/designshelf/images/5_dragon_tiger/jp/tshirt_model.jpg",
+      image: "/designshelf/images/5_dragon_tiger/design.png",
       designImage: "/designshelf/images/5_dragon_tiger/design.png",
       modelImage: "/designshelf/images/5_dragon_tiger/jp/hoodie_model.png",
       price: "¥2,300",
@@ -1437,7 +1484,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
         root: "/designshelf/images/5_dragon_tiger",
         design: "design.png",
         slots: {
-          tshirt: "jp/tshirt_model.jpg",
+          tshirt: "design.png",
           longsleeve: "design.png",
           sweat: "design.png",
           hoodie: "jp/hoodie_model.png",
