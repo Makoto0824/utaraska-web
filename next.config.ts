@@ -33,7 +33,8 @@ const nextConfig: NextConfig = {
     /** 同一パスで画像を差し替えたとき、最適化キャッシュが古いままになるのを短く抑える */
     minimumCacheTTL: 0,
   },
-  assetPrefix: process.env.NODE_ENV === 'production' ? 'https://www.utaraska.co.jp' : '',
+  // 本番デプロイのみ固定ドメイン。プレビューで付けると CSS/JS が本番の無いチャンクを参照して崩れる
+  assetPrefix: process.env.VERCEL_ENV === 'production' ? 'https://www.utaraska.co.jp' : '',
   trailingSlash: false,
   async redirects() {
     return [
