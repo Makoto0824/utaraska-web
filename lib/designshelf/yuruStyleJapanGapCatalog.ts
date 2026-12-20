@@ -43,7 +43,7 @@ const v = (name: string, price: string, asin: string): JpGapVariation => ({
 
 /** odd 一覧で NEW 表示・先頭ピンする商品（Amazon 差分で追加した id、配列順＝表示優先順） */
 export const YURU_STYLE_JP_NEW_PRODUCT_IDS: readonly number[] = [
-  349, 350, 351, 352, 353, 354, 346, 347, 348, 339, 340, 341, 342, 343, 344, 345,
+  355, 349, 350, 351, 352, 353, 354, 346, 347, 348, 339, 340, 341, 342, 343, 344, 345,
 ] as const;
 
 export function pinYuruStyleJapanNewProductsFirst<T extends { id: number }>(items: T[]): T[] {
@@ -59,6 +59,74 @@ export function pinYuruStyleJapanNewProductsFirst<T extends { id: number }>(item
 }
 
 export const YURU_STYLE_JP_GAP_PRODUCTS: JpGapProduct[] = [
+  {
+    id: 355,
+    title: '猛虎（手描き）',
+    image: '/designshelf/images/68_tiger_fullbody/design.jpg',
+    designImage: '/designshelf/images/68_tiger_fullbody/design.jpg',
+    modelImage: '/designshelf/images/68_tiger_fullbody/model_swet_men.jpg',
+    price: '¥2,300',
+    amazonLink:
+      'https://www.amazon.co.jp/dp/B0HWQ78TDN?customId=B0FJKL4LWG&customizationToken=MC_Assembly_1%23B0FJKL4LWG&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=5fadb8ffcf489e38418c76507f57e94e&ref_=as_li_ss_tl',
+    featurePageHref: '/odd/tiger-t-shirts',
+    jpAssets: {
+      root: '/designshelf/images/68_tiger_fullbody',
+      design: 'design.jpg',
+      slots: {
+        tshirt: 'design.jpg',
+        longsleeve: 'design.jpg',
+        sweat: 'model_swet_men.jpg',
+        hoodie: 'design.jpg',
+        ziphoodie: 'design.jpg',
+      },
+      carouselPrefixByWear: {
+        sweat: ['model_swet_men.jpg', 'model_swet_women.jpg'],
+      },
+    },
+    features: [
+      '全身の猛虎を、手描きの線とスカジャン風のタッチで描いたレトロな和柄イラスト。',
+      'Tシャツからジップパーカーまで、Amazonで型を選べます。',
+    ],
+    description:
+      '這うような姿勢の猛虎を、太い輪郭とレトロな色面で描いたオリジナルデザインです。顔だけの虎とは別に、全身の動きが見える構図にしています。和柄やスカジャン風の動物イラストが好きな方の普段着向けです。',
+    variations: [
+      {
+        name: 'Tシャツ',
+        price: '¥2,300',
+        amazonLink:
+          'https://www.amazon.co.jp/dp/B0HWQ78TDN?customId=B0FJKL4LWG&customizationToken=MC_Assembly_1%23B0FJKL4LWG&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=5fadb8ffcf489e38418c76507f57e94e&ref_=as_li_ss_tl',
+      },
+      {
+        name: '長袖Tシャツ',
+        price: '¥2,750',
+        amazonLink:
+          'https://www.amazon.co.jp/dp/B0HWQBGP3P?customId=B078RWLY49&customizationToken=MC_Assembly_1%23B078RWLY49&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=ef338dc6a3de483bbf143acf90e1934c&ref_=as_li_ss_tl',
+      },
+      {
+        name: 'トレーナー',
+        price: '¥3,960',
+        amazonLink:
+          'https://www.amazon.co.jp/dp/B0HWQ6KDHS?customId=B078RZCQZR&customizationToken=MC_Assembly_1%23B078RZCQZR&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=5a09d2fcdaa9a932a20ec3736ca27d1c&ref_=as_li_ss_tl',
+      },
+      {
+        name: 'パーカー',
+        price: '¥4,400',
+        amazonLink:
+          'https://www.amazon.co.jp/dp/B0HWQ4X3PZ?customId=B078RXQC7K&customizationToken=MC_Assembly_1%23B078RXQC7K&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=eaef1df2033b46f92c6cc3522e31c9bf&ref_=as_li_ss_tl',
+      },
+      {
+        name: 'ジップパーカー',
+        price: '¥4,600',
+        amazonLink:
+          'https://www.amazon.co.jp/dp/B0HWQ2YKQ1?customId=B07P7YGFHL&customizationToken=MC_Assembly_1%23B07P7YGFHL&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=bc2d1ea616eec74dd6d9fe5699631cb9&ref_=as_li_ss_tl',
+      },
+    ],
+    carouselImages: [
+      '/designshelf/images/68_tiger_fullbody/design.jpg',
+      '/designshelf/images/68_tiger_fullbody/model_swet_men.jpg',
+      '/designshelf/images/68_tiger_fullbody/model_swet_women.jpg',
+    ],
+  },
   {
     id: 339,
     title: '龍虎（スカジャン風）',
