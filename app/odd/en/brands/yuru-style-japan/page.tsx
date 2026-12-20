@@ -37,6 +37,8 @@ export default function YuruStyleJapan() {
     carouselImages?: string[]; // カルーセル用の画像配列
   };
 
+  const isBaseStoreLink = (link: string) => link.includes('store.utaraska.co.jp');
+
   // ESCキーでポップアップを閉じる
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -95,7 +97,7 @@ export default function YuruStyleJapan() {
       designImage: "/designshelf/images/7_tigertiger/7_tigertiger_design.png",
       modelImage: "/designshelf/images/7_tigertiger/7_tigertiger_sweatshirt_model.png",
       price: "¥2,300",
-      amazonLink: "https://amzn.to/4mmNbOG",
+      amazonLink: "https://www.amazon.co.jp/dp/B0D7SSCSYQ?customId=B07537SGL9&customizationToken=MC_Assembly_1%23B07537SGL9&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=72985a87907bb776ad546ebc1cca7a99&ref_=as_li_ss_tl",
       features: [
         "左右対称に配置されたタイガーの顔がユニークな構成。シンプルなデザインに込められたインパクトとバランスが魅力。",
         "和風アートの虎モチーフに、現代的なポップイラストのテイストを融合。ストリートファッションやアート好きに刺さるキャッチーな表現。"
@@ -103,8 +105,8 @@ export default function YuruStyleJapan() {
       description: "このデザインは、虎（タイガー）の顔を左右対称に配置したユーモラスかつ力強いグラフィックアートです。伝統的な日本の動物モチーフに、アメコミ風のポップアートテイストを加えることで、アジアン×モダンな独自の世界観を表現。ミニマルな配置ながら視線を惹きつけるデザインは、和柄、アニマルデザイン、タイガーアート、ストリート系、レトロポップ、アートファッションといったジャンルに幅広く親和性があります。視覚的インパクトと遊び心が共存する、唯一無二のビジュアルです。",
       videoUrl: "https://www.instagram.com/reel/DWT8nuqgQuS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
-        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/4mmNbOG", videoUrl: "https://www.instagram.com/reel/DWT8nuqgQuS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-        { name: "トレーナー", price: "¥3,960", amazonLink: "https://amzn.to/4ocuRrV", videoUrl: "https://www.instagram.com/reel/DQX05pPASTA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
+        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://www.amazon.co.jp/dp/B0D7SSCSYQ?customId=B07537SGL9&customizationToken=MC_Assembly_1%23B07537SGL9&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=72985a87907bb776ad546ebc1cca7a99&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DWT8nuqgQuS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "トレーナー", price: "¥3,960", amazonLink: "https://www.amazon.co.jp/dp/B0FY3JSSNP?customId=B078RXFXSV&customizationToken=MC_Assembly_1%23B078RXFXSV&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=d62beeabafd9a0d5045d90bd93cd4ea7&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DQX05pPASTA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
       ],
       carouselImages: [
         "/designshelf/images/7_tigertiger/jp/7_tigertiger_tshirt_model_jp.jpg",
@@ -120,7 +122,7 @@ export default function YuruStyleJapan() {
       designImage: "/designshelf/images/33_panda/design.png",
       modelImage: "/designshelf/images/33_panda/jp/hoodie_model.jpg",
       price: "¥2,300",
-      amazonLink: "https://amzn.to/442991Y",
+      amazonLink: "https://store.utaraska.co.jp/items/153112461",
       features: [
         "左右に向かい合うゆるいタッチのパンダの顔をワンポイントで配したビジュアル。太めの輪郭と点描風の毛並み表現で視認性を高めつつ、表情はゆるく抑えて日常使いしやすい仕上げにしています",
         "モノトーンを基調に部分的なアクセント色を抑えることで、色違い展開や複数アイテム展開がしやすい構成にしています。胸元ワンポイントのため重ね着やジャケットとの相性が良く、ギフト展開にも適したデザインです"
@@ -131,18 +133,8 @@ export default function YuruStyleJapan() {
         {
           name: "Tシャツ",
           price: "¥2,300",
-          amazonLink: "https://amzn.to/442991Y"
+          amazonLink: "https://store.utaraska.co.jp/items/153112461"
         },
-        {
-          name: "パーカー",
-          price: "¥4,400",
-          amazonLink: "https://amzn.to/44vV0Kw"
-        },
-        {
-          name: "トレーナー",
-          price: "¥3,960",
-          amazonLink: "https://amzn.to/4oqqnxa"
-        }
       ],
       carouselImages: [
         "/designshelf/images/33_panda/jp/tshirt_model.jpg",
@@ -158,7 +150,7 @@ export default function YuruStyleJapan() {
       designImage: "/designshelf/images/30_hannya/30_hannya_design.png",
       modelImage: "/designshelf/images/30_hannya/hoodie/30_hannya_model_hoodie.png",
       price: "¥2,300",
-      amazonLink: "https://amzn.to/3JRLlal",
+      amazonLink: "https://store.utaraska.co.jp/items/153118426",
       features: [
         "向かい合う般若の顔を炎で囲んだ和風モチーフ。輪郭は太めでゆるいタッチにまとめ、強すぎない存在感を狙ったビジュアル設計。",
         "デザインを主役にするワンポイント配置。和の伝統要素とポップな線表現を組み合わせ、年代や性別を問わずコーデに取り入れやすい見え方を意識している。"
@@ -169,20 +161,9 @@ export default function YuruStyleJapan() {
         {
           name: "Tシャツ",
           price: "¥2,300",
-          amazonLink: "https://amzn.to/3JRLlal",
+          amazonLink: "https://store.utaraska.co.jp/items/153118426",
           videoUrl: "https://www.instagram.com/reel/DWeHNH6AS2_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
         },
-        {
-          name: "パーカー",
-          price: "¥4,400",
-          amazonLink: "https://amzn.to/4oggGS5",
-          videoUrl: "https://www.instagram.com/reel/DRZ2iqDAfIj/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-        },
-        {
-          name: "ジップパーカー",
-          price: "¥4,600",
-          amazonLink: "https://amzn.to/44mPD03"
-        }
       ],
       carouselImages: [
         "/designshelf/images/30_hannya/jp/30_tshirt_model_jp.jpg",
@@ -199,7 +180,7 @@ export default function YuruStyleJapan() {
       designImage: "/designshelf/images/29_unicorn/design.png",
       modelImage: "/designshelf/images/29_unicorn/jp/tshirt_model.jpg",
       price: "¥2,300",
-      amazonLink: "https://amzn.to/41T5WQM",
+      amazonLink: "https://www.amazon.co.jp/%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3-%E5%90%91%E3%81%8B%E3%81%84%E5%90%88%E3%81%86%E3%82%86%E3%82%8B%E3%81%84%E3%83%A6%E3%83%8B%E3%82%B3%E3%83%BC%E3%83%B3-face2face-T%E3%82%B7%E3%83%A3%E3%83%84/dp/B0G3B88CZZ?dib=eyJ2IjoiMSJ9.J82KLkJyOhaz4yvdkLbzHihTIcla7FstjWQhCDijtVcSeB8YEXJ1sd5JmVV86w--w0SZ2JqRtYqCBTKdEgTJDdxvgF-TPSz7IMhxsIEdt4Cvv8p3heyfLmxjj-MHWgs1BnXYNsYuS8ENFvdRn3c3MDMRM8jiHGS67y768_qPthNt_nlmO6tb_AuGd7wJTyuJc2f4z4eRuQrN7-cFraSgo8HqKtZbRExCzEaQCPPaIDyeDQApYgEP2tvpJTwlXrAhfFjObEGQjhcufNeZSRNfroG43g0RaU7BM3qcDKhYysM.G0Kh1O_oo5xThhIdt9Khn4jgKZc-Yotgzj1L6XSK-dc&dib_tag=se&qid=1776988357&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-8&customId=B0FJKX4N1W&customizationToken=MC_Assembly_1%23B0FJKX4N1W&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=467da08f28ae4479febc54217ad88b4f&ref_=as_li_ss_tl",
       features: [
         "左右に向かい合うユニコーンの顔をこだわりのゆるいタッチで描かれているデザイン。可愛さとユーモアを両立させ、日常のコーデに馴染む見え方を意識しています。",
         "どんな色でも映える配色設計で、ギフトやプレゼント、季節商品としても扱いやすいです。"
@@ -209,13 +190,13 @@ export default function YuruStyleJapan() {
         {
           name: "Tシャツ",
           price: "¥2,300",
-          amazonLink: "https://amzn.to/41T5WQM",
+          amazonLink: "https://www.amazon.co.jp/%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3-%E5%90%91%E3%81%8B%E3%81%84%E5%90%88%E3%81%86%E3%82%86%E3%82%8B%E3%81%84%E3%83%A6%E3%83%8B%E3%82%B3%E3%83%BC%E3%83%B3-face2face-T%E3%82%B7%E3%83%A3%E3%83%84/dp/B0G3B88CZZ?dib=eyJ2IjoiMSJ9.J82KLkJyOhaz4yvdkLbzHihTIcla7FstjWQhCDijtVcSeB8YEXJ1sd5JmVV86w--w0SZ2JqRtYqCBTKdEgTJDdxvgF-TPSz7IMhxsIEdt4Cvv8p3heyfLmxjj-MHWgs1BnXYNsYuS8ENFvdRn3c3MDMRM8jiHGS67y768_qPthNt_nlmO6tb_AuGd7wJTyuJc2f4z4eRuQrN7-cFraSgo8HqKtZbRExCzEaQCPPaIDyeDQApYgEP2tvpJTwlXrAhfFjObEGQjhcufNeZSRNfroG43g0RaU7BM3qcDKhYysM.G0Kh1O_oo5xThhIdt9Khn4jgKZc-Yotgzj1L6XSK-dc&dib_tag=se&qid=1776988357&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-8&customId=B0FJKX4N1W&customizationToken=MC_Assembly_1%23B0FJKX4N1W&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=467da08f28ae4479febc54217ad88b4f&ref_=as_li_ss_tl",
           videoUrl: "https://www.instagram.com/reel/DXh4T-aAdV4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         },
         {
           name: "トレーナー",
           price: "¥3,960",
-          amazonLink: "https://amzn.to/48kBYYW",
+          amazonLink: "https://www.amazon.co.jp/dp/B0G3B6RT4W?dib=eyJ2IjoiMSJ9.i3I9sKr4eHkgWgga8v2FIX90Kg8OtQTdZl4tDEP0cxbifOguakJ3HCNZMJUZCbR1KKLOYqNknkycMhBLw_5jNmugN6OoJmJZ_yFV9CTgSvHmNcK4sHEXFx0LLc-lRmk8i4TC4A0lYRlYmTdV9nBCFhOocwGPX3ktw46aHtS8s3skvE7jmjBzD0RpsfIf32Bo7d7ImZWtLqaZqUg3BxyM1W-oi9vvfBItc38X7u1S-kdwl0Nm--knsx9EC4MWvzD9HngsTF0JJxG0p2S-xzxNG_VzZx6TWcu9TgWWTARMMM8.Ypf4XeZWon56ng5ZSeo4k62IczuHW4bcl1j2AN3KGbU&dib_tag=se&qid=1763778675&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-13&customId=B078RZCQZR&customizationToken=MC_Assembly_1%23B078RZCQZR&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=9bc59ee2ee9bb28723677f74b020a7bf&ref_=as_li_ss_tl",
           videoUrl: "https://www.instagram.com/reel/DRWeWdfgaLw/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         },
       ],
@@ -228,7 +209,7 @@ export default function YuruStyleJapan() {
       designImage: "/designshelf/images/1_fujin_raijin/design.png",
       modelImage: "/designshelf/images/1_fujin_raijin/jp/sweat_model.png",
       price: "¥2,300",
-      amazonLink: "https://amzn.to/4bklZwI",
+      amazonLink: "https://www.amazon.co.jp/UNSTOPPABLE-%E9%A2%A8%E7%A5%9E%E9%9B%B7%E7%A5%9E-T%E3%82%B7%E3%83%A3%E3%83%84/dp/B09JJZ7CYL?__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&crid=16BXF8JLVJYH8&dib=eyJ2IjoiMSJ9.8FGzkuSUtFcutETQj8B1F3hq6tGhcZcyvz4LVrJKBMfyV3BL94XDkQ3U5WTEcYzViI0xOqvyNG8_kM1J3F55C4wkZue7QdCPmdrlIi81nUElH2VMsaikhKYjQHiEKuS8I_E9WBvloHjgzLVgS2GAWeGGZM82lQoSMg0ecdazZfCMJumadYqxfV4FdL8iAPXGkXWzUx839s9OG0Ya1uxuMuJ7CONN6cTm882Hv6Ang1RfpXsa-SG5WBV2jXrbxq3c00HW6lqAzS2gWfC8pFHEL7O8MwBbTTaJ200JRb_0mjI.4y1az5zT80oVw_6mRH43pgeMgZGUOyJfot7742qts8Y&dib_tag=se&keywords=%E9%A2%A8%E7%A5%9E%E9%9B%B7%E7%A5%9E%2Bt%E3%82%B7%E3%83%A3%E3%83%84&qid=1773848900&sprefix=%E9%A2%A8%E7%A5%9E%E9%9B%B7%E7%A5%9Et%E3%82%B7%E3%83%A3%E3%83%84%2Caps%2C195&sr=8-28&customId=B0FJL6Q9CC&customizationToken=MC_Assembly_1%23B0FJL6Q9CC&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=7da06f5029533cf02d839bb7873e943c&ref_=as_li_ss_tl",
       features: [
         "風神と雷神を可愛くデフォルメしたキャラクターアート。伝統モチーフをユーモラスに再構築した現代和風デザイン",
         "左右対称の配置とコンパクトな構図が印象的。ミニマルながらアート性が高く、ストリート系やポップアートファッションに最適"
@@ -236,9 +217,9 @@ export default function YuruStyleJapan() {
       description: "このデザインは、日本の伝統美術に登場する「風神」と「雷神」をベースに、親しみやすいデフォルメキャラクターとして表現した和風ポップアートです。軽妙な表情とポップな色使いが特徴で、古典的な神話モチーフを現代的なスタイルへと再解釈しています。「風神雷神デザイン」「ポップアートファッション」など複数のキーワードに親和性が高く、日常着としてもギフトとしても魅力的なビジュアルアートです。",
       videoUrl: "https://www.instagram.com/reel/DWCClKQgdg2/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
-        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/4bklZwI", videoUrl: "https://www.instagram.com/reel/DWCClKQgdg2/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-        { name: "トレーナー", price: "¥3,980", amazonLink: "https://amzn.to/4i9oSC7", videoUrl: "https://www.instagram.com/reel/DRBGUjCgQZ4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-        { name: "ジップパーカー", price: "¥4,480", amazonLink: "https://amzn.to/47HCMYw", videoUrl: "https://www.instagram.com/reel/DQOlTdWAWx8/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
+        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://www.amazon.co.jp/UNSTOPPABLE-%E9%A2%A8%E7%A5%9E%E9%9B%B7%E7%A5%9E-T%E3%82%B7%E3%83%A3%E3%83%84/dp/B09JJZ7CYL?__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&crid=16BXF8JLVJYH8&dib=eyJ2IjoiMSJ9.8FGzkuSUtFcutETQj8B1F3hq6tGhcZcyvz4LVrJKBMfyV3BL94XDkQ3U5WTEcYzViI0xOqvyNG8_kM1J3F55C4wkZue7QdCPmdrlIi81nUElH2VMsaikhKYjQHiEKuS8I_E9WBvloHjgzLVgS2GAWeGGZM82lQoSMg0ecdazZfCMJumadYqxfV4FdL8iAPXGkXWzUx839s9OG0Ya1uxuMuJ7CONN6cTm882Hv6Ang1RfpXsa-SG5WBV2jXrbxq3c00HW6lqAzS2gWfC8pFHEL7O8MwBbTTaJ200JRb_0mjI.4y1az5zT80oVw_6mRH43pgeMgZGUOyJfot7742qts8Y&dib_tag=se&keywords=%E9%A2%A8%E7%A5%9E%E9%9B%B7%E7%A5%9E%2Bt%E3%82%B7%E3%83%A3%E3%83%84&qid=1773848900&sprefix=%E9%A2%A8%E7%A5%9E%E9%9B%B7%E7%A5%9Et%E3%82%B7%E3%83%A3%E3%83%84%2Caps%2C195&sr=8-28&customId=B0FJL6Q9CC&customizationToken=MC_Assembly_1%23B0FJL6Q9CC&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=7da06f5029533cf02d839bb7873e943c&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DWCClKQgdg2/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "トレーナー", price: "¥3,980", amazonLink: "https://www.amazon.co.jp/%E9%A2%A8%E7%A5%9E%E9%9B%B7%E7%A5%9E-%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E7%A5%9E%E3%82%AD%E3%83%A3%E3%83%A9-%E3%83%9D%E3%83%83%E3%83%97%E3%82%A2%E3%83%BC%E3%83%88%E3%83%95%E3%82%A1%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3-%E5%92%8C%E9%A2%A8-%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8A%E3%83%BC/dp/B0FVKY6GG7?dib=eyJ2IjoiMSJ9.Djs-xnpnjutTH01g4qR5a8Kdz8HIqKL8nog0hy5bJdSZj0lqkKu4hDwWogm_1LtKKvC8v0VjiAL6eFBGi8rWpmugN6OoJmJZ_yFV9CTgSvHmNcK4sHEXFx0LLc-lRmk8i4TC4A0lYRlYmTdV9nBCFtX6FhSVDO86Ya_4Hp2eDl2K1NSb3KU3VpaT4SdyH0TMz8rFrAzrxx1vt4bVitkf-zichJL21cdxc-78YtnTP2Fn5sVPVHeSQpG_ppqf7bfjlA5ycZPZgy_HtznDbBdOiIJk5wmIpXmFLlXj4H7ZkRs.4H07JeCdfFnkz-KWqppmw8x9aonL779FLfFhyLs6eLc&dib_tag=se&qid=1763080463&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-24&customId=B078RZR8ZS&customizationToken=MC_Assembly_1%23B078RZR8ZS&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=aaedc370c7f9527b5233472705dca40a&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DRBGUjCgQZ4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "ジップパーカー", price: "¥4,480", amazonLink: "https://www.amazon.co.jp/%E9%A2%A8%E7%A5%9E%E9%9B%B7%E7%A5%9E-%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E7%A5%9E%E3%82%AD%E3%83%A3%E3%83%A9-%E3%83%9D%E3%83%83%E3%83%97%E3%82%A2%E3%83%BC%E3%83%88%E3%83%95%E3%82%A1%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3-%E5%92%8C%E9%A2%A8-%E3%82%B8%E3%83%83%E3%83%97%E3%83%91%E3%83%BC%E3%82%AB%E3%83%BC/dp/B0FVKQ2ZWB?dib=eyJ2IjoiMSJ9.Hp_1I66NCXAZfU-BIU7LMw9KmjqjVtdT4UKfHVpY6u14zcPP1y_0eQm4wJ8LC3jxPw6as1enhNqJ8Vj5vcHc0H6pwxJsKhocJ5mBTtGpCnaxesiM6naJR-B848K-jVNDxbfg6iZHkhj3bpiDIsEYKLHUkKupvEc4O49xGgtHjuBPlleTyiTQb_cBCYc_easGbTNmXiTBjYaUf4zhvR8KLIlrOg-j3HcPmrkKQ7jbAJNqW1JeQi7RGGep50rcp0iaEFyo4oTadXMRz7jkey7SR9NsV0GxtWswrNVyHkWdzxY.FpwaIX2BfSVriAi53IIcJkSk7UG2-7TZGM-LyNxoIPA&dib_tag=se&qid=1761380626&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-11&customId=B07PB7M4F1&customizationToken=MC_Assembly_1%23B07PB7M4F1&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=5eda7097590e2f695ca204a46b7ad8ca&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DQOlTdWAWx8/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
       ],
       carouselImages: [
         "/designshelf/images/1_fujin_raijin/jp/tshirt_model.jpg",
@@ -255,7 +236,7 @@ export default function YuruStyleJapan() {
       designImage: "/designshelf/images/26_lion/design.png",
       modelImage: "/designshelf/images/26_lion/jp/tshirt_model.jpg",
       price: "¥2,300",
-      amazonLink: "https://amzn.to/3OkHvbZ",
+      amazonLink: "https://store.utaraska.co.jp/items/153114726",
       features: [
         "ライオンを大胆で印象的なゆるいタッチで表現。ユニークで目を引くアートスタイル",
         "普段着、カジュアルコーデ、ギフト用途まで幅広く使える汎用性の高いデザイン"
@@ -266,14 +247,8 @@ export default function YuruStyleJapan() {
         {
           name: "Tシャツ",
           price: "¥2,300",
-          amazonLink: "https://amzn.to/3OkHvbZ",
+          amazonLink: "https://store.utaraska.co.jp/items/153114726",
           videoUrl: "https://www.instagram.com/reel/DXe0xx5AXm0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-        },
-        {
-          name: "パーカー",
-          price: "¥4,400",
-          amazonLink: "https://amzn.to/3JJ4FWX",
-          videoUrl: "https://www.instagram.com/reel/DQon0paAUwP/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         },
       ],
     },
@@ -285,7 +260,7 @@ export default function YuruStyleJapan() {
       designImage: "/designshelf/images/4_ashura/4_ashura_design.png",
       modelImage: "/designshelf/images/4_ashura/4_ashura_hoodie_model.png",
       price: "¥2,300",
-      amazonLink: "https://amzn.to/4rWJgtm",
+      amazonLink: "https://store.utaraska.co.jp/items/153118438",
       features: [
         "阿修羅像をモチーフに、ゆるキャラ風に再構築したユニークなアートデザイン。伝統とユーモアが融合した現代風ミニマル仏像イラスト。",
         "シンプルながら存在感のある線画スタイルと、和柄をあしらった腰巻がアクセント。仏像ファンや仏教カルチャーに興味のある人にも刺さる個性派グラフィック。"
@@ -293,8 +268,7 @@ export default function YuruStyleJapan() {
       description: "このデザインは、日本で広く知られる阿修羅像を、ポップかつユーモラスなタッチで表現した\"ゆるアート\"作品です。宗教的荘厳さよりも、日常に溶け込むかわいさと不思議な存在感を持ち、仏像・仏教カルチャー・和風アート・ご利益デザイン・ゆるキャラ・サブカル・アジアンテイストといった複数のジャンルにアピールします。シンプルな白地に映えるミニマル構成で、老若男女問わず楽しめるデザインです。ユニークなギフトを探している方におすすめ。",
       videoUrl: "https://www.instagram.com/reel/DWY3QEmgS7C/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
-        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/4rWJgtm", videoUrl: "https://www.instagram.com/reel/DWY3QEmgS7C/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-        { name: "パーカー", price: "¥4,400", amazonLink: "https://amzn.to/4oIKozG", videoUrl: "https://www.instagram.com/reel/DQi8IRygWyW/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
+        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://store.utaraska.co.jp/items/153118438", videoUrl: "https://www.instagram.com/reel/DWY3QEmgS7C/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
       ],
       carouselImages: [
         "/designshelf/images/4_ashura/tshirt_model.jpg",
@@ -310,7 +284,7 @@ export default function YuruStyleJapan() {
       designImage: "/designshelf/images/2_japanese_masks/japanese_masks_design.png",
       modelImage: "/designshelf/images/2_japanese_masks/japanese_masks_sweat_model.png",
       price: "¥2,300",
-      amazonLink: "https://amzn.to/3YOiNmd",
+      amazonLink: "https://www.amazon.co.jp/dp/B0D7X1JWJV?customId=B07537SGL9&customizationToken=MC_Assembly_1%23B07537SGL9&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=032c91e7be0ce8e092edae6f795632a9&ref_=as_li_ss_tl",
       features: [
         "6種類の日本伝統仮面をポップに表現した、視覚的にインパクトのあるデザイン。",
         "能・狂言・祭りなどに登場する仮面をモチーフに、日本文化の奥深さをユーモラスに表現。"
@@ -318,8 +292,8 @@ export default function YuruStyleJapan() {
       description: "「JAPANESE MASKS」の文字の上に、6種類の日本の伝統的な仮面がカラフルに描かれたユニークなデザインです。それぞれの仮面は、能や狂言、祭りなどで使用されるもので、文化的な背景や象徴的な意味を持っています。表情豊かで個性的な仮面が並ぶことで、日本文化の多様性や奥深さをユーモラスかつアーティスティックに表現しています。インパクトのあるビジュアルで、日本文化が好きな方、和モチーフのアートを楽しみたい方、個性的なスタイルを求める方におすすめです。",
       videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
-        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/3YOiNmd", videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-        { name: "トレーナー", price: "¥3,960", amazonLink: "https://amzn.to/47lyTbK", videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
+        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://www.amazon.co.jp/dp/B0D7X1JWJV?customId=B07537SGL9&customizationToken=MC_Assembly_1%23B07537SGL9&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=032c91e7be0ce8e092edae6f795632a9&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "トレーナー", price: "¥3,960", amazonLink: "https://www.amazon.co.jp/%E6%97%A5%E6%9C%AC%E3%81%AE%E3%81%8A%E9%9D%A2-%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1-%E5%92%8C%E9%A2%A8%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3-JAPANESE-MASKS/dp/B0FH9VJRZ4?dib=eyJ2IjoiMSJ9.aoRJrvTZ8QOe4Ok-rHY_0ujHxhzjsq8pwrIInV9apCoubCVEgc8V5qyRDRPsCYl9W5Afke1WKq6BaUL0m3u8NNFSCxohwBthLLQ7dFBDxqPFcSZhpC7kJwEdk2f5PY2Z6LNDdiImIgYChMMLgg68gbWDd55s12EiPjkIF5MXqhsTdtondotTXqDRoM9obhq1DYUe5fwoUJiI9THYQscl9zth23u9gpnIudAyKeumB21U33_dXyIkQTH6Ya6Nnv-ilsHJDIUUWrjqs_T4-OjetzfKgTtcu7LVi2JgIOViNtE.PuhZbDF1Nh1z04eddeIDjoWEoJ_D83Dd_XtpdvQNh6U&dib_tag=se&qid=1762003843&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-26&customId=B0FHPK3XWN&customizationToken=MC_Assembly_1%23B0FHPK3XWN&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=bd4418261c639c3f22c3836ac9dbdb53&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DWWOXW5gTSY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
       ],
       carouselImages: [
         "/designshelf/images/2_japanese_masks/jp/japanese_masks_tshirt_model_jp.jpg",
@@ -335,7 +309,7 @@ export default function YuruStyleJapan() {
       designImage: "/designshelf/images/3_tiger/3_tiger_design.png",
       modelImage: "/designshelf/images/3_tiger/3_tiger_hooodie_model.png",
       price: "¥2,300",
-      amazonLink: "https://amzn.to/41xKuk2",
+      amazonLink: "https://www.amazon.co.jp/%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3-%E5%92%8C%E9%A2%A8%E3%82%BF%E3%82%A4%E3%82%AC%E3%83%BC%E3%83%95%E3%82%A7%E3%82%A4%E3%82%B9-%E2%80%93-%E3%82%86%E3%82%8B%E3%81%8B%E3%82%8F%E8%99%8E%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3-T%E3%82%B7%E3%83%A3%E3%83%84/dp/B0DPX46DRR?dib=eyJ2IjoiMSJ9.Rcm0veJav0VWzU5WWYDk7f7Tj3sfSCgdZ7KvedTwyAt9vT_IE6gId3I47oK_Rpm0eQAbI5PRdhgjNO6iCzKzsTk4rnzHrR4d9PHnSSXBdbqDty54vl856GM8EfBCOmGKgEfDSBskwtOqafZUsyRcrl__2HRDZX14jfmGhD8fKgbgNL0rsLpW-JTrE89nVCgjOCEeAu1Iuohg7FbtDzx-OfZCghKnHDSghivnxCCeSmt1IPPccE7Va4NlGEkD1y7I0vkVV-Kapn7rHr-mzNQnyhgTeqQy3olO93qd0aXTrrY.r2cHPeo54QTDAO8goOcVuEFsXzTZN0eoi2g-8FX-Htg&dib_tag=se&qid=1774613922&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-6&customId=B07536XX75&customizationToken=MC_Assembly_1%23B07536XX75&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=5500c213e2d65e40f6eae19f7bc88cd6&ref_=as_li_ss_tl",
       features: [
         "大胆で印象的な虎の顔を和風テイストで表現した、ユニークで目を引くアートスタイル。",
         "ゆるキャラ風のかわいらしさと、伝統的なジャパニーズタトゥーアートの要素を融合したポップなデザイン。"
@@ -343,8 +317,8 @@ export default function YuruStyleJapan() {
       description: "このデザインは、和風のタトゥーアートから着想を得た虎の顔を、ポップでゆるいキャラクター風にアレンジしたものです。力強さと愛嬌を併せ持つこの虎モチーフは、日本文化やアジアンテイストを好む方におすすめ。個性を演出したいシーンやプレゼントにも最適です。",
       videoUrl: "https://www.instagram.com/reel/DWXiuyAAeuG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
-        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/41xKuk2", videoUrl: "https://www.instagram.com/reel/DWXiuyAAeuG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-        { name: "パーカー", price: "¥4,400", amazonLink: "https://amzn.to/3JuRuZJ", videoUrl: "https://www.instagram.com/reel/DQc5u-SgTfA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
+        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://www.amazon.co.jp/%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3-%E5%92%8C%E9%A2%A8%E3%82%BF%E3%82%A4%E3%82%AC%E3%83%BC%E3%83%95%E3%82%A7%E3%82%A4%E3%82%B9-%E2%80%93-%E3%82%86%E3%82%8B%E3%81%8B%E3%82%8F%E8%99%8E%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3-T%E3%82%B7%E3%83%A3%E3%83%84/dp/B0DPX46DRR?dib=eyJ2IjoiMSJ9.Rcm0veJav0VWzU5WWYDk7f7Tj3sfSCgdZ7KvedTwyAt9vT_IE6gId3I47oK_Rpm0eQAbI5PRdhgjNO6iCzKzsTk4rnzHrR4d9PHnSSXBdbqDty54vl856GM8EfBCOmGKgEfDSBskwtOqafZUsyRcrl__2HRDZX14jfmGhD8fKgbgNL0rsLpW-JTrE89nVCgjOCEeAu1Iuohg7FbtDzx-OfZCghKnHDSghivnxCCeSmt1IPPccE7Va4NlGEkD1y7I0vkVV-Kapn7rHr-mzNQnyhgTeqQy3olO93qd0aXTrrY.r2cHPeo54QTDAO8goOcVuEFsXzTZN0eoi2g-8FX-Htg&dib_tag=se&qid=1774613922&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-6&customId=B07536XX75&customizationToken=MC_Assembly_1%23B07536XX75&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=5500c213e2d65e40f6eae19f7bc88cd6&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DWXiuyAAeuG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "パーカー", price: "¥4,400", amazonLink: "https://www.amazon.co.jp/%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3-%E5%92%8C%E9%A2%A8%E3%82%BF%E3%82%A4%E3%82%AC%E3%83%BC%E3%83%95%E3%82%A7%E3%82%A4%E3%82%B9-%E2%80%93-%E3%82%86%E3%82%8B%E3%81%8B%E3%82%8F%E8%99%8E%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3-%E3%83%91%E3%83%BC%E3%82%AB%E3%83%BC/dp/B0FW2XZ3Z5?dib=eyJ2IjoiMSJ9.DgcZrcj9ZF4ZwYt72znmJYOLejvlTy7fpr_u4Ius2LESeB8YEXJ1sd5JmVV86w--afEgYwEcNreJ5VK9ZDIlXFtIHgL3Aedj2JXo_osl_FoczlkS5nGD3g85bGvF_k0rfOA1WjaUUtPzlRvwlR_Hi2K4mBXhCc9jMpd5p1PotwtEy23iyDONJem1XvHxAVFpeCej-I8VkZkpQ6vzFnXYQWvNaw6IBgXEjmj0j6icYIoTzV0ux3pHNlMCYPXpe3hRVXQb4ZBSMRlsarZ1apfc2lqaFimsoRmQFcPQ5GoN8rc.tzP_oVOIcN1XhhkfgheTY97YYdbFmm2JBsPky-NCbh8&dib_tag=se&qid=1761865636&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-15&customId=B078RXQC7K&customizationToken=MC_Assembly_1%23B078RXQC7K&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=389006cc8f0cee5ffe601cc89ebfe1e4&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DQc5u-SgTfA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
       ],
       carouselImages: [
         "/designshelf/images/3_tiger/3_tiger_tshirt_model_jp.jpg",
@@ -360,7 +334,7 @@ export default function YuruStyleJapan() {
       designImage: "/designshelf/images/6_dragondragon/6_dragondragon_design.png",
       modelImage: "/designshelf/images/6_dragondragon/6_dragondragon_model.png",
       price: "¥2,300",
-      amazonLink: "https://amzn.to/4uVfaJu",
+      amazonLink: "https://www.amazon.co.jp/%E3%82%A6%E3%82%BF%E3%83%A9%E3%82%B9%E3%82%AB-%E9%BE%8D%E3%81%A8%E9%BE%8D-T%E3%82%B7%E3%83%A3%E3%83%84/dp/B0D7ST3BCV?dib=eyJ2IjoiMSJ9.Rcm0veJav0VWzU5WWYDk7f7Tj3sfSCgdZ7KvedTwyAt9vT_IE6gId3I47oK_Rpm0eQAbI5PRdhgjNO6iCzKzsTk4rnzHrR4d9PHnSSXBdbqDty54vl856GM8EfBCOmGKgEfDSBskwtOqafZUsyRcrl__2HRDZX14jfmGhD8fKgbgNL0rsLpW-JTrE89nVCgjOCEeAu1Iuohg7FbtDzx-OfZCghKnHDSghivnxCCeSmt1IPPccE7Va4NlGEkD1y7I0vkVV-Kapn7rHr-mzNQnyhgTeqQy3olO93qd0aXTrrY.r2cHPeo54QTDAO8goOcVuEFsXzTZN0eoi2g-8FX-Htg&dib_tag=se&qid=1774614140&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-1&customId=B0FJL6Q9CC&customizationToken=MC_Assembly_1%23B0FJL6Q9CC&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=796c3be75fbfc6f7c847d35f74608832&ref_=as_li_ss_tl",
       features: [
         "左右対称に配置されたドラゴンの顔がユニークで目を引くアートデザイン。ミニマルな構成ながらインパクト抜群。",
         "和風モチーフにポップアートの要素を加えた現代的グラフィック。アジアンテイスト、カジュアルファッション、ストリートアートにマッチ。"
@@ -368,8 +342,8 @@ export default function YuruStyleJapan() {
       description: "このデザインは、左右対称に配置された龍（ドラゴン）の顔が特徴の、ポップで遊び心あふれる和風アートです。アート、ストリート系、アジアンモチーフ、和柄ファッション、オリエンタルデザインなど、幅広いジャンルに対応。デフォルメされた龍の表情がキャッチーで、男女問わず着こなしのアクセントとして最適です。個性的なファッションを楽しみたい方、ギフト用途にもおすすめの一着です。",
       videoUrl: "https://www.instagram.com/reel/DWYyGmEgUvG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
-        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://amzn.to/4uVfaJu", videoUrl: "https://www.instagram.com/reel/DWYyGmEgUvG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-        { name: "パーカー", price: "¥4,400", amazonLink: "https://amzn.to/49tW057", videoUrl: "https://www.instagram.com/reel/DQaXIDAgQbC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
+        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://www.amazon.co.jp/%E3%82%A6%E3%82%BF%E3%83%A9%E3%82%B9%E3%82%AB-%E9%BE%8D%E3%81%A8%E9%BE%8D-T%E3%82%B7%E3%83%A3%E3%83%84/dp/B0D7ST3BCV?dib=eyJ2IjoiMSJ9.Rcm0veJav0VWzU5WWYDk7f7Tj3sfSCgdZ7KvedTwyAt9vT_IE6gId3I47oK_Rpm0eQAbI5PRdhgjNO6iCzKzsTk4rnzHrR4d9PHnSSXBdbqDty54vl856GM8EfBCOmGKgEfDSBskwtOqafZUsyRcrl__2HRDZX14jfmGhD8fKgbgNL0rsLpW-JTrE89nVCgjOCEeAu1Iuohg7FbtDzx-OfZCghKnHDSghivnxCCeSmt1IPPccE7Va4NlGEkD1y7I0vkVV-Kapn7rHr-mzNQnyhgTeqQy3olO93qd0aXTrrY.r2cHPeo54QTDAO8goOcVuEFsXzTZN0eoi2g-8FX-Htg&dib_tag=se&qid=1774614140&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-1&customId=B0FJL6Q9CC&customizationToken=MC_Assembly_1%23B0FJL6Q9CC&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=796c3be75fbfc6f7c847d35f74608832&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DWYyGmEgUvG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "パーカー", price: "¥4,400", amazonLink: "https://www.amazon.co.jp/dp/B0FY6LHTK1?customId=B0FHTJ9SL4&customizationToken=MC_Assembly_1%23B0FHTJ9SL4&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=bee5e49720836eb6dd191321cd1e6af6&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DQaXIDAgQbC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" }
       ],
       carouselImages: [
         "/designshelf/images/6_dragondragon/6_dragondragon_tshirt_model.jpg",
@@ -385,7 +359,7 @@ export default function YuruStyleJapan() {
       designImage: "/designshelf/images/5_dragon_tiger/5_dragon_tiger_design.png",
       modelImage: "/designshelf/images/5_dragon_tiger/5_dragon_tiger_hoodie_model.png",
       price: "¥4,400",
-      amazonLink: "https://amzn.to/3WUYa6i",
+      amazonLink: "https://www.amazon.co.jp/dp/B0FV7WXNMV?customId=B078RWX7VM&customizationToken=MC_Assembly_1%23B078RWX7VM&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=710e4a0b62aa1a02213f536e664073b0&ref_=as_li_ss_tl",
       features: [
         "伝説の神獣「龍」と猛獣「虎」が向かい合う、力強くもユーモラスな構図。和風×対称構図の王道をポップなイラストで再構築。",
         "キャラクター調にデフォルメされた表情が印象的。親しみやすさとエネルギーを兼ね備えた現代アジアンアートの一作。"
@@ -624,11 +598,29 @@ export default function YuruStyleJapan() {
                               href={variation.amazonLink}
                               target="_blank"
                               rel="noopener noreferrer nofollow"
-                              className="amazon-btn"
-                              aria-label={`Amazonで${variation.name}を見る`}
+                              className={isBaseStoreLink(variation.amazonLink) ? 'base-btn' : 'amazon-btn'}
+                              aria-label={
+                                isBaseStoreLink(variation.amazonLink)
+                                  ? `BASEストアで${variation.name}を見る`
+                                  : `Amazonで${variation.name}を見る`
+                              }
                               onClick={(e) => e.stopPropagation()}
                             >
-                              <span className="label">Amazon<br />で見る</span>
+                              <span className="label">
+                                {isBaseStoreLink(variation.amazonLink) ? (
+                                  <>
+                                    BASE
+                                    <br />
+                                    で見る
+                                  </>
+                                ) : (
+                                  <>
+                                    Amazon
+                                    <br />
+                                    で見る
+                                  </>
+                                )}
+                              </span>
                             </a>
                           </div>
                           {variation.instagramPreparing && (
@@ -647,10 +639,28 @@ export default function YuruStyleJapan() {
                         href={product.amazonLink}
                         target="_blank"
                         rel="noopener noreferrer nofollow"
-                        className="amazon-btn"
-                        aria-label="Amazonでこの商品を見る"
+                        className={isBaseStoreLink(product.amazonLink) ? 'base-btn' : 'amazon-btn'}
+                        aria-label={
+                          isBaseStoreLink(product.amazonLink)
+                            ? 'BASEストアでこの商品を見る'
+                            : 'Amazonでこの商品を見る'
+                        }
                       >
-                        <span className="label">Amazon<br />で見る</span>
+                        <span className="label">
+                          {isBaseStoreLink(product.amazonLink) ? (
+                            <>
+                              BASE
+                              <br />
+                              で見る
+                            </>
+                          ) : (
+                            <>
+                              Amazon
+                              <br />
+                              で見る
+                            </>
+                          )}
+                        </span>
                       </a>
                     </div>
                   )}

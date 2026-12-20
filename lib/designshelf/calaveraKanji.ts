@@ -3,8 +3,8 @@
  * 運用時はこのファイルのみ差し替えればよいです。
  */
 export const CALAVERA_KANJI = {
-  /** Amazon 商品ページ（カラベラドクロと漢字・JP ストアと同系統の短縮 URL） */
-  amazonProductUrl: 'https://amzn.to/472hYKy',
+  /** Amazon 商品ページ（カラベラドクロと漢字） */
+  amazonProductUrl: 'https://www.amazon.co.jp/dp/B0GMD32D8F?customId=B0FJKL4LWG&customizationToken=MC_Assembly_1%23B0FJKL4LWG&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=9c8de0b33990a86118c284f4010d5786&ref_=as_li_ss_tl',
   /** AIシンガー関連 / Instagram（コメント誘導先・着用リールと同一） */
   instagramUrl: 'https://www.instagram.com/reel/DYXP6bvBFWl/',
   /**

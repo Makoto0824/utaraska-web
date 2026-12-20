@@ -309,7 +309,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/42_tigertiger2/desgin.png",
       modelImage: "/designshelf/images/42_tigertiger2/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/0eVd12qK",
+      amazonLink: usTee("B0HGGMKYK3"),
       features: [
         "Two tigers with wide open mouths, placed on left and right. Strong expressions combined with a comic, pop illustration style.",
         "Recommended for fans of street art, pop art, distinctive characters, and unique animal illustrations."
@@ -331,7 +331,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/34_daruma/design.png",
       modelImage: "/designshelf/images/34_daruma/en/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/00v0kohv",
+      amazonLink: usTee("B0G4VXCS9D"),
       features: [
         "A pair of daruma faces facing each other, drawn in a relaxed, rounded style. Strong outlines and simple color blocks improve visibility from a distance.",
         "A modern reinterpretation of a traditional good-luck motif, designed to change impact by background and color choice. Chest-centered placement makes it easy to pair with layering and accessories."
@@ -353,7 +353,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/36_whitetiger/desgin.jpg",
       modelImage: "/designshelf/images/36_whitetiger/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/03ikiaND",
+      amazonLink: usTee("B0GCWWWNF7"),
       features: [
         "A white tiger face rendered in a Japanese art style—a unique, eye-catching chest-center graphic.",
         "Relaxed character charm fused with traditional Japanese tattoo art elements in a pop illustration finish."
@@ -375,7 +375,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/38_white_tigertiger/desgin.jpg",
       modelImage: "/designshelf/images/38_white_tigertiger/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/074IV6dM",
+      amazonLink: usTee("B0H2GTF55J"),
       features: [
         "Symmetrically arranged white tiger faces create a unique composition. Impact and balance embedded in a simple design.",
         "Fusion of Japanese-style white tiger motifs with contemporary pop illustration aesthetics. Catchy expressions for street fashion and art enthusiasts."
@@ -397,7 +397,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/41_tigertiger_pixel/design.jpg",
       modelImage: "/designshelf/images/41_tigertiger_pixel/jp/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/0hKDSfQl",
+      amazonLink: usTee("B0GV1B179Z"),
       features: [
         "Symmetrically arranged pixel-art tiger faces create a unique composition. Impact and balance embedded in a simple design.",
         "Fusion of Japanese-style pixel tiger motifs with contemporary pop illustration aesthetics. Catchy expressions for street fashion and art enthusiasts."
@@ -418,7 +418,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/2_japanese_masks/design.png",
       modelImage: "/designshelf/images/2_japanese_masks/jp/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/07R5QOnF",
+      amazonLink: usTee("B0FHDP4FR6"),
       features: [
         "Six types of traditional Japanese masks rendered in a pop style for strong visual impact.",
         "Motifs drawn from Noh, Kyogen, and festival masks—expressing the depth of Japanese culture with humor."
@@ -439,7 +439,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/6_dragondragon/design.png",
       modelImage: "/designshelf/images/6_dragondragon/jp/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/07j8bgHd",
+      amazonLink: usTee("B0G6L1RVHF"),
       features: [
         "Symmetrically placed dragon faces create a unique, eye-catching art design. Minimal layout with strong impact.",
         "Japanese motifs blended with pop art for a modern graphic that suits Asian taste, casual fashion, and street art."
@@ -459,9 +459,9 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/40_skull/design.png",
       modelImage: "/designshelf/images/40_skull/en/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/05Uvxwcj",
+      amazonLink: usTee("B0GMCTD7CN"),
       variations: [
-        { name: "T-Shirt", price: "$18.99", amazonLink: "https://a.co/d/05Uvxwcj" },
+        { name: "T-Shirt", price: "$18.99", amazonLink: usTee("B0GMCTD7CN") },
         { name: "Long Sleeve", price: "$21.99", amazonLink: usTee("B0GQQ6X3DT") },
         { name: "Sweatshirt", price: "$31.99", amazonLink: usTee("B0GQQCNGD3") },
         { name: "Hoodie", price: "$31.99", amazonLink: usTee("B0GQQFC219") },
@@ -485,7 +485,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/39_dragondragon2/design.png",
       modelImage: "/designshelf/images/39_dragondragon2/jp/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/09cc4T8V",
+      amazonLink: usTee("B0GLDN2KQV"),
       features: [
         "Two dragons facing each other are rendered with bold lines, flanking a seal-like motif combining kanji and katakana at the center. This composition instantly conveys Japanese strength and symbolism.",
         "A symmetrical composition that accentuates the dragon's expression and contours. The layout, which makes effective use of negative space, ensures the dragon and text maintain a clear presence even when displayed at reduced size."
@@ -504,7 +504,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/29_unicorn/design.png",
       modelImage: "/designshelf/images/29_unicorn/en/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/i7eNXdF",
+      amazonLink: usTee("B0G7221MDW"),
       features: [
         "Face-to-face unicorn heads rendered with bold outlines and flat color areas; simplified shapes keep the motif legible at a glance while preserving a hand-drawn charm up close.",
         "Composed for chest-center placement with balanced spacing and open negative space so the artwork reads clearly on both light and dark backgrounds."
@@ -524,7 +524,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/35_lionlion/design.png",
       modelImage: "/designshelf/images/35_lionlion/en/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/g3Hvn04",
+      amazonLink: usTee("B0G7MTL1YJ"),
       features: [
         "Two stylized lion (shishi) heads flank a central red seal that combines kanji and katakana; bold outlines and clear shapes make the motif instantly recognizable.",
         "Balanced chest-center composition with open negative space so the artwork reads well on both light and dark backgrounds."
@@ -544,7 +544,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/3_tiger/design.png",
       modelImage: "/designshelf/images/3_tiger/jp/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/hQ3qcoy",
+      amazonLink: usTee("B0G64PNFYD"),
       features: [
         "Bold, simplified tiger mask with thick outlines and clear flat color areas for legibility at chest-center placement.",
         "Open-mouth focal area and sparse line strokes create clean negative space and a distinct silhouette against light or dark backgrounds."
@@ -564,7 +564,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/7_tigertiger/design.png",
       modelImage: "/designshelf/images/7_tigertiger/jp/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/eyYRrGF",
+      amazonLink: usTee("B0FYHC4S6C"),
       features: [
         "The symmetrically arranged tiger faces create a unique composition. The impact and balance embedded within the simple design are its appeal.",
         "Fusion of Japanese-style tiger motifs with contemporary pop illustration aesthetics. Catchy expressions that resonate with street fashion and art enthusiasts."
@@ -584,7 +584,7 @@ export default function DesignShelf() {
       designImage: "/designshelf/images/5_dragon_tiger/design.png",
       modelImage: "/designshelf/images/5_dragon_tiger/jp/tshirt_model.jpg",
       price: "$18.99",
-      amazonLink: "https://a.co/d/0g1Yc8X",
+      amazonLink: usTee("B0HTCPQZC9"),
       features: [
         "Two simplified heads - a dragon and a tiger - facing each other with bold outlines and flat color fields. The composition emphasizes contrast and legibility so the motif reads clearly at chest distance while keeping a playful, hand-drawn feel.",
         "Designed as a chest-center point to pair with layers and jackets; the graphic works across item colors and supports a series rollout (colorways or material variants). Visual balance and high contrast improve on-shelf visibility and thumbnail recognition."
