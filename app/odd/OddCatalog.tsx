@@ -1157,7 +1157,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       brand: 'AJIARIE',
       image: '/designshelf/images/rakugaki/4/design.jpg',
       designImage: '/designshelf/images/rakugaki/4/design.jpg',
-      price: '¥2,500',
+      price: '¥3,300',
       amazonLink: 'https://store.utaraska.co.jp/items/153136097',
       jpAssets: {
         root: '/designshelf/images/rakugaki/4',
@@ -1177,7 +1177,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       variations: [
         {
           name: 'Tシャツ',
-          price: '¥2,500',
+          price: '¥3,300',
           amazonLink: 'https://store.utaraska.co.jp/items/153136097',
           videoUrl:
             'https://www.instagram.com/p/DZKeoIyDzit/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
@@ -1486,7 +1486,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       videoUrl: "https://www.instagram.com/reel/DV9MgQ-gXH5/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
         { name: "Tシャツ", price: "¥2,300", amazonLink: "https://www.amazon.co.jp/%E3%82%A6%E3%82%BF%E3%83%A9%E3%82%B9%E3%82%AB-%E9%BE%8D%E3%81%A8%E8%99%8E-T%E3%82%B7%E3%83%A3%E3%83%84/dp/B0D7P3W2SF?__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&crid=3VU35FW49KJ0W&dib=eyJ2IjoiMSJ9.oShif9uHEZ-RKgeQQjq1cRcfJt5zTkrEf224SG9FBdBamhYprKEZkBXD0ORqDfK3.rpNhRpxie4ASxFU8uJbyZHF5pI469izCeYhsAicCsEM&dib_tag=se&keywords=%E9%BE%8D%2B%E8%99%8E%2B%E5%AF%BE%E6%B1%BA%2B%E5%92%8C%E9%A2%A8%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%88%2B%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3&qid=1773688055&sprefix=%E9%BE%8D%2B%E8%99%8E%2B%E5%AF%BE%E6%B1%BA%2B%E5%92%8C%E9%A2%A8%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%88%2B%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%2Caps%2C172&sr=8-1&customId=B0FJL6Q9CC&customizationToken=MC_Assembly_1%23B0FJL6Q9CC&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=5d3ea2ece63203560276abbaed11bb31&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DV9MgQ-gXH5/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-        { name: "長袖Tシャツ", price: "¥2,750", amazonLink: "https://www.amazon.co.jp/%E3%82%A6%E3%82%BF%E3%83%A9%E3%82%B9%E3%82%AB-%E9%BE%8D%E3%81%A8%E8%99%8E-T%E3%82%B7%E3%83%A3%E3%83%84/dp/B0D7P3W2SF?__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&crid=3VU35FW49KJ0W&dib=eyJ2IjoiMSJ9.oShif9uHEZ-RKgeQQjq1cRcfJt5zTkrEf224SG9FBdBamhYprKEZkBXD0ORqDfK3.rpNhRpxie4ASxFU8uJbyZHF5pI469izCeYhsAicCsEM&dib_tag=se&keywords=%E9%BE%8D%2B%E8%99%8E%2B%E5%AF%BE%E6%B1%BA%2B%E5%92%8C%E9%A2%A8%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%88%2B%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3&qid=1773688055&sprefix=%E9%BE%8D%2B%E8%99%8E%2B%E5%AF%BE%E6%B1%BA%2B%E5%92%8C%E9%A2%A8%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%88%2B%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%2Caps%2C172&sr=8-1&customId=B0FJL6Q9CC&customizationToken=MC_Assembly_1%23B0FJL6Q9CC&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=74e0dea33f3703977bda3988bf03debf&ref_=as_li_ss_tl" },
+        { name: "長袖Tシャツ", price: "¥2,750", amazonLink: "https://www.amazon.co.jp/%E9%BE%8D-%E5%AF%BE%E6%B1%BA-%E5%92%8C%E9%A2%A8%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%88-%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3-%E9%95%B7%E8%A2%96T%E3%82%B7%E3%83%A3%E3%83%84/dp/B0GSRJFK8T?dib=eyJ2IjoiMSJ9.Mex1V0bjw2QE7EPrWwazmWMbneBaVOngrobJA8gvms6WrquQFpkVLvQVWKqFDuu7EBp_G0tYH-QxEsANxGEW40vbOiN3DT4oGZB8rNMMPsHJTUYVVNy298FmgcnKFmo5QQuzWb2OhmFf_q3sxg2ak41f4XS-crjRXxhM0lLiGKUsY1pw1-cZd65aLMAujOjN4aOTSj0nZrHDDRzPPJfroyAkutPUKtmqRcNULdXGvhVnyj7xRZi4XtZAceMX4vsXd7xwpcifrUiL1NlCgUoXHpZSscUVbH6HGvmCBjVsaFM.S8JijCL7VZO4n_Gc2ptZeJBoNOAStdTBdSIIXieF9rM&dib_tag=se&qid=1797729106&refinements=p_4%3A%E3%82%86%E3%82%8B%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3&s=apparel&sr=1-122&xpid=nJC9GDIewPQKY&customId=B078RYLLL5&customizationToken=MC_Assembly_1%23B078RYLLL5&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=d1dc771dbae98e11088f2a6798c50eaa&ref_=as_li_ss_tl" },
         { name: "トレーナー", price: "¥3,960", amazonLink: "https://www.amazon.co.jp/dp/B0FV82Q7WL?social_share=cm_sw_r_cp_ud_dp_TQAV7PRW17RZFDZ936YR&customizationToken=MC_Assembly_1%23B078RZW7F5&customId=B078RZW7F5&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=c0cf5f82dfb988c28a11b1bc478ccfbe&ref_=as_li_ss_tl" },
         { name: "パーカー", price: "¥4,400", amazonLink: "https://www.amazon.co.jp/%E9%BE%8D-%E5%AF%BE%E6%B1%BA-%E5%92%8C%E9%A2%A8%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%88-%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3-%E3%83%91%E3%83%BC%E3%82%AB%E3%83%BC/dp/B0FV7WXNMV?__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&crid=3VU35FW49KJ0W&dib=eyJ2IjoiMSJ9.oShif9uHEZ-RKgeQQjq1cRcfJt5zTkrEf224SG9FBdBamhYprKEZkBXD0ORqDfK3.rpNhRpxie4ASxFU8uJbyZHF5pI469izCeYhsAicCsEM&dib_tag=se&keywords=%E9%BE%8D%2B%E8%99%8E%2B%E5%AF%BE%E6%B1%BA%2B%E5%92%8C%E9%A2%A8%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%88%2B%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3&qid=1773688055&sprefix=%E9%BE%8D%2B%E8%99%8E%2B%E5%AF%BE%E6%B1%BA%2B%E5%92%8C%E9%A2%A8%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%88%2B%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%2Caps%2C172&sr=8-2&customId=B078RWX7VM&customizationToken=MC_Assembly_1%23B078RWX7VM&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=32b791b263ef0ef4d934ac81f7e2bc08&ref_=as_li_ss_tl", videoUrl: "https://www.instagram.com/reel/DQSnANAgZiM/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
         { name: "ジップパーカー", price: "¥4,600", amazonLink: "https://www.amazon.co.jp/%E9%BE%8D-%E5%AF%BE%E6%B1%BA-%E5%92%8C%E9%A2%A8%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%88-%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3-%E3%82%B8%E3%83%83%E3%83%97%E3%83%91%E3%83%BC%E3%82%AB%E3%83%BC/dp/B0FV84ZK1C?__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&crid=3VU35FW49KJ0W&dib=eyJ2IjoiMSJ9.oShif9uHEZ-RKgeQQjq1cRcfJt5zTkrEf224SG9FBdBamhYprKEZkBXD0ORqDfK3.rpNhRpxie4ASxFU8uJbyZHF5pI469izCeYhsAicCsEM&dib_tag=se&keywords=%E9%BE%8D%2B%E8%99%8E%2B%E5%AF%BE%E6%B1%BA%2B%E5%92%8C%E9%A2%A8%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%88%2B%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3&qid=1773688055&sprefix=%E9%BE%8D%2B%E8%99%8E%2B%E5%AF%BE%E6%B1%BA%2B%E5%92%8C%E9%A2%A8%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%88%2B%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%A1%E3%83%9D%E3%83%83%E3%83%97%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%2Caps%2C172&sr=8-3&customId=B07PC7MJKM&customizationToken=MC_Assembly_1%23B07PC7MJKM&th=1&psc=1&linkCode=ll2&tag=designshelf-22&linkId=85d65fdc0ec55337f344c0e7b3e41846&ref_=as_li_ss_tl" }
@@ -1693,7 +1693,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       image: "/designshelf/images/33_panda/jp/tshirt_model.jpg",
       designImage: "/designshelf/images/33_panda/design.png",
       modelImage: "/designshelf/images/33_panda/jp/hoodie_model.jpg",
-      price: "¥2,500",
+      price: "¥3,300",
       amazonLink: "https://store.utaraska.co.jp/items/153112461",
       jpAssets: {
         root: "/designshelf/images/33_panda",
@@ -1711,7 +1711,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       variations: [
         {
           name: "Tシャツ",
-          price: "¥2,500",
+          price: "¥3,300",
           amazonLink: "https://store.utaraska.co.jp/items/153112461"
         },
       ],
@@ -1722,7 +1722,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       image: "/designshelf/images/30_hannya/jp/tshirt_model.jpg",
       designImage: "/designshelf/images/30_hannya/design.png",
       modelImage: "/designshelf/images/30_hannya/jp/hoodie_model.png",
-      price: "¥2,500",
+      price: "¥3,300",
       amazonLink: "https://store.utaraska.co.jp/items/153118426",
       jpAssets: {
         root: "/designshelf/images/30_hannya",
@@ -1741,7 +1741,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       variations: [
         {
           name: "Tシャツ",
-          price: "¥2,500",
+          price: "¥3,300",
           amazonLink: "https://store.utaraska.co.jp/items/153118426",
           videoUrl: "https://www.instagram.com/reel/DWeHNH6AS2_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
         },
@@ -1800,7 +1800,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       image: "/designshelf/images/26_lion/jp/tshirt_model.jpg",
       designImage: "/designshelf/images/26_lion/design.png",
       modelImage: "/designshelf/images/26_lion/jp/tshirt_model.jpg",
-      price: "¥2,500",
+      price: "¥3,300",
       amazonLink: "https://store.utaraska.co.jp/items/153114726",
       jpAssets: {
         root: "/designshelf/images/26_lion",
@@ -1816,7 +1816,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       variations: [
         {
           name: "Tシャツ",
-          price: "¥2,500",
+          price: "¥3,300",
           amazonLink: "https://store.utaraska.co.jp/items/153114726",
           videoUrl: "https://www.instagram.com/reel/DXe0xx5AXm0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         },
@@ -1845,7 +1845,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       image: "/designshelf/images/4_ashura/jp/tshirt_model.jpg",
       designImage: "/designshelf/images/4_ashura/design.png",
       modelImage: "/designshelf/images/4_ashura/jp/hoodie_model.png",
-      price: "¥2,500",
+      price: "¥3,300",
       amazonLink: "https://store.utaraska.co.jp/items/153118438",
       jpAssets: {
         root: "/designshelf/images/4_ashura",
@@ -1861,7 +1861,7 @@ export default function OddCatalog({ category }: { category: string | null }) {
       description: "このデザインは、日本で広く知られる阿修羅像を、ポップかつユーモラスなタッチで表現した\"ゆるアート\"作品です。宗教的荘厳さよりも、日常に溶け込むかわいさと不思議な存在感を持ち、仏像・仏教カルチャー・和風アート・ご利益デザイン・ゆるキャラ・サブカル・アジアンテイストといった複数のジャンルにアピールします。シンプルな白地に映えるミニマル構成で、老若男女問わず楽しめるデザインです。ユニークなギフトを探している方におすすめ。",
       videoUrl: "https://www.instagram.com/reel/DWY3QEmgS7C/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
-        { name: "Tシャツ", price: "¥2,500", amazonLink: "https://store.utaraska.co.jp/items/153118438", videoUrl: "https://www.instagram.com/reel/DWY3QEmgS7C/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "Tシャツ", price: "¥3,300", amazonLink: "https://store.utaraska.co.jp/items/153118438", videoUrl: "https://www.instagram.com/reel/DWY3QEmgS7C/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
       ],
     },
     {

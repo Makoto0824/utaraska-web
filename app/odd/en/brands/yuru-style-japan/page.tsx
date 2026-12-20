@@ -121,7 +121,7 @@ export default function YuruStyleJapan() {
       image: "/designshelf/images/33_panda/jp/tshirt_model.jpg",
       designImage: "/designshelf/images/33_panda/design.png",
       modelImage: "/designshelf/images/33_panda/jp/hoodie_model.jpg",
-      price: "¥2,300",
+      price: "¥3,300",
       amazonLink: "https://store.utaraska.co.jp/items/153112461",
       features: [
         "左右に向かい合うゆるいタッチのパンダの顔をワンポイントで配したビジュアル。太めの輪郭と点描風の毛並み表現で視認性を高めつつ、表情はゆるく抑えて日常使いしやすい仕上げにしています",
@@ -132,7 +132,7 @@ export default function YuruStyleJapan() {
       variations: [
         {
           name: "Tシャツ",
-          price: "¥2,300",
+          price: "¥3,300",
           amazonLink: "https://store.utaraska.co.jp/items/153112461"
         },
       ],
@@ -149,7 +149,7 @@ export default function YuruStyleJapan() {
       image: "/designshelf/images/30_hannya/jp/30_tshirt_model_jp.jpg",
       designImage: "/designshelf/images/30_hannya/30_hannya_design.png",
       modelImage: "/designshelf/images/30_hannya/hoodie/30_hannya_model_hoodie.png",
-      price: "¥2,300",
+      price: "¥3,300",
       amazonLink: "https://store.utaraska.co.jp/items/153118426",
       features: [
         "向かい合う般若の顔を炎で囲んだ和風モチーフ。輪郭は太めでゆるいタッチにまとめ、強すぎない存在感を狙ったビジュアル設計。",
@@ -160,7 +160,7 @@ export default function YuruStyleJapan() {
       variations: [
         {
           name: "Tシャツ",
-          price: "¥2,300",
+          price: "¥3,300",
           amazonLink: "https://store.utaraska.co.jp/items/153118426",
           videoUrl: "https://www.instagram.com/reel/DWeHNH6AS2_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
         },
@@ -235,7 +235,7 @@ export default function YuruStyleJapan() {
       image: "/designshelf/images/26_lion/jp/tshirt_model.jpg",
       designImage: "/designshelf/images/26_lion/design.png",
       modelImage: "/designshelf/images/26_lion/jp/tshirt_model.jpg",
-      price: "¥2,300",
+      price: "¥3,300",
       amazonLink: "https://store.utaraska.co.jp/items/153114726",
       features: [
         "ライオンを大胆で印象的なゆるいタッチで表現。ユニークで目を引くアートスタイル",
@@ -246,7 +246,7 @@ export default function YuruStyleJapan() {
       variations: [
         {
           name: "Tシャツ",
-          price: "¥2,300",
+          price: "¥3,300",
           amazonLink: "https://store.utaraska.co.jp/items/153114726",
           videoUrl: "https://www.instagram.com/reel/DXe0xx5AXm0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
         },
@@ -259,7 +259,7 @@ export default function YuruStyleJapan() {
       image: "/designshelf/images/4_ashura/tshirt_model.jpg",
       designImage: "/designshelf/images/4_ashura/4_ashura_design.png",
       modelImage: "/designshelf/images/4_ashura/4_ashura_hoodie_model.png",
-      price: "¥2,300",
+      price: "¥3,300",
       amazonLink: "https://store.utaraska.co.jp/items/153118438",
       features: [
         "阿修羅像をモチーフに、ゆるキャラ風に再構築したユニークなアートデザイン。伝統とユーモアが融合した現代風ミニマル仏像イラスト。",
@@ -268,7 +268,7 @@ export default function YuruStyleJapan() {
       description: "このデザインは、日本で広く知られる阿修羅像を、ポップかつユーモラスなタッチで表現した\"ゆるアート\"作品です。宗教的荘厳さよりも、日常に溶け込むかわいさと不思議な存在感を持ち、仏像・仏教カルチャー・和風アート・ご利益デザイン・ゆるキャラ・サブカル・アジアンテイストといった複数のジャンルにアピールします。シンプルな白地に映えるミニマル構成で、老若男女問わず楽しめるデザインです。ユニークなギフトを探している方におすすめ。",
       videoUrl: "https://www.instagram.com/reel/DWY3QEmgS7C/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       variations: [
-        { name: "Tシャツ", price: "¥2,300", amazonLink: "https://store.utaraska.co.jp/items/153118438", videoUrl: "https://www.instagram.com/reel/DWY3QEmgS7C/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+        { name: "Tシャツ", price: "¥3,300", amazonLink: "https://store.utaraska.co.jp/items/153118438", videoUrl: "https://www.instagram.com/reel/DWY3QEmgS7C/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
       ],
       carouselImages: [
         "/designshelf/images/4_ashura/tshirt_model.jpg",
