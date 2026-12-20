@@ -76,11 +76,12 @@ export const YURU_STYLE_JP_GAP_PRODUCTS: JpGapProduct[] = [
         tshirt: 'design.jpg',
         longsleeve: 'design.jpg',
         sweat: 'model_swet_men.jpg',
-        hoodie: 'design.jpg',
+        hoodie: 'model_hoodie_men.jpg',
         ziphoodie: 'design.jpg',
       },
       carouselPrefixByWear: {
         sweat: ['model_swet_men.jpg', 'model_swet_women.jpg'],
+        hoodie: ['model_hoodie_men.jpg', 'model_hoodie_women.jpg'],
       },
     },
     features: [
@@ -125,6 +126,8 @@ export const YURU_STYLE_JP_GAP_PRODUCTS: JpGapProduct[] = [
       '/designshelf/images/68_tiger_fullbody/design.jpg',
       '/designshelf/images/68_tiger_fullbody/model_swet_men.jpg',
       '/designshelf/images/68_tiger_fullbody/model_swet_women.jpg',
+      '/designshelf/images/68_tiger_fullbody/model_hoodie_men.jpg',
+      '/designshelf/images/68_tiger_fullbody/model_hoodie_women.jpg',
     ],
   },
   {
