@@ -1,33 +1,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { UtaraskaCorporateLink } from '@/lib/designshelf/UtaraskaCorporateLink';
-import {
-  AMAZON_CREATORS_PICK_CATEGORIES,
-  type AmazonCreatorsPickCategory,
-} from '@/lib/designshelf/amazonCreatorsPicks';
+import { AMAZON_CREATORS_PICK_CATEGORIES } from '@/lib/designshelf/amazonCreatorsPicks';
 import { getAmazonCreatorsPicksSnapshot } from '@/lib/designshelf/amazonCreatorsPicksStore';
+import { PicksBoard } from './PicksBoard';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
+export const preferredRegion = 'hnd1';
 
 const PICKS_PATH = '/odd/picks';
 
-type CategoryFilter = 'all' | AmazonCreatorsPickCategory;
-
-const FILTER_TABS: { id: CategoryFilter; label: string }[] = [
+const FILTER_TABS = [
   { id: 'all', label: 'すべて' },
-  ...AMAZON_CREATORS_PICK_CATEGORIES.map((c) => ({ id: c, label: c })),
+  ...AMAZON_CREATORS_PICK_CATEGORIES.map((category) => ({ id: category, label: category })),
 ];
-
-function isCreatorsCategory(value: string): value is AmazonCreatorsPickCategory {
-  return (AMAZON_CREATORS_PICK_CATEGORIES as readonly string[]).includes(value);
-}
-
-function parseCategory(value: string | string[] | undefined): CategoryFilter {
-  const raw = Array.isArray(value) ? value[0] : value;
-  if (!raw || raw === 'all') return 'all';
-  if (isCreatorsCategory(raw)) return raw;
-  return 'all';
-}
 
 function formatUpdatedAt(iso: string): string | null {
   const date = new Date(iso);
@@ -42,20 +28,13 @@ function formatUpdatedAt(iso: string): string | null {
   }).format(date);
 }
 
-export default async function JpPicksPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string | string[] }>;
-}) {
-  const params = await searchParams;
-  const category = parseCategory(params.category);
+export default async function JpPicksPage() {
   const snapshot = await getAmazonCreatorsPicksSnapshot();
-  const visibleCreatorCategories =
-    category === 'all'
-      ? snapshot.categories
-      : snapshot.categories.filter((entry) => entry.category === category);
   const hasCreatorProducts = snapshot.categories.some((entry) => entry.products.length > 0);
   const updatedLabel = formatUpdatedAt(snapshot.updatedAt);
+  const copyrightYear = Number.isFinite(Date.parse(snapshot.updatedAt))
+    ? new Date(snapshot.updatedAt).getFullYear()
+    : 2026;
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -109,99 +88,13 @@ export default async function JpPicksPage({
             </p>
           </section>
 
-          <section className="mb-8" aria-label="カテゴリで絞り込み">
-            <div className="flex flex-wrap gap-2">
-              {FILTER_TABS.map((tab) => {
-                const href = tab.id === 'all' ? PICKS_PATH : `${PICKS_PATH}?category=${encodeURIComponent(tab.id)}`;
-                const active = category === tab.id;
-                return (
-                  <Link
-                    key={tab.id}
-                    href={href}
-                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                      active ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
-                  >
-                    {tab.label}
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
+          {snapshot.error && !hasCreatorProducts ? (
+            <p className="text-gray-500 text-sm mb-8">
+              Amazonの商品情報を現在取得できないため、Tシャツ・パーカー・ダウンパーカー・スウェットは表示していません。
+            </p>
+          ) : null}
 
-          <section aria-label="Amazonの売れ筋商品" className="mb-12 space-y-10">
-            {snapshot.error && !hasCreatorProducts ? (
-              <p className="text-gray-500 text-sm">
-                Amazonの商品情報を現在取得できないため、Tシャツ・パーカー・ダウンパーカー・スウェットは表示していません。
-              </p>
-            ) : null}
-            {visibleCreatorCategories.map((entry) => (
-              <div key={entry.category}>
-                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="text-xl font-semibold text-gray-800">{entry.category}</h2>
-                  {updatedLabel && entry.products.length > 0 ? (
-                    <p className="text-xs text-gray-500">更新: {updatedLabel}</p>
-                  ) : null}
-                </div>
-                {entry.products.length === 0 ? (
-                  <p className="text-gray-500 text-sm py-6">このカテゴリの商品情報は現在表示できません。</p>
-                ) : (
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {entry.products.map((product) => (
-                      <li key={`${entry.category}-${product.asin}`}>
-                        <article className="h-full border border-gray-200 rounded-xl p-4 flex flex-col">
-                          <a
-                            href={product.detailPageUrl}
-                            target="_blank"
-                            rel="noopener noreferrer sponsored"
-                            className="block mb-3"
-                          >
-                            {product.imageUrl ? (
-                              // Amazon画像は公式URLを直接表示し、当サイトでは保存しない
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
-                                src={product.imageUrl}
-                                alt={product.title}
-                                className="w-full h-48 object-contain bg-gray-50 rounded-lg"
-                              />
-                            ) : (
-                              <div className="w-full h-48 bg-gray-50 rounded-lg" />
-                            )}
-                          </a>
-                          <h3 className="text-sm font-semibold text-gray-800 leading-relaxed mb-2">
-                            <a
-                              href={product.detailPageUrl}
-                              target="_blank"
-                              rel="noopener noreferrer sponsored"
-                              className="hover:underline"
-                            >
-                              {product.title}
-                            </a>
-                          </h3>
-                          <p className="text-base font-bold text-gray-900 mb-1">
-                            {product.price ?? '価格はAmazonで確認'}
-                          </p>
-                          <p className="text-xs text-gray-500 mb-4">
-                            {product.categorySalesRank != null && product.categorySalesRankName
-                              ? `${product.categorySalesRankName}の売れ筋 ${product.categorySalesRank}位`
-                              : 'カテゴリー別の売れ筋順位は取得できませんでした'}
-                          </p>
-                          <a
-                            href={product.detailPageUrl}
-                            target="_blank"
-                            rel="noopener noreferrer sponsored"
-                            className="mt-auto inline-flex items-center justify-center rounded-md bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
-                          >
-                            Amazonで見る
-                          </a>
-                        </article>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </section>
+          <PicksBoard tabs={FILTER_TABS} categories={snapshot.categories} updatedLabel={updatedLabel} />
 
           <section className="mt-12 pt-8 border-t border-gray-200 text-sm text-gray-600 space-y-3 leading-relaxed">
             <p>このページにはAmazonアソシエイトリンクを含みます。</p>
@@ -254,7 +147,7 @@ export default async function JpPicksPage({
           </div>
           <div className="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
             <p>
-              &copy; {new Date().getFullYear()}{' '}
+              &copy; {copyrightYear}{' '}
               <UtaraskaCorporateLink className="hover:text-gray-300 transition-colors">
                 utaraska合同会社
               </UtaraskaCorporateLink>{' '}

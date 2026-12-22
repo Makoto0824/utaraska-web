@@ -1,11 +1,13 @@
 /**
  * Creators API の掲載スナップショット。
  * 画像ファイルは保存せず、商品情報と画像URLだけを最大24時間保持する。
+ * Vercel では Runtime Cache を使い、ページ表示のたびに Amazon へ取りに行かない。
  */
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { getCache } from '@vercel/functions';
 import {
   AMAZON_CREATORS_PICK_CATEGORIES,
   emptyAmazonCreatorsPicksSnapshot,
@@ -15,6 +17,8 @@ import {
 } from '@/lib/designshelf/amazonCreatorsPicks';
 
 const CACHE_FILE = join(tmpdir(), 'utaraska-odd-amazon-creators-picks.json');
+const RUNTIME_CACHE_KEY = 'odd-amazon-creators-picks';
+const RUNTIME_CACHE_TAG = 'odd-picks';
 
 let memorySnapshot: AmazonCreatorsPicksSnapshot | null = null;
 let refreshInFlight: Promise<AmazonCreatorsPicksSnapshot> | null = null;
@@ -23,6 +27,34 @@ function isExpectedSnapshot(parsed: AmazonCreatorsPicksSnapshot | null): parsed 
   if (!parsed || !Array.isArray(parsed.categories) || typeof parsed.expiresAt !== 'string') return false;
   const names = parsed.categories.map((category) => category.category);
   return names.join(',') === AMAZON_CREATORS_PICK_CATEGORIES.join(',');
+}
+
+function snapshotTtlSeconds(snapshot: AmazonCreatorsPicksSnapshot): number {
+  const remainingMs = Date.parse(snapshot.expiresAt) - Date.now();
+  return Math.max(60, Math.min(24 * 60 * 60, Math.floor(remainingMs / 1000)));
+}
+
+async function readRuntimeSnapshot(): Promise<AmazonCreatorsPicksSnapshot | null> {
+  try {
+    const cached = await getCache().get(RUNTIME_CACHE_KEY);
+    if (!cached || typeof cached !== 'object') return null;
+    const parsed = cached as AmazonCreatorsPicksSnapshot;
+    return isExpectedSnapshot(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+async function writeRuntimeSnapshot(snapshot: AmazonCreatorsPicksSnapshot): Promise<void> {
+  try {
+    await getCache().set(RUNTIME_CACHE_KEY, snapshot, {
+      ttl: snapshotTtlSeconds(snapshot),
+      tags: [RUNTIME_CACHE_TAG],
+      name: 'odd-picks-snapshot',
+    });
+  } catch {
+    // Runtime Cache が使えない環境でもページ表示は続ける
+  }
 }
 
 async function readDiskSnapshot(): Promise<AmazonCreatorsPicksSnapshot | null> {
@@ -44,10 +76,21 @@ async function writeDiskSnapshot(snapshot: AmazonCreatorsPicksSnapshot): Promise
   }
 }
 
+async function persistSnapshot(snapshot: AmazonCreatorsPicksSnapshot): Promise<void> {
+  memorySnapshot = snapshot;
+  await Promise.all([writeRuntimeSnapshot(snapshot), writeDiskSnapshot(snapshot)]);
+}
+
 async function readFreshSnapshot(): Promise<AmazonCreatorsPicksSnapshot | null> {
+  const runtime = await readRuntimeSnapshot();
+  if (runtime && isSnapshotFresh(runtime)) {
+    memorySnapshot = runtime;
+    return runtime;
+  }
   const disk = await readDiskSnapshot();
   if (disk && isSnapshotFresh(disk)) {
     memorySnapshot = disk;
+    await writeRuntimeSnapshot(disk);
     return disk;
   }
   if (memorySnapshot && isExpectedSnapshot(memorySnapshot) && isSnapshotFresh(memorySnapshot)) return memorySnapshot;
@@ -59,8 +102,7 @@ export async function refreshAmazonCreatorsPicksSnapshot(): Promise<AmazonCreato
 
   refreshInFlight = (async () => {
     const snapshot = await fetchAmazonCreatorsPicksSnapshot();
-    memorySnapshot = snapshot;
-    await writeDiskSnapshot(snapshot);
+    await persistSnapshot(snapshot);
     return snapshot;
   })();
 

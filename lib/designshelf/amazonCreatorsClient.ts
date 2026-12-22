@@ -71,7 +71,7 @@ function readDisplayValue(value: unknown): string | null {
 function readImageUrl(images: unknown): string | null {
   const record = asRecord(images);
   const primary = asRecord(record?.primary);
-  for (const size of ['large', 'medium', 'small'] as const) {
+  for (const size of ['medium', 'large', 'small'] as const) {
     const image = asRecord(primary?.[size]);
     const url = image?.url;
     if (typeof url === 'string' && url.length > 0) return url;

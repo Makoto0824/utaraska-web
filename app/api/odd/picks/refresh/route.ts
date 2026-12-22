@@ -1,8 +1,10 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { refreshAmazonCreatorsPicksSnapshot } from '@/lib/designshelf/amazonCreatorsPicksStore';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
+export const preferredRegion = 'hnd1';
 
 function isAuthorized(request: Request): boolean {
   const secret = process.env.CRON_SECRET?.trim();
@@ -18,6 +20,7 @@ export async function GET(request: Request) {
 
   try {
     const snapshot = await refreshAmazonCreatorsPicksSnapshot();
+    revalidatePath('/odd/picks');
     return NextResponse.json({
       ok: true,
       updatedAt: snapshot.updatedAt,
