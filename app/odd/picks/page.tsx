@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { UtaraskaCorporateLink } from '@/lib/designshelf/UtaraskaCorporateLink';
 import { AMAZON_CREATORS_PICK_CATEGORIES } from '@/lib/designshelf/amazonCreatorsPicks';
-import { getAmazonCreatorsPicksSnapshot } from '@/lib/designshelf/amazonCreatorsPicksStore';
+import { getCachedAmazonCreatorsPicksSnapshot } from '@/lib/designshelf/amazonCreatorsPicksStore';
 import { PicksBoard } from './PicksBoard';
 
 export const revalidate = 3600;
@@ -29,7 +29,7 @@ function formatUpdatedAt(iso: string): string | null {
 }
 
 export default async function JpPicksPage() {
-  const snapshot = await getAmazonCreatorsPicksSnapshot();
+  const snapshot = await getCachedAmazonCreatorsPicksSnapshot();
   const hasCreatorProducts = snapshot.categories.some((entry) => entry.products.length > 0);
   const updatedLabel = formatUpdatedAt(snapshot.updatedAt);
   const copyrightYear = Number.isFinite(Date.parse(snapshot.updatedAt))

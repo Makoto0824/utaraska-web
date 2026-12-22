@@ -7,6 +7,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { unstable_cache } from 'next/cache';
 import { getCache } from '@vercel/functions';
 import {
   AMAZON_CREATORS_PICK_CATEGORIES,
@@ -125,3 +126,9 @@ export async function getAmazonCreatorsPicksSnapshot(): Promise<AmazonCreatorsPi
     return emptyAmazonCreatorsPicksSnapshot(message);
   }
 }
+
+export const getCachedAmazonCreatorsPicksSnapshot = unstable_cache(
+  async () => getAmazonCreatorsPicksSnapshot(),
+  ['odd-amazon-creators-picks-v1'],
+  { revalidate: 3600, tags: ['odd-picks'] },
+);

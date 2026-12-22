@@ -1,4 +1,4 @@
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { refreshAmazonCreatorsPicksSnapshot } from '@/lib/designshelf/amazonCreatorsPicksStore';
 
@@ -20,6 +20,7 @@ export async function GET(request: Request) {
 
   try {
     const snapshot = await refreshAmazonCreatorsPicksSnapshot();
+    revalidateTag('odd-picks', 'max');
     revalidatePath('/odd/picks');
     return NextResponse.json({
       ok: true,
