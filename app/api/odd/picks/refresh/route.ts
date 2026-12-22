@@ -1,6 +1,7 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { refreshAmazonCreatorsPicksSnapshot } from '@/lib/designshelf/amazonCreatorsPicksStore';
+import { notifyOddPicksRefresh } from '@/lib/designshelf/oddPicksNotify';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
@@ -22,18 +23,25 @@ export async function GET(request: Request) {
     const snapshot = await refreshAmazonCreatorsPicksSnapshot();
     revalidateTag('odd-picks', 'max');
     revalidatePath('/odd/picks');
+    const categories = snapshot.categories.map((category) => ({
+      category: category.category,
+      count: category.products.length,
+      fetchedCount: category.fetchedCount,
+    }));
+    await notifyOddPicksRefresh({
+      ok: true,
+      updatedAt: snapshot.updatedAt,
+      categories,
+    });
     return NextResponse.json({
       ok: true,
       updatedAt: snapshot.updatedAt,
       expiresAt: snapshot.expiresAt,
-      categories: snapshot.categories.map((category) => ({
-        category: category.category,
-        count: category.products.length,
-        fetchedCount: category.fetchedCount,
-      })),
+      categories,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'refresh_failed';
+    await notifyOddPicksRefresh({ ok: false, error: message });
     return NextResponse.json({ ok: false, error: message }, { status: 503 });
   }
 }
