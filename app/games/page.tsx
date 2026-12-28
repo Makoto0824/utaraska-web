@@ -133,6 +133,7 @@ export default function GamesPage() {
           <nav className="ut-footer-links" aria-label="フッターナビゲーション">
             <Link href="/">トップ</Link>
             <Link href="/about">会社情報</Link>
+            <Link href="/odd-growth/privacy">odd-growth プライバシーポリシー</Link>
           </nav>
           <p>&copy; {new Date().getFullYear()} ウタラスカ合同会社. All rights reserved.</p>
         </div>

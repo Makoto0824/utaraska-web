@@ -207,6 +207,7 @@ export default function AboutPage() {
             <Link href="/about">会社情報</Link>
             <Link href="/games">Games</Link>
             <Link href="/odd">utaraska odd</Link>
+            <Link href="/odd-growth/privacy">odd-growth プライバシーポリシー</Link>
           </nav>
           <p>&copy; {new Date().getFullYear()} ウタラスカ合同会社. All rights reserved.</p>
         </div>

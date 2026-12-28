@@ -17,5 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/odd/picks',
     '/odd/rakugaki',
     '/odd/en',
+    '/odd-growth',
+    '/odd-growth/privacy',
+    '/odd-growth/terms',
+    '/odd-growth/data-deletion',
   ].map((path) => ({ url: new URL(path, origin).href }));
 }
