@@ -850,3 +850,59 @@
   color: var(--ut-muted);
   line-height: 1.6;
 }
+
+/* odd-growth legal pages */
+.ut-legal-hero {
+  padding-block: clamp(2.25rem, 7vw, 4rem) 1.25rem;
+}
+
+.ut-back-link--block {
+  display: block;
+}
+
+.ut-legal-kicker {
+  display: block;
+  margin-top: 1.25rem;
+}
+
+.ut-legal-main {
+  padding-block: 0 4.5rem;
+}
+
+.ut-legal {
+  max-width: 46rem;
+}
+
+.ut-legal-section + .ut-legal-section {
+  margin-top: 2.5rem;
+}
+
+.ut-legal-body {
+  margin-top: 0.85rem;
+  color: var(--ut-ink);
+}
+
+.ut-legal-body p + p,
+.ut-legal-body ul,
+.ut-legal-body ol {
+  margin-top: 0.85rem;
+}
+
+.ut-legal-body ul,
+.ut-legal-body ol {
+  padding-left: 1.25rem;
+}
+
+.ut-legal-body li + li {
+  margin-top: 0.4rem;
+}
+
+.ut-legal-docs {
+  margin-top: 2rem;
+}
+
+.ut-legal-meta {
+  margin-top: 2.5rem;
+  font-size: 0.875rem;
+  color: var(--ut-muted);
+}
