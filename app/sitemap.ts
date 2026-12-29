@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/odd/calavera-kanji',
     '/odd/contact',
     '/odd/picks',
+    '/odd/tools',
     '/odd/rakugaki',
     '/odd/en',
     '/odd-growth',

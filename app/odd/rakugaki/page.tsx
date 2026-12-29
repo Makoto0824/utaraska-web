@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { RAKUGAKI_T } from '@/lib/designshelf/rakugakiT';
 import { UtaraskaCorporateLink } from '@/lib/designshelf/UtaraskaCorporateLink';
+import { OddNoteNavLink } from '../OddNoteNavLink';
 import { FaqList } from './FaqList';
 import { HeroDecorations } from './HeroDecorations';
 import { HeroTshirtCarousel } from './HeroTshirtCarousel';
@@ -234,6 +235,10 @@ function SiteHeader() {
             </Link>
             <Link href="/odd/picks" className="text-gray-600 transition-colors hover:text-gray-900">
               Amazonおすすめ
+            </Link>
+            <OddNoteNavLink className="text-gray-600 transition-colors hover:text-gray-900" />
+            <Link href="/odd/tools" className="text-gray-600 transition-colors hover:text-gray-900">
+              3D制作ツール
             </Link>
             <Link href="/odd/rakugaki" className="font-medium text-gray-900">
               らくがきT

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { UtaraskaCorporateLink } from '@/lib/designshelf/UtaraskaCorporateLink';
 import { useState } from 'react';
+import { OddNoteNavLink } from '../OddNoteNavLink';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -38,6 +39,8 @@ export default function Contact() {
             <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 sm:gap-6">
               <Link href="/odd" className="text-gray-600 hover:text-gray-900 transition-colors">ホーム</Link>
               <Link href="/odd/picks" className="text-gray-600 hover:text-gray-900 transition-colors">Amazonおすすめ</Link>
+              <OddNoteNavLink />
+              <Link href="/odd/tools" className="text-gray-600 hover:text-gray-900 transition-colors">3D制作ツール</Link>
               <Link href="/odd/rakugaki" className="text-gray-600 hover:text-gray-900 transition-colors">らくがきT</Link>
               <Link href="/odd/contact" className="text-gray-600 hover:text-gray-900 transition-colors">お問い合わせ</Link>
               <Link href="/odd/about" className="text-gray-600 hover:text-gray-900 transition-colors">運営情報</Link>

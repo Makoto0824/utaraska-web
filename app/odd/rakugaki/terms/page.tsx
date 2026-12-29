@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { DESIGN_SHELF_JP_URLS } from '@/lib/designshelf/siteUrls';
 import { RAKUGAKI_T } from '@/lib/designshelf/rakugakiT';
 import { UtaraskaCorporateLink } from '@/lib/designshelf/UtaraskaCorporateLink';
+import { OddNoteNavLink } from '../../OddNoteNavLink';
 
 const PRIVACY_POLICY_URL = DESIGN_SHELF_JP_URLS.privacyPolicy;
 
@@ -74,6 +75,10 @@ function SiteHeader() {
             </Link>
             <Link href="/odd/picks" className="text-gray-600 hover:text-gray-900">
               Amazonおすすめ
+            </Link>
+            <OddNoteNavLink className="text-gray-600 hover:text-gray-900" />
+            <Link href="/odd/tools" className="text-gray-600 hover:text-gray-900">
+              3D制作ツール
             </Link>
             <Link href="/odd/rakugaki" className="font-medium text-gray-900">
               らくがきT

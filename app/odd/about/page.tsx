@@ -7,6 +7,7 @@ import {
   UTARASKA_ABOUT_URL,
 } from '@/lib/designshelf/siteUrls';
 import { UtaraskaCorporateLink } from '@/lib/designshelf/UtaraskaCorporateLink';
+import { OddNoteNavLink } from '../OddNoteNavLink';
 import { COMPANY_INFO } from '@/lib/utaraska/homeData';
 
 const ODD_LINKS = [
@@ -50,6 +51,10 @@ function OddSiteHeader() {
             </Link>
             <Link href="/odd/picks" className="text-gray-600 transition-colors hover:text-gray-900">
               Amazonおすすめ
+            </Link>
+            <OddNoteNavLink className="text-gray-600 transition-colors hover:text-gray-900" />
+            <Link href="/odd/tools" className="text-gray-600 transition-colors hover:text-gray-900">
+              3D制作ツール
             </Link>
             <Link href="/odd/rakugaki" className="text-gray-600 transition-colors hover:text-gray-900">
               らくがきT

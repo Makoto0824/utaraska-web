@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { UtaraskaCorporateLink } from '@/lib/designshelf/UtaraskaCorporateLink';
+import { OddNoteNavLink } from '../OddNoteNavLink';
 import '../rakugaki/rakugaki.css';
 
 const KEY_POINTS = [
@@ -71,6 +72,10 @@ function SiteHeader() {
             </Link>
             <Link href="/odd/picks" className="text-gray-600 hover:text-gray-900">
               Amazonおすすめ
+            </Link>
+            <OddNoteNavLink className="text-gray-600 hover:text-gray-900" />
+            <Link href="/odd/tools" className="text-gray-600 hover:text-gray-900">
+              3D制作ツール
             </Link>
             <Link href="/odd/rakugaki" className="text-gray-600 hover:text-gray-900">
               らくがきT

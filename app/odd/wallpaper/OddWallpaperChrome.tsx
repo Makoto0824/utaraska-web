@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { UtaraskaCorporateLink } from '@/lib/designshelf/UtaraskaCorporateLink';
+import { OddNoteNavLink } from '@/app/odd/OddNoteNavLink';
 import { COMPANY_INFO } from '@/lib/utaraska/homeData';
 
 export function OddWallpaperChrome({
@@ -40,6 +41,10 @@ export function OddWallpaperChrome({
               </Link>
               <Link href="/odd/picks" className="text-gray-600 transition-colors hover:text-gray-900">
                 Amazonおすすめ
+              </Link>
+              <OddNoteNavLink className="text-gray-600 transition-colors hover:text-gray-900" />
+              <Link href="/odd/tools" className="text-gray-600 transition-colors hover:text-gray-900">
+                3D制作ツール
               </Link>
               <Link href="/odd/rakugaki" className="text-gray-600 transition-colors hover:text-gray-900">
                 らくがきT

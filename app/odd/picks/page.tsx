@@ -4,6 +4,7 @@ import { UtaraskaCorporateLink } from '@/lib/designshelf/UtaraskaCorporateLink';
 import { AMAZON_CREATORS_PICK_CATEGORIES } from '@/lib/designshelf/amazonCreatorsPicks';
 import { getCachedAmazonCreatorsPicksSnapshot } from '@/lib/designshelf/amazonCreatorsPicksStore';
 import { PicksBoard } from './PicksBoard';
+import { OddNoteNavLink } from '../OddNoteNavLink';
 
 export const revalidate = 3600;
 export const preferredRegion = 'hnd1';
@@ -56,6 +57,10 @@ export default async function JpPicksPage() {
               </Link>
               <Link href={PICKS_PATH} className="text-gray-900 font-medium">
                 Amazonおすすめ
+              </Link>
+              <OddNoteNavLink />
+              <Link href="/odd/tools" className="text-gray-600 hover:text-gray-900 transition-colors">
+                3D制作ツール
               </Link>
               <Link href="/odd/rakugaki" className="text-gray-600 hover:text-gray-900 transition-colors">
                 らくがきT

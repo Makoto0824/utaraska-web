@@ -1,0 +1,13 @@
+{
+  "categories": [
+    { "id": "printer", "label": "3Dプリンター" },
+    { "id": "filament", "label": "フィラメント" },
+    { "id": "printer-supplies", "label": "3Dプリンター関連用品" },
+    { "id": "sandpaper", "label": "ヤスリ・下地処理用品" },
+    { "id": "paint", "label": "塗装用品" },
+    { "id": "coating", "label": "コーティング・仕上げ用品" },
+    { "id": "ai-3d", "label": "AI・3Dモデル制作サービス" },
+    { "id": "other-tools", "label": "その他の制作工具" }
+  ],
+  "products": []
+}

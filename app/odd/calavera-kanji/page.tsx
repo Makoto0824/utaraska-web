@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CALAVERA_KANJI } from '@/lib/designshelf/calaveraKanji';
 import { UtaraskaCorporateLink } from '@/lib/designshelf/UtaraskaCorporateLink';
+import { OddNoteNavLink } from '../OddNoteNavLink';
 import { SongLyrics } from './SongLyrics';
 
 function AmazonCta({ className = '' }: { className?: string }) {
@@ -59,6 +60,10 @@ export default function CalaveraKanjiLandingPage() {
               </Link>
               <Link href="/odd/picks" className="text-gray-600 transition-colors hover:text-gray-900">
                 Amazonおすすめ
+              </Link>
+              <OddNoteNavLink className="text-gray-600 transition-colors hover:text-gray-900" />
+              <Link href="/odd/tools" className="text-gray-600 transition-colors hover:text-gray-900">
+                3D制作ツール
               </Link>
               <Link href="/odd/rakugaki" className="text-gray-600 transition-colors hover:text-gray-900">
                 らくがきT

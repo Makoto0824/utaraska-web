@@ -32,6 +32,8 @@ import {
   trackCouponLineClick,
   type CouponLineButtonLocation,
 } from '@/lib/designshelf/couponLineAnalytics';
+import { MakingJournalSection } from './MakingJournalSection';
+import { OddNoteNavLink } from './OddNoteNavLink';
 
 function isBaseStoreLink(link: string): boolean {
   return link.includes('store.utaraska.co.jp');
@@ -2164,6 +2166,8 @@ export default function OddCatalog({ category }: { category: string | null }) {
               <Link href="/odd" className="text-gray-600 hover:text-gray-900 transition-colors">ホーム</Link>
               <Link href="/odd/wallpaper" className="text-gray-600 hover:text-gray-900 transition-colors">無料スマホ壁紙</Link>
               <Link href="/odd/picks" className="text-gray-600 hover:text-gray-900 transition-colors">Amazonおすすめ</Link>
+              <OddNoteNavLink />
+              <Link href="/odd/tools" className="text-gray-600 hover:text-gray-900 transition-colors">3D制作ツール</Link>
               <Link href="/odd/rakugaki" className="text-gray-600 hover:text-gray-900 transition-colors">らくがきT</Link>
               <Link href="/odd/contact" className="text-gray-600 hover:text-gray-900 transition-colors">お問い合わせ</Link>
               <Link href="/odd/about" className="text-gray-600 hover:text-gray-900 transition-colors">運営情報</Link>
@@ -2188,6 +2192,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
             </Link>
           </nav>
         </div>
+
+      {(wearFilter === 'tshirt' || wearFilter === 'all' || wearFilter === 'figure') && (
+        <MakingJournalSection location={wearFilter === 'figure' ? 'figure' : 'catalog'} />
+      )}
 
       {/* AI生成画像の注意書き */}
       <div className="mb-6 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-lg">
@@ -2819,6 +2827,10 @@ export default function OddCatalog({ category }: { category: string | null }) {
                 <li><Link href="/odd/basketball-t-shirts" className="text-gray-300 hover:text-white transition-colors">バスケTシャツ</Link></li>
                 <li><Link href="/odd/tiger-t-shirts" className="text-gray-300 hover:text-white transition-colors">虎のTシャツ</Link></li>
                 <li><Link href="/odd/picks" className="text-gray-300 hover:text-white transition-colors">AmazonおすすめTシャツ</Link></li>
+                <li><Link href="/odd/tools" className="text-gray-300 hover:text-white transition-colors">3D制作ツール</Link></li>
+                <li>
+                  <a href="https://note.com/utaraska_odd" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white transition-colors">制作ノート</a>
+                </li>
                 <li><Link href="/odd/rakugaki" className="text-gray-300 hover:text-white transition-colors">らくがきT</Link></li>
                 <li><Link href="/odd/privacy" className="text-gray-300 hover:text-white transition-colors">プライバシーポリシー</Link></li>
                 <li><Link href="/about" className="text-gray-300 hover:text-white transition-colors">ウタラスカ合同会社について</Link></li>
