@@ -7,6 +7,8 @@
 
 export const GA4_MEASUREMENT_ID = 'G-ECVYESFRPV';
 
+export const NOTE_JOURNAL_URL = 'https://note.com/utaraska_odd';
+
 export type OddNoteClickLocation = 'catalog' | 'figure' | 'tools' | 'nav';
 
 type OddMakingEventName = 'odd_note_click' | 'odd_tools_affiliate_click';
@@ -32,7 +34,7 @@ function sendOddMakingEvent(eventName: OddMakingEventName, params?: Record<strin
 export function trackOddNoteClick(location: OddNoteClickLocation) {
   sendOddMakingEvent('odd_note_click', {
     button_location: location,
-    link_url: 'https://note.com/utaraska_odd',
+    link_url: NOTE_JOURNAL_URL,
   });
 }
 

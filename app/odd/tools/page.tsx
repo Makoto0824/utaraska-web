@@ -7,8 +7,9 @@ import { ToolsNoteLink } from './ToolsNoteLink';
 import { OddNoteNavLink } from '../OddNoteNavLink';
 
 export default function OddToolsPage() {
-  const groups = getPublishedOddToolsByCategory();
-  const publishedCount = groups.reduce((sum, group) => sum + group.products.length, 0);
+  const allGroups = getPublishedOddToolsByCategory();
+  const publishedCount = allGroups.reduce((sum, group) => sum + group.products.length, 0);
+  const groups = publishedCount > 0 ? allGroups.filter((group) => group.products.length > 0) : allGroups;
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -80,40 +81,65 @@ export default function OddToolsPage() {
 
           <div className="space-y-10">
             {groups.map(({ category, products }) => (
-              <section key={category.id} id={category.id}>
-                <h2 className="mb-4 text-xl font-semibold text-gray-800">{category.label}</h2>
+              <section key={category.id} id={category.id} className="scroll-mt-6">
+                <h2 className="border-b-2 border-gray-800 pb-2 text-xl font-semibold text-gray-800">{category.label}</h2>
                 {products.length === 0 ? (
                   <p className="text-sm text-gray-500">このカテゴリーの掲載商品は準備中です。</p>
                 ) : (
-                  <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <ul className="divide-y divide-gray-200">
                     {products.map((product) => (
                       <li key={product.id}>
-                        <article className="flex h-full flex-col rounded-xl border border-gray-200 p-4">
-                          <div className="relative mb-3 h-48 overflow-hidden rounded-lg bg-gray-50">
-                            <Image
-                              src={product.image}
-                              alt={product.name}
-                              fill
-                              className="object-contain"
-                              sizes="(max-width: 640px) 100vw, 50vw"
+                        <article className="grid gap-4 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
+                          <div>
+                            {product.image ? (
+                              <div className="relative mb-3 h-48 overflow-hidden rounded-lg bg-gray-50">
+                                <Image
+                                  src={product.image}
+                                  alt={product.name}
+                                  fill
+                                  className="object-contain"
+                                  sizes="(max-width: 768px) 100vw, 460px"
+                                />
+                              </div>
+                            ) : null}
+                            <p
+                              className={`mb-2 w-fit rounded px-2 py-0.5 text-xs font-medium ${
+                                product.usedInHouse
+                                  ? 'bg-gray-900 text-white'
+                                  : 'border border-gray-400 bg-white text-gray-700'
+                              }`}
+                            >
+                              {product.usedInHouse ? '実際に使用している道具' : '参考として紹介する道具'}
+                            </p>
+                            <h3 className="text-lg font-semibold leading-snug text-gray-900">{product.name}</h3>
+                            <p className="mb-2 mt-1 text-sm text-gray-500">{product.maker}</p>
+                            <p className="text-sm leading-relaxed text-gray-700">{product.description}</p>
+                          </div>
+                          <div className="flex flex-col">
+                            <dl className="mb-4 space-y-3 text-sm">
+                              <div>
+                                <dt className="text-xs font-semibold text-gray-500">使用用途</dt>
+                                <dd className="mt-0.5 text-gray-800">{product.usage}</dd>
+                              </div>
+                              {product.comment ? (
+                                <div className="border-l-2 border-gray-300 pl-3">
+                                  <dt className="text-xs font-semibold text-gray-500">
+                                    {product.usedInHouse ? '使ってみたコメント' : 'コメント'}
+                                  </dt>
+                                  <dd className="mt-0.5 leading-relaxed text-gray-700">{product.comment}</dd>
+                                </div>
+                              ) : null}
+                            </dl>
+                            {product.linkType === 'invite' ? (
+                              <p className="mb-2 text-xs text-gray-500">このリンクは紹介用の招待リンクです。</p>
+                            ) : null}
+                            <ToolsAffiliateLink
+                              href={product.purchaseUrl}
+                              productId={product.id}
+                              productName={product.name}
+                              linkType={product.linkType}
                             />
                           </div>
-                          <p className="mb-2 text-xs font-medium text-gray-500">
-                            {product.usedInHouse ? '実際に使用している道具' : '参考として紹介する道具'}
-                          </p>
-                          <h3 className="mb-1 text-base font-semibold text-gray-900">{product.name}</h3>
-                          <p className="mb-3 text-sm text-gray-500">{product.maker}</p>
-                          <p className="mb-2 text-sm leading-relaxed text-gray-700">{product.description}</p>
-                          <p className="mb-2 text-sm text-gray-600">
-                            <span className="font-medium text-gray-800">使用用途：</span>
-                            {product.usage}
-                          </p>
-                          <p className="mb-4 text-sm leading-relaxed text-gray-600">{product.comment}</p>
-                          <ToolsAffiliateLink
-                            href={product.purchaseUrl}
-                            productId={product.id}
-                            productName={product.name}
-                          />
                         </article>
                       </li>
                     ))}

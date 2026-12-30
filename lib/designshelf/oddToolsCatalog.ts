@@ -1,7 +1,5 @@
 import catalog from '@/lib/designshelf/oddToolsCatalog.json';
 
-export const NOTE_JOURNAL_URL = 'https://note.com/utaraska_odd';
-
 export type OddToolsCategoryId =
   | 'printer'
   | 'filament'
@@ -17,6 +15,9 @@ export type OddToolsCategory = {
   label: string;
 };
 
+/** amazon: Amazonの商品リンク / invite: 紹介用の招待リンク / official: 広告ではない公式サイト */
+export type OddToolsLinkType = 'amazon' | 'invite' | 'official';
+
 export type OddToolsProduct = {
   id: string;
   category: OddToolsCategoryId;
@@ -25,8 +26,11 @@ export type OddToolsProduct = {
   description: string;
   usage: string;
   comment: string;
+  /** 自社撮影または使用許諾済みの画像（/designshelf/... の形式）。空欄なら画像なしで表示 */
   image: string;
+  /** 空欄の商品は非公開 */
   purchaseUrl: string;
+  linkType: OddToolsLinkType;
   usedInHouse: boolean;
 };
 
@@ -40,10 +44,14 @@ const data = catalog as CatalogFile;
 export const ODD_TOOLS_CATEGORIES = data.categories;
 
 export function getPublishedOddToolsProducts(): OddToolsProduct[] {
-  return data.products.filter((product) => {
-    const url = product.purchaseUrl.trim();
-    return url.startsWith('https://') && product.image.trim().length > 0 && product.name.trim().length > 0;
-  });
+  return data.products
+    .map((product) => ({
+      ...product,
+      name: (product.name ?? '').trim(),
+      image: (product.image ?? '').trim(),
+      purchaseUrl: (product.purchaseUrl ?? '').trim(),
+    }))
+    .filter((product) => product.purchaseUrl.startsWith('https://') && product.name.length > 0);
 }
 
 export function getPublishedOddToolsByCategory(): { category: OddToolsCategory; products: OddToolsProduct[] }[] {

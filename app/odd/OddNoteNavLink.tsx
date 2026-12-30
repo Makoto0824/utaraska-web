@@ -1,7 +1,6 @@
 'use client';
 
-import { NOTE_JOURNAL_URL } from '@/lib/designshelf/oddToolsCatalog';
-import { trackOddNoteClick } from '@/lib/designshelf/oddMakingAnalytics';
+import { NOTE_JOURNAL_URL, trackOddNoteClick } from '@/lib/designshelf/oddMakingAnalytics';
 
 export function OddNoteNavLink({ className }: { className?: string }) {
   return (

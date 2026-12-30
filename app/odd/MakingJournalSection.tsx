@@ -1,8 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { NOTE_JOURNAL_URL } from '@/lib/designshelf/oddToolsCatalog';
-import { trackOddNoteClick, type OddNoteClickLocation } from '@/lib/designshelf/oddMakingAnalytics';
+import { NOTE_JOURNAL_URL, trackOddNoteClick, type OddNoteClickLocation } from '@/lib/designshelf/oddMakingAnalytics';
 
 export function MakingJournalSection({ location }: { location: OddNoteClickLocation }) {
   return (
